@@ -16,7 +16,7 @@
   <div class="nav-links">
     <a href="../index.html">Home</a>
     <a href="../user-guide/getting-started.html">User Guide</a>
-    <a href="overview.html" class="active">Developer API</a>
+    <a href="../api/overview.html" class="active">Developer API</a>
   </div>
   <span class="spacer"></span>
   <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="../user-guide/getting-started.html">Getting Started</a>
-    <a href="../user-guide/commands.html">Commands Reference</a>
+    <a href="../user-guide/commands.html">Commands</a>
     <a href="../user-guide/permissions.html">Permissions</a>
     <a href="../user-guide/arena-setup.html">Arena Setup</a>
     <a href="../user-guide/arena-instances.html">Arena Instances</a>
     <a href="../user-guide/gate-setup.html">Gate Setup</a>
     <a href="../user-guide/kit-setup.html">Kit Setup</a>
+    <a href="../user-guide/match-rules.html">Match Rules &amp; Limits</a>
     <a href="../user-guide/kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="../user-guide/tournaments.html">Tournament System</a>
     <a href="../user-guide/party-system.html">Party System</a>
     <a href="../user-guide/ffa.html">FFA Mode</a>
-    <a href="../user-guide/elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="../user-guide/spectating.html">Spectating</a>
+    <a href="../user-guide/match-effects.html">Match Effects</a>
+    <a href="../user-guide/tournaments.html">Tournaments</a>
+    <a href="../user-guide/elo-ranks.html">Elo &amp; Ranks</a>
     <a href="../user-guide/tiers.html">Tiers</a>
+    <a href="../user-guide/bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="../user-guide/match-history.html">Match History</a>
-    <a href="../user-guide/menus.html">Dialog Menus</a>
+    <a href="../user-guide/menus.html">Menus &amp; Dialogs</a>
     <a href="../user-guide/settings.html">Player Settings</a>
     <a href="../user-guide/practice-features.html">Practice Features</a>
     <a href="../user-guide/country.html">Country Flags</a>
     <a href="../user-guide/advancements.html">Advancements</a>
     <a href="../user-guide/configuration.html">Configuration Files</a>
     <a href="../user-guide/world-isolation.html">World Isolation</a>
-    <a href="../user-guide/migration.html">Migration Guide</a>
-    <a href="../user-guide/placeholders.html">PlaceholderAPI</a>
+    <a href="../user-guide/migration.html">Updating &amp; Migration</a>
+    <a href="../user-guide/placeholders.html">Placeholders</a>
     <a href="../user-guide/troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="overview.html">Overview &amp; Setup</a>
-    <a href="services.html">Services Reference</a>
-    <a href="events.html" class="active">Events Reference</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events</a>
     <a href="models.html">Data Models</a>
     <a href="examples.html">Code Examples</a>
   </div>
@@ -138,7 +142,7 @@ Fired when a 1v1 duel starts, immediately after the countdown finishes and PvP d
 <p>Class path: <code>com.shyamstudio.shyamduels.duel.event.DuelEndEvent</code><br/>
 Fired when a duel match terminates (due to victory conditions, player forfeit, or admin termination commands). Team matches additionally fire their party-end variant (<code>PartyVsPartyEndEvent</code>, <code>PartySplitEndEvent</code>, or <code>PartyFFAEndEvent</code>) from the same finish path.</p>
 <ul>
-  <li><code>getDuel()</code>: Returns the concluded <a href="models.html">Duel</a> model. Use the model to check final state, winner teams, and ELO calculations.</li>
+  <li><code>getDuel()</code>: Returns the concluded <a href="models.html">Duel</a> model. Use the model to check final state, winner teams, and Elo calculations.</li>
 </ul>
 
 <h3>FightDeathEvent</h3>
@@ -153,7 +157,7 @@ Fired when a player dies inside a match arena during a duel round.</p>
 
 <h3>PlayerVirtualDeathEvent</h3>
 <p>Class path: <code>com.shyamstudio.shyamduels.api.event.PlayerVirtualDeathEvent</code><br/>
-Fired when a player experiences virtual death (e.g. during a duel match where damage is cancelled to bypass the standard death/respawn screen). Ideal for custom kill effects, cosmetics, or custom stats trackers.</p>
+Fired when a player experiences virtual death (for example during a duel match where damage is cancelled to bypass the standard death/respawn screen). Ideal for custom kill effects, cosmetics, or custom stats trackers.</p>
 <ul>
   <li><code>getPlayer()</code>: Returns the victim player entity.</li>
   <li><code>getKiller()</code>: Returns the killer player entity, if one exists (returns null if death was caused by environment or fall damage).</li>
@@ -200,7 +204,7 @@ Fired on the main thread when a finished match has been recorded, just before it
 
 <h3>RoundStartEvent</h3>
 <p>Class path: <code>com.shyamstudio.shyamduels.duel.event.RoundStartEvent</code><br/>
-Fired at the moment a round begins in multi-round duels (e.g. Best of 3 matches), after the round's countdown finishes and the fight starts (rounds 2+).</p>
+Fired at the moment a round begins in multi-round duels (for example Best of 3 matches), after the round's countdown finishes and the fight starts (rounds 2+).</p>
 <ul>
   <li><code>getDuel()</code>: Returns the active <a href="models.html">Duel</a> model.</li>
 </ul>
@@ -328,11 +332,11 @@ public class MatchTracker implements Listener {
 <div class="page-navigation">
   <a class="page-nav-link prev" href="services.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Services Reference</span>
+    <span class="page-nav-title">Services</span>
   </a>
   <a class="page-nav-link next" href="models.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Data Models Reference</span>
+    <span class="page-nav-title">Data Models</span>
   </a>
 </div>
 

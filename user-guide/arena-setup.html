@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
-    <a href="arena-setup.html" class="active">Arena Setup</a>
+    <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,434 +74,182 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Arena Setup</div>
 <h1>Arena Setup</h1>
-<p class="page-lead">How ShyamDuels arenas manage block structures, and how to create regular duel arenas, block-building arenas, and Free For All (FFA) arenas.</p>
+<p class="page-lead">Make duel arenas, build arenas and FFA arenas. Every arena is saved, and its blocks are put back after each match.</p>
 
-<h2>How Arenas Work</h2>
-<p>When you define both diagonal corners of an arena, ShyamDuels prompts FastAsyncWorldEdit (FAWE) to <strong>serialize and save a schematic</strong> of that designated block region. Once a duel or match concludes, FAWE pastes the schematic back, reverting all blocks to their original pre-match layout. This ensures:</p>
+<h2 id="how-it-works">How Arenas Work</h2>
+<p>When you set both corners of an arena, ShyamDuels uses FastAsyncWorldEdit (FAWE) to save the blocks inside as a schematic. After every match the schematic is pasted back, so the arena always looks the same.</p>
 <ul>
-  <li>Arenas restore automatically after every match without manual intervention.</li>
-  <li>After editing the physical build, use <code>/arena saveschem &lt;original-name&gt;</code> and wait for its save confirmation. Update the corners too if the selected region changed.</li>
-  <li>Schematic blueprints are stored under <code>plugins/ShyamDuels/schematics/&lt;ArenaName&gt;.schem</code>.</li>
+  <li>Schematics are saved in <code>plugins/ShyamDuels/schematics/&lt;arena&gt;.schem</code>.</li>
+  <li>If you change the build later, run <code>/arena saveschem &lt;arena&gt;</code> to save it again.</li>
+  <li>Only blocks inside the two corners are put back. Make the area big enough.</li>
 </ul>
 
-<h2>Arena World</h2>
-<p>ShyamDuels creates or loads a dedicated void world for match arenas, configured in <code>config.yml</code>:</p>
-<pre><code>arenas:
-  world: Arenas</code></pre>
-<p>On first startup the plugin generates this as an empty void world if it does not exist. <strong>Always build template arenas here.</strong> Do not run <code>/arena create</code>, place corners, or paste builds in clone worlds such as <code>Arenas1</code>, <code>Arenas2</code>, and so on. Those worlds are auto-generated copies for extra match capacity; the plugin mirrors your <code>Arenas</code> templates into them when <code>arenas.cloning</code> is enabled.</p>
-<p>When you run <code>/arena create</code>, the arena record stores whichever world you are standing in. You <em>can</em> register arenas in other custom worlds if cloning is off, but cloning only duplicates the configured base world folder. See <a href="#when-not-to-clone">When Not to Use Cloning</a>.</p>
-
-<div class="alert alert-warning">
-  <div class="alert-title">Never build in Arenas1, Arenas2, or other clone worlds</div>
-  Clone worlds (<code>Arenas1</code>, <code>Arenas2</code>, …) are read-only copies created from the base <code>Arenas</code> folder on startup. If you build or run <code>/arena create</code> there, those changes are lost on restart, duplicated incorrectly, or conflict with auto-registered clone arenas (names like <code>Arena1_1</code>). <strong>Create and edit arenas only in the base <code>Arenas</code> world.</strong>
-</div>
-
-<h2 id="arena-cloning">Arena Cloning</h2>
-<p>This is the existing <strong>whole-world cloning</strong> system. For individual schematic copies and optional automatic expansion, see the separate <a href="arena-instances.html">Arena Instances &amp; Automatic Capacity</a> guide. Both new instance switches default to off.</p>
-<p>Arena cloning multiplies duel capacity without rebuilding every arena at new coordinates. Instead of pasting 30 separate schematics in one world, you build each arena once in the base world and let the plugin copy the entire world.</p>
-
-<h3>How It Works</h3>
-<ol class="steps">
-  <li>Set <code>arenas.cloning</code> in <code>config.yml</code> to the number of extra world copies you want (for example <code>2</code>).</li>
-  <li>On startup, ShyamDuels copies the on-disk folder of <code>arenas.world</code> (default <code>Arenas</code>) into sibling worlds named <code>Arenas1</code>, <code>Arenas2</code>, … <code>ArenasN</code>.</li>
-  <li>Eligible original <strong>duel</strong> arenas in the configured base world become templates. Arenas in other worlds, FFA arenas, disabled arenas, existing copies, and templates controlled by a prepared instance pool are skipped. Copies are named <code>TemplateName_1</code>, <code>TemplateName_2</code>, and so on.</li>
-  <li>Each copy uses the <strong>same X/Y/Z coordinates and facing</strong> as the template, but in the matching clone world. Kit links, build flags, and gate data are copied too.</li>
-  <li>FAWE still resets each copy using the template arena's schematic file: you do not need separate schematics per clone.</li>
-</ol>
-
-<div class="alert alert-note">
-  <div class="alert-title">Example</div>
-  You build 30 duel arenas in the <code>Arenas</code> world and set <code>cloning: 2</code>. On startup you get:
-  <ul>
-    <li>30 arenas in <code>Arenas</code> (original templates)</li>
-    <li>30 arenas in <code>Arenas1</code> (names suffixed <code>_1</code>)</li>
-    <li>30 arenas in <code>Arenas2</code> (names suffixed <code>_2</code>)</li>
-  </ul>
-  Total: <strong>90 concurrent duel slots</strong> at identical layouts.
-</div>
-
-<h3>Configuration</h3>
+<h2 id="arena-world">The Arenas World</h2>
+<p>On first start, ShyamDuels makes an empty world called <code>Arenas</code>. Build your arenas there. Go there with <code>/sd arenasworld</code>.</p>
 <pre><code>arenas:
   world: Arenas
-  cloning: 2                    # 0 = disabled (default)
-  reset-clones-on-startup: true # Re-create numbered clone worlds from the base on each boot
-  sanitize-clone-worlds: true   # Strips entity/POI data from copied worlds (recommended)</code></pre>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Option</th>
-      <th>Description</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>arenas.world</code></td>
-      <td>Base void world where templates are built. Clone worlds are named <code>{world}1</code>, <code>{world}2</code>, etc.</td>
-    </tr>
-    <tr>
-      <td><code>arenas.cloning</code></td>
-      <td>Number of extra world copies. <code>0</code> disables cloning entirely.</td>
-    </tr>
-    <tr>
-      <td><code>arenas.sanitize-clone-worlds</code></td>
-      <td>Removes entity and POI chunk data from copied world folders before load, preventing stale entity errors on clone worlds.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h3>What Gets Cloned</h3>
-<ul>
-  <li><strong>Included:</strong> duel arenas (corners, spawns, center, linked kits, build flag, door gates).</li>
-  <li><strong>Excluded:</strong> FFA arenas, disabled arenas, existing copies, arenas outside the base world, and templates controlled by prepared instance pools.</li>
-</ul>
-<p>Run <code>/arena list</code> to see clone counts. Cloned entries appear with names like <code>Arena1_1</code> and report under world clones in the list footer.</p>
-
-<h3 id="when-not-to-clone">When Not to Use Cloning</h3>
-<p>Leave <code>arenas.cloning: 0</code> and create arenas manually when any of the following apply:</p>
-
+  difficulty: HARD   # HARD is needed for full crystal and respawn anchor damage</code></pre>
+<p>An arena belongs to the world you stand in when you run <code>/arena create</code>. You can use other worlds, but <a href="#arena-cloning">cloning</a> only copies the <code>Arenas</code> world.</p>
 <div class="alert alert-warning">
-  <div class="alert-title">Arenas in different worlds</div>
-  Cloning copies only the configured <code>arenas.world</code> folder. Duel arenas in other custom worlds are skipped by the clone collector and remain in their original worlds. Do not expect extra numbered copies of those maps. Register each manual arena where it was built, or evaluate the opt-in <a href="arena-instances.html">instance system</a> for selected schematic templates.
+  <div class="alert-title">Do not build in Arenas1, Arenas2 and so on</div>
+  These are copies made by cloning. They are made again from <code>Arenas</code> on every start, so changes there are lost. Build and edit only in <code>Arenas</code>.
 </div>
 
-<ul>
-  <li><strong>Unique layouts per instance:</strong> cloning duplicates the same schematic at the same coordinates. If each arena should look different or sit in a different region, build separate template arenas instead.</li>
-  <li><strong>FFA maps:</strong> FFA arenas are never cloned. Give each FFA map its own arena entry and schematic.</li>
-  <li><strong>Low player count:</strong> a handful of templates in one world is often enough; cloning adds disk use (one full world folder per clone).</li>
-  <li><strong>Editing clone worlds directly:</strong> long-term edits belong in the base template. With <code>reset-clones-on-startup: true</code> (default), numbered worlds are re-created on startup. Back up before restarting; do not manually delete live world folders. Instance worlds have separate ownership/recovery rules and must not be treated as numbered clones.</li>
-</ul>
-
-<h3>Multi-World Setup Without Cloning</h3>
-<p>If you intentionally host arenas in different worlds (lobby world, themed build world, etc.):</p>
+<h2 id="creating-a-standard-duel-arena">Make a Duel Arena</h2>
 <ol class="steps">
-  <li>Keep <code>arenas.cloning: 0</code>.</li>
-  <li>Stand inside the target world when running <code>/arena create</code>, corner commands, and spawn setup: the arena stores that world name.</li>
-  <li>Create one arena record per physical map, even if layouts repeat. Matchmaking treats each as an independent slot.</li>
-  <li>Use <code>/arena list</code> and <code>/arena info &lt;name&gt;</code> to verify each arena's world matches where you built it.</li>
+  <li>Make the arena: <code>/arena create Arena1</code></li>
+  <li>If you want <a href="gate-setup.html">start gates</a>, add them now, before the corners. Then the gate frame is part of the saved build.</li>
+  <li>Stand on one corner and run <code>/arena corner1 Arena1</code>.</li>
+  <li>Stand on the opposite corner (other side, other height) and run <code>/arena corner2 Arena1</code>. When both corners are set, the build is saved and you get a message.</li>
+  <li>Stand where player 1 starts, face the way they should look, and run <code>/arena spawn1 Arena1</code>.</li>
+  <li>Do the same for player 2: <code>/arena spawn2 Arena1</code>.</li>
+  <li>Optional: stand in the middle and run <code>/arena center Arena1</code>. The world border and copies use it.</li>
+  <li>Link a kit: <code>/arena addkit Arena1 NoDebuff</code></li>
 </ol>
-
-<h2>Arena Lifecycle Status</h2>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Status State</th>
-      <th>Functional Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>AVAILABLE</code></td>
-      <td>The arena is idle and waiting to receive queued players.</td>
-    </tr>
-    <tr>
-      <td><code>IN_USE</code></td>
-      <td>An active duel match is currently ongoing inside the arena.</td>
-    </tr>
-    <tr>
-      <td><code>REGENERATING</code></td>
-      <td>FAWE is pasting the schematic back to restore the blocks. The state returns to AVAILABLE once the paste finishes.</td>
-    </tr>
-    <tr>
-      <td><code>UNAVAILABLE</code></td>
-      <td>FAWE failed to restore blocks after multiple attempts (2 attempts, 60s duel / 180s FFA timeout). The arena is marked UNAVAILABLE and auto-recovery is scheduled (60s later). Run <code>/arena reset &lt;name&gt;</code> to retry manually.</td>
-    </tr>
-    <tr>
-      <td><code>DISABLED</code></td>
-      <td>An internal state meaning the arena is skipped by matchmaking. There is currently no command that sets it - to take an arena out of rotation temporarily, unlink its kits with <code>/arena removekit</code>.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h2 id="creating-a-standard-duel-arena">Creating a Standard Duel Arena</h2>
-<ol class="steps">
-  <li>Register the arena record: <code>/arena create Arena1</code></li>
-  <li>Build and register any <strong>Complex Door gates</strong> for the arena now, before capturing the schematic: get the wand with <code>/shyamduels gate wand</code>, select the doorway corners, then run <code>/shyamduels gate addgate Arena1</code> for each gate. See the <a href="gate-setup.html">Gate Setup</a> guide for the full walkthrough.</li>
-  <li>Stand at <strong>one corner</strong> of the boundary you wish to protect and execute: <code>/arena corner1 Arena1</code></li>
-  <li>Walk diagonally to the <strong>opposite corner</strong> (other side, floor/ceiling boundary) and execute: <code>/arena corner2 Arena1</code>. As soon as both corners are set (whichever corner you set last), FAWE saves the captured block region to a schematic and you get a confirmation notification.</li>
-  <li>Stand at the spawn point for <strong>Player 1</strong> facing the arena center and execute: <code>/arena spawn1 Arena1</code></li>
-  <li>Stand at the spawn point for <strong>Player 2</strong> facing the opponent spawn and execute: <code>/arena spawn2 Arena1</code></li>
-  <li>(Optional) Stand at the arena center and run: <code>/arena center Arena1</code>. This coordinates spectators and team spawn boundaries.</li>
-  <li>Link a kit configuration: <code>/arena addkit Arena1 NoDebuff</code></li>
-</ol>
-
-<div class="alert alert-note">
-  <div class="alert-title">Set up gates before the corners</div>
-  Configure any <code>/shyamduels gate</code> selections first so the fence/doorway blocks are already in place when you run <code>corner1</code> and <code>corner2</code>. The schematic is captured automatically once both corners are set, so doing gates first ensures the saved schematic (and reset behavior) matches what players will actually see, including the gate frame. If you build or move a gate later, re-run <code>/arena saveschem &lt;name&gt;</code> (or the corner commands) to refresh the schematic.
-</div>
-
-<div class="alert alert-warning">
-  <div class="alert-title">Boundary Selection Warning</div>
-  Always select boundary corners that encompass the entire arena, including potential build limits. Blocks modified outside the selection region will not be restored when the match concludes.
-</div>
-
-<h3>Linking Multiple Kits</h3>
+<p>You can link many kits to one arena. A match takes any free arena that has its kit.</p>
 <pre><code>/arena addkit Arena1 NoDebuff
 /arena addkit Arena1 Sword
 /arena addkit Arena1 Axe</code></pre>
-<p>All three kits will share Arena1. The matchmaking manager grabs any available arena that supports the kit currently requested by the matched players.</p>
+<p>Check your arena with <code>/arena info Arena1</code>.</p>
 
-<h3>Cloning an Arena Build (<code>/arena copypaste</code>)</h3>
-<p>Use this when you want multiple copies of the same map at <strong>different coordinates</strong> in the base <code>Arenas</code> world (or another world if cloning is disabled), without rebuilding by hand. This is separate from <a href="#arena-cloning">world cloning</a> in <code>config.yml</code>, which duplicates entire worlds on startup. Do not use <code>/arena copypaste</code> inside <code>Arenas1</code> or <code>Arenas2</code>; those clone worlds are managed automatically.</p>
+<h2 id="build-mode">Build Arenas</h2>
+<p>Players can place and break blocks only when <strong>both</strong> the arena and the kit allow it.</p>
 <ol class="steps">
-  <li>Fully set up the source arena: both corners (so the schematic is saved), spawns, center, and linked kits.</li>
-  <li>Fly to where the <strong>center</strong> of the new copy should land - the paste is center-to-center, so the source arena's center is placed exactly at your position (falls back to the region's geometric center if no <code>/arena center</code> was set).</li>
-  <li>Run: <code>/arena copypaste &lt;sourceArena&gt; &lt;newName&gt;</code></li>
+  <li>Set up the arena as normal.</li>
+  <li>Turn build on for the arena: <code>/arena build BuildArena true</code></li>
+  <li>Turn build on for the kit: <code>/kit build BridgeKit true</code></li>
+  <li>Optional: only allow some blocks. Hold a block and run <code>/kit allowblock BridgeKit</code>. Repeat for each block.</li>
 </ol>
-<p>The plugin pastes the source schematic, creates a new arena record, and copies these settings (offset to the new location where applicable):</p>
-<ul>
-  <li><strong>Kit links</strong>: all kits linked via <code>/arena addkit</code></li>
-  <li><strong>Build mode</strong>: enabled/disabled state from <code>/arena build</code></li>
-  <li><strong>Arena type</strong>: DUEL or FFA from <code>/arena ffa</code></li>
-  <li><strong>Spawn points</strong>: spawn1, spawn2, and center</li>
-  <li><strong>FFA spawns</strong>: all custom points from <code>/arena addffaspawn</code></li>
-  <li><strong>FFA GUI</strong>: display name, icon, and kit override from <code>/arena setdisplayname</code> and <code>/arena seticon</code></li>
-  <li><strong>Door gates</strong>: gate regions and eject points (if configured with <code>/shyamduels gate</code>). See the <a href="gate-setup.html">Gate Setup</a> guide.</li>
-</ul>
-<p>A fresh schematic is saved for the new arena so FAWE resets work independently.</p>
 <div class="alert alert-warning">
-  <div class="alert-title">Cannot be undone</div>
-  <code>/arena copypaste</code> places real blocks in the world. If the paste fails partway through, the command rolls back the new arena entry. To remove a completed copy, use <code>/arena delete &lt;newName&gt;</code> and manually clear any leftover blocks if needed. If you misclick and paste in the wrong spot, <code>/arena copypasteundo</code> removes the most recent copy's blocks and arena entry.
+  <div class="alert-title">Arena and kit must match</div>
+  A build kit only uses build arenas, and a normal kit only uses normal arenas. If they do not match, players see <strong>No arenas available for this kit</strong> even when arenas are free.
 </div>
+<p>Placed armor stands follow the same rules: they can only be placed when the kit and arena allow building. The <a href="match-rules.html#arena-rules">arena rule</a> <code>block-breaking</code> can change what players may break.</p>
 
-<h2>Creating an FFA Arena</h2>
+<h3 id="height">Build height and ceiling</h3>
+<pre><code>arenas:
+  build-height-limit-offset: 2   # no blocks in the top 2 blocks of the arena
+  allow-infinite-height: false   # true = players can fly or launch above the arena top</code></pre>
+<p>Players cannot go above the top of the arena, unless <code>allow-infinite-height</code> is true or the kit has flight or double jump. Turn it on for Mace and Wind Charge kits.</p>
+
+<h2 id="ffa">FFA Arenas</h2>
 <ol class="steps">
-  <li>Create and set up the arena boundaries, spawns, and kit links identically to a duel arena.</li>
-  <li>Toggle FFA mode on: <code>/arena ffa MyFFA true</code>. This switches the match logic from DUEL to FFA.</li>
-  <li>(Optional) Add extra random spawn points: stand at each location and run <code>/arena addffaspawn MyFFA</code>. Repeat for as many spawns as you want.</li>
-  <li>The FFA timer will automatically begin managing chest restock schedules and map resets.</li>
+  <li>Set up the arena (corners, spawn1, kit link) like a duel arena.</li>
+  <li>Make it an FFA arena: <code>/arena ffa MyFFA true</code></li>
+  <li>Optional: add more spawn points. Stand on each spot and run <code>/arena addffaspawn MyFFA</code>.</li>
+  <li>Optional: set the name and icon for the FFA menu:
+    <pre><code>/arena setdisplayname MyFFA &lt;red&gt;NoDebuff FFA
+/arena seticon MyFFA    # uses the item in your hand</code></pre>
+  </li>
 </ol>
-<p>When no custom FFA spawns are registered, players spawn at <code>spawn1</code> (via <code>/arena spawn1</code>). Use <code>/arena clearffaspawns &lt;name&gt;</code> to remove all custom spawns and fall back to the default spawn points.</p>
-<p>Players join using the <code>/ffa</code> interface. Check the <a href="ffa.html">FFA Mode</a> guide for details.</p>
+<p>Without extra spawns, players appear at <code>spawn1</code>. <code>/arena clearffaspawns MyFFA</code> removes the extra spawns. See <a href="ffa.html">FFA Mode</a> for more.</p>
+<p>When an FFA arena is reset, admins get a message and players in it are moved to the spawn and get their kit again:</p>
+<pre><code>arenas:
+  reset-messages:
+    enabled: true
+    notify-players: true   # players in the arena: ffa.arena-reset-tp
+    notify-admins: true    # players with shyamduels.admin: ffa.arena-resetting</code></pre>
 
-<h3>FFA GUI Suffixes and Icons</h3>
-<pre><code>/arena setdisplayname MyFFA &lt;red&gt;NoDebuff FFA Arena&lt;/red&gt;
-/arena seticon MyFFA    # Sets the GUI picker icon to your held item</code></pre>
-
-<h2 id="build-mode">Build Mode (Arena and Kit Must Match)</h2>
-<p>Build mode controls whether players can place and break blocks during a match. It is set separately on the <strong>arena</strong> and the <strong>kit</strong>, and both must agree or matchmaking will skip the arena.</p>
-
-<div class="alert alert-warning">
-  <div class="alert-title">Arena and kit build mode must match</div>
-  Matchmaking only pairs a kit with arenas that have the <strong>same</strong> build setting. If the arena has build mode <code>true</code> but the kit has build mode <code>false</code> (or the other way around), the arena is ignored and players may see <strong>No arenas available for this kit</strong> even when free arenas exist. Always set both to the same value:
-  <ul>
-    <li><strong>Build match:</strong> <code>/arena build &lt;arena&gt; true</code> and <code>/kit build &lt;kit&gt; true</code></li>
-    <li><strong>Non-build match:</strong> <code>/arena build &lt;arena&gt; false</code> and <code>/kit build &lt;kit&gt; false</code></li>
-  </ul>
-</div>
-
-<h3>Creating a Build Arena</h3>
+<h2 id="copypaste">Copy an Arena</h2>
+<p><code>/arena copypaste</code> pastes a copy of an arena somewhere else and registers it. Use it to make more arenas with the same build.</p>
 <ol class="steps">
-  <li>Set up the arena (corners, spawn locations, kit link) normally.</li>
-  <li>Enable arena build mode: <code>/arena build BuildArena true</code></li>
-  <li>Enable kit build mode: <code>/kit build BridgeKit true</code></li>
-  <li>(Optional) Restrict which blocks can be placed: hold each block and run <code>/kit allowblock BridgeKit</code></li>
+  <li>Fully set up the first arena (corners, spawns, center, kits).</li>
+  <li>Stand where the <strong>middle</strong> of the copy should be.</li>
+  <li>Run <code>/arena copypaste Arena1 Arena2</code>.</li>
 </ol>
-<p>When the kit has no block whitelist, players can place and break any block in a build-enabled arena. When a whitelist exists, only those block types are allowed. All block changes are restored by FAWE when the match finishes.</p>
+<p>The copy gets the kits, build setting, type, spawns, FFA spawns, FFA name and icon, and gates of the first arena. It gets its own saved build. <code>/arena copypasteundo</code> removes the last copy. Do not use this in clone worlds.</p>
 
-<h3>Creating a Non-Build Arena</h3>
-<ol class="steps">
-  <li>Set up the arena and link the kit as usual.</li>
-  <li>Leave build mode off (default): <code>/arena build Arena1 false</code></li>
-  <li>Ensure the kit is also non-build: <code>/kit build NoDebuff false</code></li>
-</ol>
-<p>Non-build is the default for new arenas and kits. Use <code>/arena info &lt;name&gt;</code> and <code>/kit info &lt;name&gt;</code> to verify build mode before opening queues.</p>
-
-<h2>Updating Arenas</h2>
-<p>If you renovate or change blocks in the arena build later, standing at the same selection corners and executing the corner commands will overwrite the existing schematic:</p>
-<pre><code>/arena corner1 Arena1
-/arena corner2 Arena1</code></pre>
-
-<h2>Manual Regenerations</h2>
-<p>If a match glitches or leaves blocks behind, force a layout reset manually:</p>
-<pre><code>/arena reset Arena1</code></pre>
-<p>This triggers a rollback paste, changing the state to REGENERATING and back to AVAILABLE.</p>
-
-<h2 id="fake-world-borders">Fake World Borders</h2>
-<p>ShyamDuels draws a red world border around each arena so fighters and spectators can see the exact
-edge of the play area. These borders are <strong>fully client-side and per-player</strong>: they are
-sent as packets (via PacketEvents) to one player at a time and never touch the real server world
-border. Two players standing in the same world can each see a different border (their own arena's),
-and lobby players keep the genuine world border untouched.</p>
+<h2 id="arena-cloning">Arena Cloning</h2>
+<p>Cloning gives you more arenas without building more. The plugin copies the whole <code>Arenas</code> world on start.</p>
+<pre><code>arenas:
+  cloning: 2                     # 0 = off
+  reset-clones-on-startup: true  # make the copies fresh on every start
+  sanitize-clone-worlds: true    # remove old entity data from the copies</code></pre>
+<p>With <code>cloning: 2</code>, you get the worlds <code>Arenas1</code> and <code>Arenas2</code>. Each duel arena in <code>Arenas</code> gets a copy in each world at the same spot, named <code>Arena1_1</code>, <code>Arena1_2</code> and so on. So 30 arenas become 90.</p>
 <ul>
-  <li>The border is a <strong>square</strong> built from the arena's two corners (<code>/arena corner1</code>
-  and <code>/arena corner2</code>). Center is <code>arena.getCenter()</code> when set, else the corner midpoint; size is <code>2 × max(distance(center, min/max))</code> plus <code>2 × world-border.padding</code>, with a 4-block spawn margin (<code>min(spawns)-4</code> / <code>max+4</code>) and a 1.0 minimum clamp.</li>
-  <li>It is shown automatically when a player enters an arena for a duel, an FFA match, or while
-  spectating, and the player's real border is restored the moment they leave or disconnect.</li>
-  <li>A static border is pushed on relevant updates rather than continually resent every tick. Optional timed shrinking and outside-border damage have their own scheduled work; they are not zero-cost features.</li>
+  <li>Copies get the kits, build setting and gates of the first arena.</li>
+  <li>FFA arenas and arenas in other worlds are not copied.</li>
+  <li>Copies reset from the first arena's schematic.</li>
+  <li><code>/arena list</code> shows how many copies there are.</li>
 </ul>
-<p>Because the border follows the arena corners, re-running <code>/arena corner1</code> and
-<code>/arena corner2</code> after resizing an arena also updates its border.</p>
 
-<h3>Configuration</h3>
-<p>Configured under <code>world-border:</code> in <code>config.yml</code>:</p>
+<h3 id="when-not-to-clone">When not to use cloning</h3>
+<ul>
+  <li>Your arenas are in different worlds. Only the <code>Arenas</code> world is copied.</li>
+  <li>You want each arena to look different.</li>
+  <li>You have few players. Each copy is a full world folder on disk.</li>
+</ul>
+<p>For more copies of only some busy arenas, see <a href="arena-instances.html">Arena Instances</a>.</p>
+
+<h2 id="status">Arena Status</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Status</th><th>Meaning</th></tr></thead>
+  <tbody>
+    <tr><td><code>AVAILABLE</code></td><td>Free for a match.</td></tr>
+    <tr><td><code>IN_USE</code></td><td>A match is running.</td></tr>
+    <tr><td><code>REGENERATING</code></td><td>Blocks are being put back.</td></tr>
+    <tr><td><code>UNAVAILABLE</code></td><td>The reset failed two times. It tries again after 60 seconds, or run <code>/arena reset &lt;arena&gt;</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>To put blocks back now, run <code>/arena reset &lt;arena&gt;</code>. For all arenas, <code>/arena resetall</code>.</p>
+<pre><code>arenas:
+  reset-queue:
+    max-concurrent: 3         # duel resets running at the same time
+    ffa-one-at-a-time: true   # only one FFA arena resets at a time
+  clear-entities-on-startup: true</code></pre>
+
+<h2 id="fake-world-borders">Arena World Border</h2>
+<p>Players in a match, and their spectators, see a world border around the arena. It is only shown to them. The real world border does not change, and lobby players see the normal border.</p>
+<p>The border is a square made from the two corners (and the center, if set). It needs both corners.</p>
 <pre><code>world-border:
-  enabled: true        # Master switch; false sends no arena borders at all
-  padding: 0.0         # Extra blocks on every side (0.0 hugs the corner blocks exactly)
-  warning-blocks: 0    # Red "approaching border" overlay distance in blocks (0 = off)
-  warning-time: 0      # Red warning overlay duration in seconds (0 = off)</code></pre>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr><th>Option</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><code>enabled</code></td><td>Turns the whole feature on or off. When <code>false</code>, no arena border packets are sent.</td></tr>
-    <tr><td><code>padding</code></td><td>Blocks added on each side so the wall sits slightly outside the play area. <code>0.0</code> keeps it exactly on the corner blocks.</td></tr>
-    <tr><td><code>warning-blocks</code></td><td>Distance from the edge at which the red vignette appears. <code>0</code> disables the overlay.</td></tr>
-    <tr><td><code>warning-time</code></td><td>Time-based warning overlay duration in seconds. <code>0</code> disables it.</td></tr>
-  </tbody>
-</table>
-</div>
+  enabled: true
+  padding: 0.0        # extra blocks on each side
+  warning-blocks: 0   # red screen when this close to the border (0 = off)
+  warning-time: 0     # red screen time warning in seconds (0 = off)</code></pre>
 <div class="alert alert-note">
-  <div class="alert-title">Requires an arena with both corners</div>
-  A border is only drawn when the arena has both <code>corner1</code> and <code>corner2</code> set. Arenas
-  missing a corner simply show no fake border. The feature requires the installed PacketEvents dependency.
+  <div class="alert-title">Red screen</div>
+  Leave <code>warning-blocks</code> and <code>warning-time</code> at 0 if you do not want a red screen near the border.
 </div>
 
-<h3 id="border-shrinking">Timed Shrinking and Warning Sound</h3>
-<p>The visible arena border and automatic shrinking are separate switches. Enable both <code>world-border.enabled</code> and <code>world-border-shrink.enabled</code>, and include the kit in <code>world-border-shrink.kits</code>. The shrink interval begins during fighting, not the pre-match countdown.</p>
-<p>Optional <code>world-border-shrink.sound.enabled</code> plays one warning at each actual reduction, including the final step toward the minimum. It is not a continuous loop or a pre-shrink countdown. Only active fighters hear it, not spectators or lobby players. All audio defaults to off. See the <a href="configuration.html">configuration reference</a> for the sound key, volume/pitch, interval, minimum size, and damage settings.</p>
+<h3 id="border-shrinking">Shrinking border</h3>
+<p>The border can get smaller during a match. It turns red while it shrinks. Players outside it take damage.</p>
+<pre><code>world-border-shrink:
+  enabled: false
+  kits: ['*']                 # '*' = all kits, or list kit names
+  interval: 1m                # time between shrinks
+  shrink:
+    blocks-per-interval: 10
+    duration: 5s              # how long each shrink takes
+  minimum-distance-from-center: 5
+  sound:
+    enabled: false            # one sound at each shrink, only for fighters
+    sound: minecraft:block.note_block.pling
+    volume: 1.0
+    pitch: 1.0
+  damage:
+    enabled: true
+    amount: 2.0               # 2.0 = one heart
+    interval: 1s
+    buffer-blocks: 0.0        # blocks outside the border before damage starts
+    damage-per-step: 0.5      # extra damage for each block further outside</code></pre>
+<p>This needs <code>world-border.enabled: true</code> too. The first shrink waits one <code>interval</code> after the fight starts.</p>
 
-<h2>Exhaustive Arena Setup Command Reference</h2>
-<p>Below is a complete command reference table for managing arena environments (requires <code>shyamduels.admin</code>):</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Syntax / Parameters</th>
-      <th>Functional Behavior</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>/arena create</code></td>
-      <td><code>/arena create &lt;name&gt;</code></td>
-      <td>Registers a new arena and seeds both corners with your current position (adjust them afterwards).</td>
-    </tr>
-    <tr>
-      <td><code>/arena delete</code></td>
-      <td><code>/arena delete &lt;name&gt;</code></td>
-      <td>Deletes the arena configuration, schematics, and unlinks kits.</td>
-    </tr>
-    <tr>
-      <td><code>/arena corner1</code></td>
-      <td><code>/arena corner1 &lt;name&gt;</code></td>
-      <td>Sets the first corner coordinates of the physical arena boundary region.</td>
-    </tr>
-    <tr>
-      <td><code>/arena corner2</code></td>
-      <td><code>/arena corner2 &lt;name&gt;</code></td>
-      <td>Sets the second corner coordinates. Triggers FAWE to save the captured block region to schematic.</td>
-    </tr>
-    <tr>
-      <td><code>/arena spawn1</code></td>
-      <td><code>/arena spawn1 &lt;name&gt;</code></td>
-      <td>Sets the spawn location for Player 1 / Team 1.</td>
-    </tr>
-    <tr>
-      <td><code>/arena spawn2</code></td>
-      <td><code>/arena spawn2 &lt;name&gt;</code></td>
-      <td>Sets the spawn location for Player 2 / Team 2.</td>
-    </tr>
-    <tr>
-      <td><code>/arena center</code></td>
-      <td><code>/arena center &lt;name&gt;</code></td>
-      <td>Sets the center coordinate of the arena (for spectator placement and team boundaries).</td>
-    </tr>
-    <tr>
-      <td><code>/arena teleport</code></td>
-      <td><code>/arena teleport [name]</code></td>
-      <td>Teleports you to the specified arena's spawn. Alias: <code>tp</code>. Run without a name to list all arenas.</td>
-    </tr>
-    <tr>
-      <td><code>/arena addkit</code></td>
-      <td><code>/arena addkit &lt;name&gt; &lt;kit&gt;</code></td>
-      <td>Links a kit template to the arena, making it available for matches using that kit.</td>
-    </tr>
-    <tr>
-      <td><code>/arena removekit</code></td>
-      <td><code>/arena removekit &lt;name&gt; &lt;kit&gt;</code></td>
-      <td>Unlinks a kit template from the arena.</td>
-    </tr>
-    <tr>
-      <td><code>/arena copypaste</code></td>
-      <td><code>/arena copypaste &lt;source&gt; &lt;newName&gt;</code></td>
-      <td>Clones the source arena's schematic and metadata to your current position under a new name. Source must have both corners set.</td>
-    </tr>
-    <tr>
-      <td><code>/arena build</code></td>
-      <td><code>/arena build &lt;name&gt; &lt;true/false&gt;</code></td>
-      <td>Enables or disables block placing/breaking during matches. Must match the linked kit's build mode (<code>/kit build</code>).</td>
-    </tr>
-    <tr>
-      <td><code>/arena ffa</code></td>
-      <td><code>/arena ffa &lt;name&gt; &lt;true/false&gt;</code></td>
-      <td>Enables or disables Free For All match mechanics inside the arena.</td>
-    </tr>
-    <tr>
-      <td><code>/arena addffaspawn</code></td>
-      <td><code>/arena addffaspawn &lt;name&gt;</code></td>
-      <td>Registers your current position as an additional random spawn point for FFA mode.</td>
-    </tr>
-    <tr>
-      <td><code>/arena clearffaspawns</code></td>
-      <td><code>/arena clearffaspawns &lt;name&gt;</code></td>
-      <td>Clears all registered additional FFA spawn points; players then spawn at <code>spawn1</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/arena saveschem</code></td>
-      <td><code>/arena saveschem &lt;name&gt;</code></td>
-      <td>Re-captures the arena schematic from its current corners and center (aliases: <code>saveschematic</code>, <code>resaveschem</code>). Refused for world-clone copies, which regenerate from their template's schematic.</td>
-    </tr>
-    <tr>
-      <td><code>/arena copypasteundo</code></td>
-      <td>-</td>
-      <td>Removes the most recent <code>/arena copypaste</code> result: rolls back the pasted blocks and deletes the new arena entry.</td>
-    </tr>
-    <tr>
-      <td><code>/arena reset</code></td>
-      <td><code>/arena reset &lt;name&gt;</code></td>
-      <td>Forces an immediate FAWE schematic rollback and restores blocks.</td>
-    </tr>
-    <tr>
-      <td><code>/arena list</code></td>
-      <td><code>/arena list</code></td>
-      <td>Lists all registered arenas, showing their active statuses and linked kits.</td>
-    </tr>
-    <tr>
-      <td><code>/arena info</code></td>
-      <td><code>/arena info &lt;name&gt;</code></td>
-      <td>Displays detailed config values, coordinates, and statistics for the arena.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2 id="worlds">Arena World Rules</h2>
+<p><code>arenas.gamerules</code> sets the game rules of the arena worlds on start: time, weather, mob spawning, death messages and more. Every rule has a comment in <code>config.yml</code>. Keep <code>mob-griefing: true</code> so TNT and creepers can break blocks in build kits.</p>
 
-<h2>Matchmaking Arena Claim Checks</h2>
-<p>When matchmaking pairs two players, it requests an arena using <code>ArenaManager.claimArena(kit, buildOverride, claimToken)</code> (the <code>String</code> overload is a thin wrapper; <code>getAvailableArena</code> is deprecated and also claims). The manager selects an arena that:</p>
-<ul>
-  <li>Is currently in the <code>AVAILABLE</code> state.</li>
-  <li>Is categorized as a <code>DUEL</code> type.</li>
-  <li>Has the requested kit linked.</li>
-  <li>Has the <strong>same build mode</strong> as the kit: both build (<code>true</code>) or both non-build (<code>false</code>). Checked via <code>/arena build</code> and <code>/kit build</code>.</li>
-</ul>
-<p>If no matching arenas are available, players see <strong>No arenas available for this kit</strong> and are returned to the lobby. A common cause is a build-mode mismatch: for example an arena with <code>/arena build Arena true</code> linked to a kit still on <code>/kit build Kit false</code>. Fix by setting both to the same value, then verify with <code>/arena list</code> and <code>/kit info</code>.</p>
-<p>Configuring multiple arenas for popular kits helps handle high player counts: either by building more templates in the base world, enabling <a href="#arena-cloning">arena cloning</a>, or registering separate arenas in other worlds with cloning turned off.</p>
-<p>For selected busy templates, <a href="arena-instances.html">arena instances</a> add a fixed pool or bounded auto-expansion. They do not fix incorrect kit/build links, failed resets, or guarantee immediate capacity when all slots are occupied.</p>
+<h2 id="commands">Arena Commands</h2>
+<p>See <a href="commands.html#arena">Commands</a> for every <code>/arena</code> command.</p>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="permissions.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Permissions Reference</span>
+    <span class="page-nav-title">Permissions</span>
   </a>
   <a class="page-nav-link next" href="arena-instances.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Arena Instances &amp; Automatic Capacity</span>
+    <span class="page-nav-title">Arena Instances</span>
   </a>
 </div>
 

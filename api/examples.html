@@ -16,7 +16,7 @@
   <div class="nav-links">
     <a href="../index.html">Home</a>
     <a href="../user-guide/getting-started.html">User Guide</a>
-    <a href="overview.html" class="active">Developer API</a>
+    <a href="../api/overview.html" class="active">Developer API</a>
   </div>
   <span class="spacer"></span>
   <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
@@ -33,37 +33,41 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="../user-guide/getting-started.html">Getting Started</a>
-    <a href="../user-guide/commands.html">Commands Reference</a>
+    <a href="../user-guide/commands.html">Commands</a>
     <a href="../user-guide/permissions.html">Permissions</a>
     <a href="../user-guide/arena-setup.html">Arena Setup</a>
     <a href="../user-guide/arena-instances.html">Arena Instances</a>
     <a href="../user-guide/gate-setup.html">Gate Setup</a>
     <a href="../user-guide/kit-setup.html">Kit Setup</a>
+    <a href="../user-guide/match-rules.html">Match Rules &amp; Limits</a>
     <a href="../user-guide/kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="../user-guide/tournaments.html">Tournament System</a>
     <a href="../user-guide/party-system.html">Party System</a>
     <a href="../user-guide/ffa.html">FFA Mode</a>
-    <a href="../user-guide/elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="../user-guide/spectating.html">Spectating</a>
+    <a href="../user-guide/match-effects.html">Match Effects</a>
+    <a href="../user-guide/tournaments.html">Tournaments</a>
+    <a href="../user-guide/elo-ranks.html">Elo &amp; Ranks</a>
     <a href="../user-guide/tiers.html">Tiers</a>
+    <a href="../user-guide/bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="../user-guide/match-history.html">Match History</a>
-    <a href="../user-guide/menus.html">Dialog Menus</a>
+    <a href="../user-guide/menus.html">Menus &amp; Dialogs</a>
     <a href="../user-guide/settings.html">Player Settings</a>
     <a href="../user-guide/practice-features.html">Practice Features</a>
     <a href="../user-guide/country.html">Country Flags</a>
     <a href="../user-guide/advancements.html">Advancements</a>
     <a href="../user-guide/configuration.html">Configuration Files</a>
     <a href="../user-guide/world-isolation.html">World Isolation</a>
-    <a href="../user-guide/migration.html">Migration Guide</a>
-    <a href="../user-guide/placeholders.html">PlaceholderAPI</a>
+    <a href="../user-guide/migration.html">Updating &amp; Migration</a>
+    <a href="../user-guide/placeholders.html">Placeholders</a>
     <a href="../user-guide/troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="overview.html">Overview &amp; Setup</a>
-    <a href="services.html">Services Reference</a>
-    <a href="events.html">Events Reference</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events</a>
     <a href="models.html">Data Models</a>
-    <a href="examples.html" class="active">Code Examples</a>
+    <a href="examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
@@ -72,8 +76,8 @@
 <h1>Code Examples</h1>
 <p class="page-lead">Practical Java snippets for integrating with the ShyamDuels API on your Spigot/Paper server.</p>
 
-<h2>Example 1: Fetching and Modifying ELO Stats</h2>
-<p>This example demonstrates how to retrieve a player's stats object, view their rating details, add ELO points, and save the data asynchronously:</p>
+<h2>Example 1: Fetching and Modifying Elo Stats</h2>
+<p>This example demonstrates how to retrieve a player's stats object, view their rating details, add Elo points, and save the data asynchronously:</p>
 <pre><span class="lang-badge">java</span><code>import com.shyamstudio.shyamduels.api.ShyamDuelsAPI;
 import com.shyamstudio.shyamduels.api.ShyamDuelsProvider;
 import com.shyamstudio.shyamduels.stats.PlayerStats;
@@ -88,11 +92,11 @@ public void rewardElo(Player player, int eloAmount) {
     if (stats == null) return;
 
     int oldElo = stats.getElo();
-    stats.setElo(oldElo + eloAmount); // Update ELO points
+    stats.setElo(oldElo + eloAmount); // Update Elo points
 
     // Save changes back to database pool asynchronously
     api.stats().saveStats(stats).thenRun(() -> {
-        player.sendMessage("§aYour ELO has been updated to: " + stats.getElo());
+        player.sendMessage("§aYour Elo has been updated to: " + stats.getElo());
     });
 }</code></pre>
 
@@ -242,7 +246,7 @@ public void onRematchButtonClicked(Player player) {
 }</code></pre>
 
 <h2>Example 8: Building Overall &amp; Per-Kit Leaderboards</h2>
-<p>Fetch top players asynchronously for global rankings or filtered by a specific kit (e.g. <code>nodebuff</code>, <code>boxing</code>, <code>gapple</code>):</p>
+<p>Fetch top players asynchronously for global rankings or filtered by a specific kit (for example <code>nodebuff</code>, <code>boxing</code>, <code>gapple</code>):</p>
 <pre><span class="lang-badge">java</span><code>import com.shyamstudio.shyamduels.api.ShyamDuelsAPI;
 import com.shyamstudio.shyamduels.api.ShyamDuelsProvider;
 import com.shyamstudio.shyamduels.stats.KitLeaderboardEntry;
@@ -250,23 +254,23 @@ import com.shyamstudio.shyamduels.stats.PlayerStats;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-// 1. Overall ELO Leaderboard
+// 1. Overall Elo Leaderboard
 public void showGlobalLeaderboard(Player viewer) {
     ShyamDuelsAPI api = ShyamDuelsProvider.get();
     if (api == null) return;
 
     api.stats().getTopPlayers("elo", 10).thenAccept(top -> {
         Bukkit.getScheduler().runTask(api.getPlugin(), () -> {
-            viewer.sendMessage("§6=== Top 10 Overall ELO ===");
+            viewer.sendMessage("§6=== Top 10 Overall Elo ===");
             int rank = 1;
             for (PlayerStats stats : top) {
-                viewer.sendMessage("§e#" + (rank++) + " §7" + stats.getUuid() + " §f- " + stats.getElo() + " ELO");
+                viewer.sendMessage("§e#" + (rank++) + " §7" + stats.getUuid() + " §f- " + stats.getElo() + " Elo");
             }
         });
     });
 }
 
-// 2. Per-Kit Leaderboard (e.g. Nodebuff ELO or Wins)
+// 2. Per-Kit Leaderboard (for example Nodebuff Elo or Wins)
 public void showKitLeaderboard(Player viewer, String kitName) {
     ShyamDuelsAPI api = ShyamDuelsProvider.get();
     if (api == null) return;
@@ -277,7 +281,7 @@ public void showKitLeaderboard(Player viewer, String kitName) {
             int rank = 1;
             for (KitLeaderboardEntry entry : top) {
                 viewer.sendMessage("§e#" + (rank++) + " §7" + entry.getPlayerUuid() 
-                        + " §f- §b" + entry.getElo() + " ELO §7(Wins: " + entry.getWins() + ")");
+                        + " §f- §b" + entry.getElo() + " Elo §7(Wins: " + entry.getWins() + ")");
             }
         });
     });
@@ -311,8 +315,8 @@ public void showCombatSummary(Player viewer, UUID target, String kitName) {
     double kitWinrate = kitStats.getWinRate();
 
     viewer.sendMessage("§6=== Stats Summary for " + kitName + " ===");
-    viewer.sendMessage("§7Global: §f" + globalElo + " ELO §7| §f" + globalWins + " Wins §7| §f" + globalKills + " Kills");
-    viewer.sendMessage("§7Kit ELO: §b" + kitElo + " §7| Wins: §a" + kitWins + " §7| Losses: §c" + kitLosses);
+    viewer.sendMessage("§7Global: §f" + globalElo + " Elo §7| §f" + globalWins + " Wins §7| §f" + globalKills + " Kills");
+    viewer.sendMessage("§7Kit Elo: §b" + kitElo + " §7| Wins: §a" + kitWins + " §7| Losses: §c" + kitLosses);
     viewer.sendMessage(String.format("§7Kit K/D: §f%.2f §7| Win Rate: §f%.1f%% §7| Streak: §e%d", 
             kitKd, kitWinrate, kitStats.getWinstreak()));
 }</code></pre>
@@ -385,7 +389,7 @@ public class KitShareExample {
     }
 }</code></pre>
 
-<h2>Example 12: Country Flags - Lookup, Mutation and Heads</h2>
+<h2>Example 12: Country Flags: Lookup, Changes and Heads</h2>
 <p>Fetch display-safe country codes, programmatically select/reset flags, render head components and craft GUI heads. Display getters are O(1) and safe for frequent tab/nametag updates:</p>
 <pre><span class="lang-badge">java</span><code>import com.shyamstudio.shyamduels.api.ShyamDuelsAPI;
 import com.shyamstudio.shyamduels.api.ShyamDuelsProvider;
@@ -500,7 +504,7 @@ public class MatchExporter implements Listener {
         MatchRecord match = event.getRecord().withoutInventories();
         Bukkit.getAsyncScheduler().runNow(plugin, task -&gt; {
             for (MatchPlayerRecord player : match.players()) {
-                // e.g. name, outcome, Elo change, totems used, final health
+                // for example name, outcome, Elo change, totems used, final health
                 upload(match.matchId(), player.name(), player.outcome(),
                         player.eloChange(), player.totemsUsed(), player.health());
             }
@@ -574,11 +578,7 @@ Bukkit.getAsyncScheduler().runNow(plugin, task -&gt; {
 <div class="page-navigation">
   <a class="page-nav-link prev" href="models.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Data Models Reference</span>
-  </a>
-  <a class="page-nav-link next" href="../index.html">
-    <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Back to Wiki Home</span>
+    <span class="page-nav-title">Data Models</span>
   </a>
 </div>
 

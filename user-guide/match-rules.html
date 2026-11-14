@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Match Rules &amp; Limits: ShyamDuels</title>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<nav class="topnav">
+  <a class="logo-container" href="../index.html">
+    <img src="../shyam.webp" alt="ShyamDuels Logo" class="logo-img"/>
+    <span class="logo-text">ShyamDuels</span>
+  </a>
+  <span class="divider">/</span>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
+    <a href="../api/overview.html">Developer API</a>
+  </div>
+  <span class="spacer"></span>
+  <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.9 12.9 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    Discord
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</nav>
+<div id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">User Guide</span>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="commands.html">Commands</a>
+    <a href="permissions.html">Permissions</a>
+    <a href="arena-setup.html">Arena Setup</a>
+    <a href="arena-instances.html">Arena Instances</a>
+    <a href="gate-setup.html">Gate Setup</a>
+    <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
+    <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
+    <a href="party-system.html">Party System</a>
+    <a href="ffa.html">FFA Mode</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
+    <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
+    <a href="match-history.html">Match History</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
+    <a href="settings.html">Player Settings</a>
+    <a href="practice-features.html">Practice Features</a>
+    <a href="country.html">Country Flags</a>
+    <a href="advancements.html">Advancements</a>
+    <a href="configuration.html">Configuration Files</a>
+    <a href="world-isolation.html">World Isolation</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">Developer API</span>
+    <a href="../api/overview.html">Overview &amp; Setup</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
+    <a href="../api/models.html">Data Models</a>
+    <a href="../api/examples.html">Code Examples</a>
+  </div>
+</aside>
+<main class="content">
+
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Match Rules &amp; Limits</div>
+<h1>Match Rules &amp; Limits</h1>
+<p class="page-lead">Control how a match plays: rules set on the kit, rules set on the arena, rules players pick for a <code>/duel</code>, rules on custom kits, and limits on items and enchants in kit layouts.</p>
+
+<h2 id="order">Which Rule Wins</h2>
+<p>A rule can be set in more than one place. When they disagree, this order decides:</p>
+<ol class="steps">
+  <li><strong><a href="#duel-settings">/duel match settings</a></strong> chosen by the player who sent the duel request.</li>
+  <li><strong><a href="#arena-rules">Arena rules</a></strong> from <code>arena-rules.yml</code>.</li>
+  <li><strong><a href="#kit-rules">Kit rules</a></strong> set with <code>/kit</code> commands (or the custom kit settings for custom kits).</li>
+</ol>
+<p>Queue matches and party matches never use /duel settings. They use the arena rule, then the kit.</p>
+
+<h2 id="kit-rules">Kit Rules</h2>
+<p>Each kit has its own rules. Change them with these commands (permission <code>shyamduels.admin</code>). Leave out <code>true|false</code> to switch the rule to the other state.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/kit build &lt;kit&gt; &lt;true|false&gt;</code></td><td>Lets players place and break blocks. The arena must also have build turned on (<code>/arena build</code>).</td></tr>
+    <tr><td><code>/kit allowblock &lt;kit&gt;</code></td><td>Adds the block in your hand to the kit's block list and turns build on. With an empty list every block is allowed. Once the list has blocks, only those blocks can be used.</td></tr>
+    <tr><td><code>/kit removeblock &lt;kit&gt;</code></td><td>Removes the block in your hand from the list.</td></tr>
+    <tr><td><code>/kit nofalldamage &lt;kit&gt; &lt;true|false&gt;</code></td><td>Turns fall damage off.</td></tr>
+    <tr><td><code>/kit doublejump &lt;kit&gt; [true|false]</code></td><td>Lets players double jump.</td></tr>
+    <tr><td><code>/kit flight &lt;kit&gt; [true|false]</code></td><td>Lets players fly during the match.</td></tr>
+    <tr><td><code>/kit infiniteblocks &lt;kit&gt; [true|false]</code></td><td>Placed blocks come back to the player's hand.</td></tr>
+    <tr><td><code>/kit bedbombing &lt;kit&gt; [true|false]</code></td><td>Beds explode when used, like in the Nether.</td></tr>
+    <tr><td><code>/kit autoignite &lt;kit&gt; [true|false]</code></td><td>Placed TNT and spawned creepers light up right away.</td></tr>
+    <tr><td><code>/kit blockdecay &lt;kit&gt; [true|false]</code></td><td>Placed blocks disappear after <code>block-decay.timer</code> seconds.</td></tr>
+    <tr><td><code>/kit nohunger &lt;kit&gt; [true|false]</code></td><td>Players never get hungry.</td></tr>
+    <tr><td><code>/kit disablenaturalregen &lt;kit&gt; [true|false]</code></td><td>Turns off health regeneration from food.</td></tr>
+    <tr><td><code>/kit uhcgaps &lt;kit&gt; [true|false]</code></td><td>Golden apples heal like in UHC.</td></tr>
+    <tr><td><code>/kit nohealthindicator &lt;kit&gt; [true|false]</code></td><td>Hides the <a href="match-effects.html#health-indicator">health indicator</a> in this kit.</td></tr>
+    <tr><td><code>/kit setsaturation &lt;kit&gt; &lt;amount&gt;</code></td><td>Sets the saturation players start with.</td></tr>
+    <tr><td><code>/kit bedwars &lt;kit&gt; [true|false]</code></td><td>Turns the kit into a BedFight kit.</td></tr>
+    <tr><td><code>/kit bridge &lt;kit&gt; [true|false]</code></td><td>Turns the kit into a Bridge kit.</td></tr>
+    <tr><td><code>/kit matchstartpots &lt;kit&gt; [enable|disable|scan]</code></td><td>Splash potions in the kit are thrown at match start. See <a href="kit-setup.html">Kit Setup</a>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="kit-types">Where a kit can be played</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/kit types &lt;kit&gt;</code></td><td>Shows where the kit can be used.</td></tr>
+    <tr><td><code>/kit types &lt;kit&gt; &lt;duel|ffa|queue|ranked&gt; &lt;true|false&gt;</code></td><td>Turns one place on or off.</td></tr>
+    <tr><td><code>/kit ranked &lt;kit&gt; [true|false]</code></td><td>Shows the kit in ranked queues.</td></tr>
+    <tr><td><code>/kit duelonly &lt;kit&gt; [true|false]</code></td><td>Kit can only be used in <code>/duel</code>.</td></tr>
+    <tr><td><code>/kit ffaonly &lt;kit&gt; [true|false]</code></td><td>Kit can only be used in FFA.</td></tr>
+    <tr><td><code>/kit unqueueable &lt;kit&gt; [true|false]</code></td><td>Kit is hidden from the queues.</td></tr>
+    <tr><td><code>/kit queuerounds &lt;kit&gt; &lt;amount&gt; [ranked|unranked|all]</code></td><td>Number of rounds for queue matches with this kit.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="arena-rules">Arena Rules</h2>
+<p>An arena can change three rules for every match played in it. Each rule is <code>kit</code> (follow the kit, the default), <code>on</code> or <code>off</code>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Rule</th><th><code>on</code></th><th><code>off</code></th></tr></thead>
+  <tbody>
+    <tr><td><code>fall-damage</code></td><td>Fall damage is on.</td><td>No fall damage.</td></tr>
+    <tr><td><code>block-breaking</code></td><td>Players can break any block and pick up liquids. The kit's block list is ignored. The arena must still have build on.</td><td>Players cannot break blocks.</td></tr>
+    <tr><td><code>bed-bombing</code></td><td>Beds explode.</td><td>Beds do not explode.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Explosions (TNT, creepers, crystals) still follow the kit.</p>
+<pre><code>/arena rule &lt;arena&gt;                                         # show the arena's rules
+/arena rule &lt;arena&gt; &lt;fall-damage|block-breaking|bed-bombing&gt; &lt;kit|on|off&gt;
+/arena rule reload                                         # reload arena-rules.yml</code></pre>
+<p>Rules are saved in <code>plugins/ShyamDuels/arena-rules.yml</code>. Arena copies (clones and instances) use the rules of the arena they were copied from. If the file does not exist, every arena follows the kit.</p>
+<pre><code>arenas:
+  sumo1:
+    fall-damage: "off"
+    bed-bombing: "on"</code></pre>
+<div class="alert alert-note">
+  <div class="alert-title">Quote on and off</div>
+  YAML reads <code>on</code> and <code>off</code> without quotes as true and false. Write them in quotes (<code>"on"</code>) when you edit the file by hand. The command does this for you.
+</div>
+
+<h2 id="duel-settings">/duel Match Settings</h2>
+<p>When a player sends a duel from the duel dialog, the send page can show rule switches. The opponent sees the chosen rules in the request, and the match uses them.</p>
+<ul>
+  <li><strong>Fall damage</strong></li>
+  <li><strong>Double jump</strong></li>
+  <li><strong>Infinite blocks</strong> (only shown for kits that have blocks)</li>
+  <li><strong>Bed bombing</strong> (only shown for kits that have beds)</li>
+</ul>
+<pre><code>duel-settings:
+  enabled: true
+  options:
+    fall-damage: true
+    double-jump: true
+    infinite-blocks: true
+    bed-bombing: true</code></pre>
+<p>Set an option to <code>false</code> to hide it. Servers that update from an older version get <code>enabled: false</code>, so the dialog looks the same as before. This needs <code>gui.mode: DIALOG</code>, because the switches are on the dialog send page.</p>
+
+<h2 id="custom-kit-rules">Custom Kit Rules</h2>
+<p>Players can turn on match rules for their own <a href="practice-features.html">custom kits</a> from the kit settings menu or dialog. You choose which rules they may use:</p>
+<pre><code>custom-kits:
+  rules:
+    bed-bombing: true
+    double-jump: true
+    infinite-blocks: true
+    flight: false        # flight lets players leave the fight, so it is off by default
+    auto-ignite: true</code></pre>
+<p>A rule set to <code>false</code> is hidden and is not used, even for kits that already had it on. Servers that update from an older version get every rule set to <code>false</code>, and the menu buttons get no slot. Give a button a slot in <code>menus/customkits-settings.yml</code> to show it.</p>
+
+<h2 id="kit-limits">Kit Item and Enchant Limits</h2>
+<p>Limit how many of an item a kit layout may hold, and the highest level of an enchant. Players edit their layouts in the kit editor and kit room. Limits stop them from taking more than you allow.</p>
+<pre><code>/kit limit item &lt;kit&gt; &lt;item|hand&gt; &lt;amount|remove&gt;     # for example /kit limit item Crystal totem_of_undying 2
+/kit limit enchant &lt;kit&gt; &lt;enchant&gt; &lt;level|remove&gt;  # for example /kit limit enchant Sword sharpness 4
+/kit limit list &lt;kit&gt;
+/kit limit clear &lt;kit&gt;
+/kit limit reload</code></pre>
+<ul>
+  <li>Use <code>hand</code> to limit the item you are holding.</li>
+  <li>Items inside shulker boxes count toward the limit.</li>
+  <li>A layout is trimmed when the player saves it. The player is told what was removed.</li>
+  <li>The layout is checked again when the kit is given in a match, so layouts saved before the limit existed follow it too.</li>
+  <li>Kit room pickups are capped at what the limit still allows.</li>
+</ul>
+<p>Limits are saved in <code>plugins/ShyamDuels/kit-limits.yml</code>. If the file does not exist, there are no limits.</p>
+<pre><code>kits:
+  crystal:
+    items:
+      TOTEM_OF_UNDYING: 2
+    enchants:
+      minecraft:sharpness: 4</code></pre>
+
+<div class="page-navigation">
+  <a class="page-nav-link prev" href="kit-setup.html">
+    <span class="page-nav-label">Previous Page</span>
+    <span class="page-nav-title">Kit Setup</span>
+  </a>
+  <a class="page-nav-link next" href="kit-sharing.html">
+    <span class="page-nav-label">Next Page</span>
+    <span class="page-nav-title">Kit Sharing &amp; Profiles</span>
+  </a>
+</div>
+
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

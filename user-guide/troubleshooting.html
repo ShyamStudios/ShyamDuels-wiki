@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
-    <a href="troubleshooting.html" class="active">Troubleshooting</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -69,102 +73,101 @@
 <main class="content">
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Troubleshooting</div>
-<h1>Troubleshooting Guide</h1>
-<p class="page-lead">Common installation issues, database connectivity problems, and FastAsyncWorldEdit (FAWE) reset failures.</p>
+<h1>Troubleshooting</h1>
+<p class="page-lead">Fixes for the problems server owners see most. Turn on <code>debug: true</code> in <code>config.yml</code> for more console lines while you look.</p>
 
-<h2>Plugin Fails to Enable on Startup</h2>
-<p>Check your console logs for these boot failures:</p>
+<h2 id="startup">The Plugin Does Not Start</h2>
+<h3>"Unknown dependency"</h3>
+<p>FastAsyncWorldEdit, LuckPerms, PlaceholderAPI and packetevents must all be installed. See <a href="getting-started.html#requirements">What You Need</a>.</p>
+<h3>"UnsupportedClassVersionError"</h3>
+<p>The server runs old Java. Use Java 21 or newer.</p>
+<h3>It does not start on Spigot or Folia</h3>
+<p>ShyamDuels needs Paper or a Paper fork. Spigot and Folia are not supported.</p>
 
-<h3>Error: "Unknown dependency: FastAsyncWorldEdit"</h3>
-<p>ShyamDuels lists FAWE, LuckPerms, packetevents, and PlaceholderAPI as hard dependencies. The server will refuse to load the plugin if any of these are missing from your plugins folder. Ensure all four are installed and enabled.</p>
-
-<h3>Error: "Unsupported Class Version Error (Major.Minor 65)"</h3>
-<p>This indicates that the server JVM is running an older runtime version (e.g. Java 17 or older). The plugin is compiled targeting Java 21 features. Upgrade your server launch configurations to run on Java 21 or newer.</p>
-
-<h2>Arena Resets or Block Rollbacks Fail</h2>
-<p>If blocks placed or broken during duels do not clean up when a match ends:</p>
-
-<h3>FAWE API Hooks are Broken</h3>
-<p>Do not reload the server using <code>/reload</code>. Performing reloads breaks FAWE's internal world wrappers and causes chunk reset queue locks. Always perform complete server restarts (e.g., using <code>/stop</code>) when modifying configs or plugin files.</p>
-
-<h3>The Region Boundary is Too Small</h3>
-<p>If blocks placed near the edge of the arena are not cleaned up, the selection corners do not fully enclose the build region. Stand further back to select a larger diagonal bounding box, then update the corners using:
-<pre><code>/arena corner1 ArenaName
-/arena corner2 ArenaName</code></pre>
-
-<h3>The Arena is Marked as "UNAVAILABLE"</h3>
-<p>The plugin changes an arena state to UNAVAILABLE if FAWE pastes fail multiple times (2 attempts, 60s duel / 180s FFA timeout). Auto-recovery is scheduled 60s later. Force an immediate block paste and reset the status using:</p>
-<pre><code>/arena reset ArenaName</code></pre>
-
-<h2>Queue / Tournament / Spectate / Shulker Checklist</h2>
+<h2 id="no-arenas">"No arenas available for this kit"</h2>
 <ul>
-  <li><strong>Arenas not ready:</strong> commands are gated until <code>markArenasReady</code> - wait for enable to complete (<code>arenasReady</code> gate).</li>
-  <li><strong>Queue rejections:</strong> <code>different-mode-active</code>, <code>different-type-active</code>, <code>max-kits-reached</code> (minimum 1), <code>mode-disabled</code>, <code>random-disabled</code>.</li>
-  <li><strong>Tournament blocks:</strong> <code>block-queues</code> / <code>block-parties</code> / in-match participants cannot join queues or FFA.</li>
-  <li><strong>Spectate:</strong> <code>already-spectating</code>, <code>player-not-in-match</code>, arena boundary clamp (1.5s cooldown).</li>
-  <li><strong>Shulker lore invisible:</strong> requires PacketEvents + Minecraft 1.21.9+ (proto ≥ 773), non-Bedrock player, and <code>SHULKER_LORE</code> ON in <code>/settings</code> (or <code>/shulkerlore</code>).</li>
+  <li>Link the kit to an arena: <code>/arena addkit &lt;arena&gt; &lt;kit&gt;</code>.</li>
+  <li>Build kits only use build arenas. Check <code>/kit info &lt;kit&gt;</code> and <code>/arena info &lt;arena&gt;</code>, and set both to the same value with <code>/kit build</code> and <code>/arena build</code>.</li>
+  <li>All arenas may be busy. Add more arenas, use <a href="arena-setup.html#arena-cloning">cloning</a> or <a href="arena-instances.html">instances</a>.</li>
+  <li>An arena may be <code>UNAVAILABLE</code> after failed resets. Run <code>/arena reset &lt;arena&gt;</code>.</li>
 </ul>
 
-<h2>No Arenas Available for a Kit</h2>
-<p>If players queue for a kit but get <strong>No arenas available for this kit</strong> while arenas appear free in <code>/arena list</code>, check build mode first:</p>
+<h2 id="resets">Blocks Are Not Put Back</h2>
 <ul>
-  <li>Run <code>/kit info &lt;kit&gt;</code> and confirm build mode (<code>Enabled</code> or <code>Disabled</code>).</li>
-  <li>Run <code>/arena info &lt;arena&gt;</code> for each linked arena and confirm the same build setting.</li>
-  <li>Fix mismatches with matching pairs: <code>/kit build &lt;kit&gt; true</code> + <code>/arena build &lt;arena&gt; true</code>, or both <code>false</code>.</li>
+  <li><strong>Never use <code>/reload</code>.</strong> It breaks FAWE. Always restart.</li>
+  <li>Blocks near the edge stay? The corners are too small. Set bigger corners with <code>/arena corner1</code> and <code>/arena corner2</code>.</li>
+  <li>You changed the build? Save it again with <code>/arena saveschem &lt;arena&gt;</code>.</li>
+  <li>The arena is <code>UNAVAILABLE</code>? FAWE failed two times. Run <code>/arena reset &lt;arena&gt;</code>.</li>
 </ul>
-<p>Matchmaking only claims arenas whose build mode matches the kit. An arena with build enabled will not be used for a non-build kit, and vice versa.</p>
 
-<h2 id="instance-capacity">Instance Capacity, Preparation, or Ownership Errors</h2>
-<p>The instance system is opt-in. Updating the JAR alone does not enable it; both switches and original arena selection matter. Use:</p>
+<h2 id="building">Players Cannot Build or Place Armor Stands</h2>
+<p>Building, and placing armor stands, needs build on for <strong>both</strong> the kit and the arena: <code>/kit build &lt;kit&gt; true</code> and <code>/arena build &lt;arena&gt; true</code>. If the kit has a block list, only those blocks can be placed. Players also cannot build in the top <code>arenas.build-height-limit-offset</code> blocks of the arena.</p>
+
+<h2 id="flight">Flight Does Not Work, or Stops</h2>
+<p>Elimination fly mode, win flight and kit flight need other plugins to leave flight alone. Plugins that turn flight off on world change or on a timer (anti cheat, lobby, fly plugins) can stop it. Exclude the arena worlds in those plugins. Also check <code>duels.elimination.fly-mode</code> and <code>duels.win-flight.enabled</code>.</p>
+
+<h2 id="red-screen">Red Screen or Missing Border in Arenas</h2>
+<ul>
+  <li>A red screen near the border comes from <code>world-border.warning-blocks</code> or <code>warning-time</code>. Set both to <code>0</code>.</li>
+  <li>No border? The arena needs both corners, and <code>world-border.enabled: true</code>.</li>
+  <li>Another plugin that sends world borders (for example a per world border plugin) can replace ours. Turn it off for arena worlds.</li>
+</ul>
+
+<h2 id="effects">A Match Effect Does Not Show</h2>
+<ul>
+  <li>Updated servers get many effects turned off. Turn them on in <code>config.yml</code>. See <a href="migration.html#what-changes">What Updates Turn On or Off</a>.</li>
+  <li>Players can turn effects off for themselves in <code>/settings</code> under Effects.</li>
+  <li>The start elevator only works in 1v1 matches with enough room under the spawns. <code>debug: true</code> prints why it was skipped. See <a href="match-effects.html">Match Effects</a>.</li>
+  <li>The shulker preview needs Java 1.21.9 or newer, and the player must turn it on.</li>
+</ul>
+
+<h2 id="menus">New Buttons Are Missing in Menus</h2>
+<p>After an update, new buttons may have no slot in your old menu files. Give them a free <code>slot</code>. See <a href="migration.html#menus-after-update">Menus after an update</a>.</p>
+
+<h2 id="queues">Players Cannot Queue</h2>
+<ul>
+  <li>The player may be banned. Check <code>/duelban info &lt;player&gt;</code>.</li>
+  <li>The player may be in a party, a tournament or another queue of a different type.</li>
+  <li>The kit may be ranked only, duel only or FFA only. See <a href="match-rules.html#kit-types">Kit Types</a>.</li>
+  <li>The queue type or mode may be off in <code>queue.types</code> or <code>queue.modes</code>.</li>
+  <li>Matchmaking filters can make a player wait longer. They stop after <code>relax-after-seconds</code>.</li>
+</ul>
+
+<h2 id="instance-capacity">Arena Instance Problems</h2>
 <pre><code>/arena instances status
 /arena instances status Grass
 /arena instances slot 0</code></pre>
-<p>Replace <code>Grass</code> and slot <code>0</code> with values from your own configuration/report. Check pause reasons, queued/preparing/resetting/failed counts, and global/per-template caps. The status header's readiness boolean is not the number of available arenas.</p>
 <ul>
-  <li><strong>No free copies:</strong> busy copies use capacity; preparation/resetting supply is not immediately playable. Auto-expansion is capped and does not guarantee immediate matches.</li>
-  <li><strong>Invalid template:</strong> select an original DUEL arena, not a kit or FFA/clone name. Check corners, spawns, kit/build links, and saved schematic dimensions.</li>
-  <li><strong>Restart required:</strong> enabled/world/template/spacing edits do not take effect through a live reload. Capacity changes do not move existing regions.</li>
-  <li><strong>Ownership/manifest failure:</strong> do not delete hidden files, adopt an unmarked world, or delete live world folders. Preserve the error and a consistent backup; investigate or select a genuinely unused world name.</li>
-  <li><strong>Failed slot:</strong> fix the reported cause before <code>/arena instances retry &lt;slot&gt;</code>. A timed-out caller does not prove a paste has stopped; outstanding physical edits still own their budget.</li>
-  <li><strong>Retired slot:</strong> it stays reserved and counted. Deleting idle generated entries is not a pool-compaction mechanism.</li>
+  <li><strong>No free copies:</strong> all copies are busy or still being made. Raise the limits or wait.</li>
+  <li><strong>Template not valid:</strong> use a duel arena name, not a kit name. Check corners, spawns, kits and the saved build.</li>
+  <li><strong>Changes do nothing:</strong> on, world, templates and spacing need a restart.</li>
+  <li><strong>Ownership error:</strong> never delete the hidden safety files. Restore a backup or pick a new world name.</li>
+  <li><strong>Failed copy:</strong> fix the cause, then <code>/arena instances retry &lt;slot&gt;</code>.</li>
 </ul>
-<p>See <a href="arena-instances.html#storage-and-recovery">Instance Storage and Recovery</a> before any manual recovery.</p>
+<p>See <a href="arena-instances.html#storage-and-recovery">Backups and Safety Files</a>.</p>
 
-<h2 id="world-isolation">Commands or Teleports Blocked Outside Practice</h2>
-<p>If <code>world-isolation.enabled</code> is on, verify the configured lobby/arena worlds and exact <code>additional-worlds</code> entries. Leave practice activities before entering an unrelated world. This mode does not provide per-world inventories or restore older gamerule values. Follow the <a href="world-isolation.html">World Isolation guide</a> and test with your own inventory plugin.</p>
+<h2 id="world-isolation">Commands or Teleports Blocked</h2>
+<p>With <code>world-isolation.enabled</code> on, ShyamDuels commands only work in practice worlds, and players must leave matches and queues before going to another world. Check your lobby and arena world names and <code>additional-worlds</code>. See <a href="world-isolation.html">World Isolation</a>.</p>
 
-<h2>Paper / Leaf 26.2+ Dimension Storage &amp; World Migration</h2>
-<p>On Paper 26.x, Leaf 26.2, and Paper 1.20.6+/1.21+, custom worlds and arena clones are stored in vanilla dimension folders (e.g., <code>&lt;level-name&gt;/dimensions/minecraft/arenas1</code>) instead of legacy root folders.</p>
+<h2 id="worlds">"Refusing to overwrite existing migrated file"</h2>
+<p>New Paper versions keep worlds in <code>&lt;level-name&gt;/dimensions/</code>. Old clone folders like <code>./Arenas1</code> in the server folder can clash with them. ShyamDuels removes these old folders by itself. If the error stays, stop the server and move the old root folders out after a backup.</p>
 
-<h3>Error: "Failed to migrate legacy world ... Refusing to overwrite existing migrated file"</h3>
-<p>This error occurred when an obsolete, unmigrated legacy folder (e.g. <code>./Arenas1</code> in the server root) conflicted with a freshly copied dimension clone world. In ShyamDuels v2.0+, the plugin automatically purges stale legacy root folders when modern dimension storage is active to prevent Paper's <code>LegacyCraftBukkitWorldMigration</code> from triggering collision errors.</p>
+<h2 id="teleport">"Could not safely prepare player for duel"</h2>
+<p>The player could not be teleported to the arena. Check that the arena world is loaded. Players riding something are dismounted first. If it keeps happening, send the console log on Discord.</p>
 
-<h2>Match Teleport &amp; Duel Preparation</h2>
-
-<h3>Error: "Could not safely prepare player for duel"</h3>
-<p>If a player fails to teleport to the arena at the start of a duel, common causes include:</p>
+<h2 id="database">Stats Are Not Saved</h2>
 <ul>
-  <li><strong>Passenger or Vehicle Interference:</strong> When using TextDisplay nametags or riding a vehicle, cross-world teleports can be rejected by the server if passengers are attached. ShyamDuels automatically dismounts vehicles and purges TextDisplay passengers immediately before cross-world teleportation.</li>
-  <li><strong>Unloaded Arena World:</strong> Ensure the arena's target world (e.g. <code>Arenas</code> or clone worlds) is loaded properly at startup. ShyamDuels automatically resolves and refreshes live world handles during match preparation.</li>
+  <li>MySQL: check host, port, user, password and database name in <code>database.yml</code>. The database must exist.</li>
+  <li>SQLite lock errors: use MySQL for big servers.</li>
 </ul>
 
-<h2>Database Connection Issues</h2>
-<p>If player ELO statistics do not persist or matches fail to save:</p>
-
-<h3>MySQL Credentials are Invalid</h3>
-<p>If database log warnings display in your console, confirm the username, password, and port properties inside your <code>database.yml</code> configuration file. If using MySQL, verify that the database table exists before starting the server.</p>
-
-<h3>SQLite Lock Errors</h3>
-<p>If multiple threads attempt to read and write database files simultaneously, SQLite can lock up. We recommend switching to MySQL if your server hosts more than 200 concurrent players.</p>
+<h2 id="help">Still Stuck?</h2>
+<p>Join our <a href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">Discord</a>. Send your Paper version, plugin list, ShyamDuels version and the console log.</p>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="placeholders.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">PlaceholderAPI</span>
-  </a>
-  <a class="page-nav-link next" href="../api/overview.html">
-    <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Developer API Overview</span>
+    <span class="page-nav-title">Placeholders</span>
   </a>
 </div>
 

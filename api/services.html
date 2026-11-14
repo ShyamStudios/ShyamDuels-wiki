@@ -16,7 +16,7 @@
   <div class="nav-links">
     <a href="../index.html">Home</a>
     <a href="../user-guide/getting-started.html">User Guide</a>
-    <a href="overview.html" class="active">Developer API</a>
+    <a href="../api/overview.html" class="active">Developer API</a>
   </div>
   <span class="spacer"></span>
   <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="../user-guide/getting-started.html">Getting Started</a>
-    <a href="../user-guide/commands.html">Commands Reference</a>
+    <a href="../user-guide/commands.html">Commands</a>
     <a href="../user-guide/permissions.html">Permissions</a>
     <a href="../user-guide/arena-setup.html">Arena Setup</a>
     <a href="../user-guide/arena-instances.html">Arena Instances</a>
     <a href="../user-guide/gate-setup.html">Gate Setup</a>
     <a href="../user-guide/kit-setup.html">Kit Setup</a>
+    <a href="../user-guide/match-rules.html">Match Rules &amp; Limits</a>
     <a href="../user-guide/kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="../user-guide/tournaments.html">Tournament System</a>
     <a href="../user-guide/party-system.html">Party System</a>
     <a href="../user-guide/ffa.html">FFA Mode</a>
-    <a href="../user-guide/elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="../user-guide/spectating.html">Spectating</a>
+    <a href="../user-guide/match-effects.html">Match Effects</a>
+    <a href="../user-guide/tournaments.html">Tournaments</a>
+    <a href="../user-guide/elo-ranks.html">Elo &amp; Ranks</a>
     <a href="../user-guide/tiers.html">Tiers</a>
+    <a href="../user-guide/bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="../user-guide/match-history.html">Match History</a>
-    <a href="../user-guide/menus.html">Dialog Menus</a>
+    <a href="../user-guide/menus.html">Menus &amp; Dialogs</a>
     <a href="../user-guide/settings.html">Player Settings</a>
     <a href="../user-guide/practice-features.html">Practice Features</a>
     <a href="../user-guide/country.html">Country Flags</a>
     <a href="../user-guide/advancements.html">Advancements</a>
     <a href="../user-guide/configuration.html">Configuration Files</a>
     <a href="../user-guide/world-isolation.html">World Isolation</a>
-    <a href="../user-guide/migration.html">Migration Guide</a>
-    <a href="../user-guide/placeholders.html">PlaceholderAPI</a>
+    <a href="../user-guide/migration.html">Updating &amp; Migration</a>
+    <a href="../user-guide/placeholders.html">Placeholders</a>
     <a href="../user-guide/troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="overview.html">Overview &amp; Setup</a>
-    <a href="services.html" class="active">Services Reference</a>
-    <a href="events.html">Events Reference</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events</a>
     <a href="models.html">Data Models</a>
     <a href="examples.html">Code Examples</a>
   </div>
@@ -125,7 +129,7 @@ Manages active duel instances, invitations, and match structures:</p>
 
 <h2>StatsService</h2>
 <p>Interface: <code>com.shyamstudio.shyamduels.api.stats.StatsService</code><br/>
-Fetches and updates player ELO ratings, kills, deaths, winstreaks, and ranks:</p>
+Fetches and updates player Elo ratings, kills, deaths, winstreaks, and ranks:</p>
 <div class="table-wrap">
 <table>
   <thead>
@@ -181,7 +185,7 @@ Fetches and updates player ELO ratings, kills, deaths, winstreaks, and ranks:</p
     <tr>
       <td><code>recordWin(Player winner, Collection&lt;UUID&gt; opponents)</code></td>
       <td>void</td>
-      <td>Records a win and applies ELO changes against the given opponents.</td>
+      <td>Records a win and applies Elo changes against the given opponents.</td>
     </tr>
     <tr>
       <td><code>recordLoss(Player loser)</code></td>
@@ -191,7 +195,7 @@ Fetches and updates player ELO ratings, kills, deaths, winstreaks, and ranks:</p
     <tr>
       <td><code>recordLoss(Player loser, Collection&lt;UUID&gt; opponents)</code></td>
       <td>void</td>
-      <td>Records a loss and applies ELO changes against the given opponents.</td>
+      <td>Records a loss and applies Elo changes against the given opponents.</td>
     </tr>
     <tr>
       <td><code>getKills(UUID uuid)</code></td>
@@ -216,22 +220,22 @@ Fetches and updates player ELO ratings, kills, deaths, winstreaks, and ranks:</p
     <tr>
       <td><code>getElo(UUID uuid)</code></td>
       <td>int</td>
-      <td>Convenience getter for a player's current ELO rating.</td>
+      <td>Convenience getter for a player's current Elo rating.</td>
     </tr>
     <tr>
       <td><code>getRank(Player player)</code></td>
       <td>Rank</td>
-      <td>Resolves the player's current rank from their ELO.</td>
+      <td>Resolves the player's current rank from their Elo.</td>
     </tr>
     <tr>
       <td><code>isEloEnabled()</code></td>
       <td>boolean</td>
-      <td>Whether the ELO system is enabled.</td>
+      <td>Whether the Elo system is enabled.</td>
     </tr>
     <tr>
       <td><code>shouldUpdateElo(Duel duel)</code></td>
       <td>boolean</td>
-      <td>Whether ELO changes are applied for the given duel (module/match-type gating).</td>
+      <td>Whether Elo changes are applied for the given duel (module/match-type gating).</td>
     </tr>
     <tr>
       <td><code>saveStats(PlayerStats stats)</code></td>
@@ -251,7 +255,7 @@ Fetches and updates player ELO ratings, kills, deaths, winstreaks, and ranks:</p
     <tr>
       <td><code>getKitElo(UUID uuid, String kitName)</code></td>
       <td>int</td>
-      <td>Convenience getter for a player's ELO rating in a specific kit.</td>
+      <td>Convenience getter for a player's Elo rating in a specific kit.</td>
     </tr>
     <tr>
       <td><code>getKitWins(UUID uuid, String kitName)</code></td>
@@ -276,12 +280,12 @@ Fetches and updates player ELO ratings, kills, deaths, winstreaks, and ranks:</p
     <tr>
       <td><code>getTopPlayers(String stat, int limit)</code></td>
       <td>CompletableFuture&lt;List&lt;PlayerStats&gt;&gt;</td>
-      <td>Asynchronously fetches an overall leaderboard ordered by a stat (e.g. "elo", "kills", "wins", "winstreak").</td>
+      <td>Asynchronously fetches an overall leaderboard ordered by a stat (for example "elo", "kills", "wins", "winstreak").</td>
     </tr>
     <tr>
       <td><code>getTopPlayers(String kitName, String stat, int limit)</code> / <code>getTopKitPlayers(...)</code></td>
       <td>CompletableFuture&lt;List&lt;KitLeaderboardEntry&gt;&gt;</td>
-      <td>Asynchronously fetches per-kit leaderboard entries ordered by a stat (e.g. "elo", "wins", "kills", "killstreak", "winstreak").</td>
+      <td>Asynchronously fetches per-kit leaderboard entries ordered by a stat (for example "elo", "wins", "kills", "killstreak", "winstreak").</td>
     </tr>
   </tbody>
 </table>
@@ -643,7 +647,7 @@ Manages friend requests and friend list states:</p>
 Manages ranked/unranked matchmaking queues for solo players and parties:</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Key Methods</th><th>Description</th></tr></thead>
+  <thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead>
   <tbody>
     <tr><td><code>addPlayer(player, kit, mode)</code></td><td>void</td><td>Adds a player to a kit queue.</td></tr>
     <tr><td><code>joinRandomQueue(player, mode)</code></td><td>void</td><td>Queues for a random needed kit.</td></tr>
@@ -675,9 +679,10 @@ Manages ranked/unranked matchmaking queues for solo players and parties:</p>
 Controls FFA join/leave, arena state, and resets:</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Key Methods</th><th>Description</th></tr></thead>
+  <thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead>
   <tbody>
     <tr><td><code>joinFFA(player, arena)</code></td><td>void</td><td>Teleports a player into an FFA arena.</td></tr>
+    <tr><td><code>joinFFA(player, arena, kit)</code></td><td>void</td><td>Joins an FFA arena with a chosen kit from that arena. A null kit uses the default.</td></tr>
     <tr><td><code>leaveFFA(player)</code></td><td>void</td><td>Removes a player from FFA.</td></tr>
     <tr><td><code>handleDeath(player)</code></td><td>void</td><td>Processes FFA death (respawn/kill regen).</td></tr>
     <tr><td><code>getPlayerState(player)</code></td><td>FFAState</td><td><code>NONE</code>, <code>FFA_STARTING</code>, or <code>IN_FFA</code>.</td></tr>
@@ -699,7 +704,7 @@ Controls FFA join/leave, arena state, and resets:</p>
 <p>Interface: <code>com.shyamstudio.shyamduels.api.spectate.SpectatorService</code></p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Key Methods</th><th>Description</th></tr></thead>
+  <thead><tr><th>Method</th><th>Returns</th><th>Description</th></tr></thead>
   <tbody>
     <tr><td><code>joinSpectate(spectator, target)</code></td><td>void</td><td>Starts spectating a player's duel.</td></tr>
     <tr><td><code>leaveSpectate(spectator)</code></td><td>void</td><td>Stops spectating.</td></tr>
@@ -927,7 +932,7 @@ GeoIP detection, manual flag selection (/countryflags), display resolution and h
     <tr><td><code>getTexture(String iso)</code></td><td>String</td><td>Base64 texture for the code, or null.</td></tr>
     <tr><td><code>contains(String iso)</code></td><td>boolean</td><td>Whether the registry contains the code.</td></tr>
     <tr><td><code>getCountryCount()</code></td><td>int</td><td>Registered flag count (expected 224).</td></tr>
-    <tr><td><code>getDisplayName(String iso)</code></td><td>String</td><td>English name for the code (e.g. US -&gt; United States).</td></tr>
+    <tr><td><code>getDisplayName(String iso)</code></td><td>String</td><td>English name for the code (for example US -&gt; United States).</td></tr>
     <tr><td><code>getSortedDisplayNames()</code></td><td>List&lt;String&gt;</td><td>Cached sorted names for tab-completion (immutable).</td></tr>
     <tr><td><code>resolveIsoCode(String input)</code></td><td>String</td><td>Resolves ISO, full name, underscore or prefix to canonical ISO (or null).</td></tr>
     <tr><td><code>getFlagComponent(String iso)</code></td><td>Component</td><td>Adventure head component for the flag; empty if unknown.</td></tr>
@@ -1064,11 +1069,11 @@ Optional practice-module facade (available via <code>practice()</code> when the 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="overview.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Developer API Overview</span>
+    <span class="page-nav-title">Overview &amp; Setup</span>
   </a>
   <a class="page-nav-link next" href="events.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Events Reference</span>
+    <span class="page-nav-title">Events</span>
   </a>
 </div>
 

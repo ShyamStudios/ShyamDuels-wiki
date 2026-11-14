@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,40 +33,45 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
-    <a href="match-history.html" class="active">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
+    <a href="match-history.html">Match History</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
+
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Match History</div>
 <h1>Match History</h1>
 <p class="page-lead">Every finished duel is saved with each player's result, rating changes, combat counters, final health and final inventory. Players browse it in game; plugins and websites read it through the API.</p>
@@ -104,7 +109,7 @@
     <tr><td>Damage dealt and taken</td><td>In hearts</td></tr>
     <tr><td>Totems, golden apples, ender pearls, potions</td><td>Used during the match</td></tr>
     <tr><td>Health, absorption, hunger</td><td>When the player was eliminated or when the match ended</td></tr>
-    <tr><td>Final inventory</td><td>Click to open a read-only view: storage, armour and off hand</td></tr>
+    <tr><td>Final inventory</td><td>Click to open a read-only view: storage, armor and offhand</td></tr>
   </tbody>
 </table>
 </div>
@@ -131,13 +136,13 @@
 <p><code>ShyamDuelsAPI.matchHistory()</code> returns the <code>MatchHistoryService</code> (API 2.1): pages of a player's matches, one match with inventories, recent matches and matches since a time, all as <code>CompletableFuture</code>s. <code>MatchRecordedEvent</code> fires on the main thread when a match is saved. See <a href="../api/services.html">Services</a>, <a href="../api/models.html#match-history">Data Models</a> and <a href="../api/events.html">Events</a>.</p>
 
 <div class="page-navigation">
-  <a class="page-nav-link prev" href="tiers.html">
+  <a class="page-nav-link prev" href="bans-matchmaking.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Tiers</span>
+    <span class="page-nav-title">Bans &amp; Matchmaking</span>
   </a>
   <a class="page-nav-link next" href="menus.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Dialog Menus</span>
+    <span class="page-nav-title">Menus &amp; Dialogs</span>
   </a>
 </div>
 

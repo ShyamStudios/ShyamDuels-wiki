@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="user-guide/getting-started.html">Getting Started</a>
-    <a href="user-guide/commands.html">Commands Reference</a>
+    <a href="user-guide/commands.html">Commands</a>
     <a href="user-guide/permissions.html">Permissions</a>
     <a href="user-guide/arena-setup.html">Arena Setup</a>
     <a href="user-guide/arena-instances.html">Arena Instances</a>
     <a href="user-guide/gate-setup.html">Gate Setup</a>
     <a href="user-guide/kit-setup.html">Kit Setup</a>
+    <a href="user-guide/match-rules.html">Match Rules &amp; Limits</a>
     <a href="user-guide/kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="user-guide/tournaments.html">Tournament System</a>
     <a href="user-guide/party-system.html">Party System</a>
     <a href="user-guide/ffa.html">FFA Mode</a>
-    <a href="user-guide/elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="user-guide/spectating.html">Spectating</a>
+    <a href="user-guide/match-effects.html">Match Effects</a>
+    <a href="user-guide/tournaments.html">Tournaments</a>
+    <a href="user-guide/elo-ranks.html">Elo &amp; Ranks</a>
     <a href="user-guide/tiers.html">Tiers</a>
+    <a href="user-guide/bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="user-guide/match-history.html">Match History</a>
-    <a href="user-guide/menus.html">Dialog Menus</a>
+    <a href="user-guide/menus.html">Menus &amp; Dialogs</a>
     <a href="user-guide/settings.html">Player Settings</a>
     <a href="user-guide/practice-features.html">Practice Features</a>
     <a href="user-guide/country.html">Country Flags</a>
     <a href="user-guide/advancements.html">Advancements</a>
     <a href="user-guide/configuration.html">Configuration Files</a>
     <a href="user-guide/world-isolation.html">World Isolation</a>
-    <a href="user-guide/migration.html">Migration Guide</a>
-    <a href="user-guide/placeholders.html">PlaceholderAPI</a>
+    <a href="user-guide/migration.html">Updating &amp; Migration</a>
+    <a href="user-guide/placeholders.html">Placeholders</a>
     <a href="user-guide/troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="api/overview.html">Overview &amp; Setup</a>
-    <a href="api/services.html">Services Reference</a>
-    <a href="api/events.html">Events Reference</a>
+    <a href="api/services.html">Services</a>
+    <a href="api/events.html">Events</a>
     <a href="api/models.html">Data Models</a>
     <a href="api/examples.html">Code Examples</a>
   </div>
@@ -70,13 +74,13 @@
 
 <div class="hero">
   <div class="hero-title">ShyamDuels <span class="badge badge-green">v2.0</span></div>
-  <p style="font-size:1rem;color:var(--text-muted);max-width:650px;">High-performance 1v1 and team dueling plugin built for modern Paper servers. Features ELO ranked matchmaking, per-kit skill tiers with tier tests, match history, dialog menus, custom kit creation, a robust party system, FFA modes, and an extensive Java developer API.</p>
+  <p style="font-size:1rem;color:var(--text-muted);max-width:650px;">A duels and practice plugin for Paper servers. Ranked and unranked queues, Elo and tiers, parties, FFA, tournaments, match history, dialog menus, custom kits and a Java API.</p>
   <div class="hero-badges">
     <span class="badge badge-blue">Paper 1.21+</span>
     <span class="badge badge-gray">Java 21+</span>
-    <span class="badge badge-purple">MiniMessage Support</span>
+    <span class="badge badge-purple">MiniMessage</span>
     <span class="badge badge-yellow">SQLite &amp; MySQL</span>
-    <span class="badge badge-red">FAWE Integration</span>
+    <span class="badge badge-red">FAWE</span>
   </div>
   <div class="hero-btns">
     <a class="btn btn-primary" href="user-guide/getting-started.html">Get Started</a>
@@ -84,181 +88,156 @@
   </div>
 </div>
 
-<h2>Documentation Sections</h2>
+<h2>Guides</h2>
 <div class="feature-grid">
   <a class="feature-card" href="user-guide/getting-started.html">
     <div class="fc-icon">01</div>
     <div class="fc-title">Getting Started</div>
-    <div class="fc-desc">Learn how to install, set up lobby spawns, and configure your first duel kit and arena in under 10 minutes.</div>
+    <div class="fc-desc">Install the plugin and make your first kit and arena.</div>
   </a>
   <a class="feature-card" href="user-guide/commands.html">
     <div class="fc-icon">02</div>
-    <div class="fc-title">Commands Reference</div>
-    <div class="fc-desc">Exhaustive subcommands list for administrative configuration, party setups, and queue matchmaking control.</div>
+    <div class="fc-title">Commands</div>
+    <div class="fc-desc">Every player and admin command.</div>
   </a>
   <a class="feature-card" href="user-guide/permissions.html">
     <div class="fc-icon">03</div>
     <div class="fc-title">Permissions</div>
-    <div class="fc-desc">A complete reference of permission nodes including admin, player, VIP, and party capacity scopes.</div>
+    <div class="fc-desc">Player, VIP, party size, lobby and admin permissions.</div>
   </a>
   <a class="feature-card" href="user-guide/arena-setup.html">
     <div class="fc-icon">04</div>
     <div class="fc-title">Arena Setup</div>
-    <div class="fc-desc">Step-by-step guides to create regular duel arenas, block-building arenas, and FFA arenas.</div>
+    <div class="fc-desc">Duel, build and FFA arenas, clones, borders and shrinking.</div>
+  </a>
+  <a class="feature-card" href="user-guide/arena-instances.html">
+    <div class="fc-icon">05</div>
+    <div class="fc-title">Arena Instances</div>
+    <div class="fc-desc">Extra arena copies made on demand in their own world.</div>
   </a>
   <a class="feature-card" href="user-guide/gate-setup.html">
-    <div class="fc-icon">05</div>
+    <div class="fc-icon">06</div>
     <div class="fc-title">Gate Setup</div>
-    <div class="fc-desc">Configure Complex Door start gates with the video tutorial and full <code>/shyamduels gate</code> command reference.</div>
+    <div class="fc-desc">Start gates that open when the match begins.</div>
   </a>
   <a class="feature-card" href="user-guide/kit-setup.html">
-    <div class="fc-icon">06</div>
-    <div class="fc-title">Kit Configuration</div>
-    <div class="fc-desc">Snapshot inventory layouts, allow blocks for building, scan match-start splash potions, and configure kit rooms.</div>
+    <div class="fc-icon">07</div>
+    <div class="fc-title">Kit Setup</div>
+    <div class="fc-desc">Kits, kit rooms, categories, start potions and custom kits.</div>
+  </a>
+  <a class="feature-card" href="user-guide/match-rules.html">
+    <div class="fc-icon">08</div>
+    <div class="fc-title">Match Rules</div>
+    <div class="fc-desc">Rounds, kit types, custom kit rules and /duel settings.</div>
   </a>
   <a class="feature-card" href="user-guide/party-system.html">
-    <div class="fc-icon">07</div>
-    <div class="fc-title">Party System</div>
-    <div class="fc-desc">Configure party size limits, team splitting, party vs party matches, and party Free-For-All queues.</div>
+    <div class="fc-icon">09</div>
+    <div class="fc-title">Parties</div>
+    <div class="fc-desc">Party splits, party FFA and party vs party.</div>
+  </a>
+  <a class="feature-card" href="user-guide/ffa.html">
+    <div class="fc-icon">10</div>
+    <div class="fc-title">FFA</div>
+    <div class="fc-desc">Free for all arenas, kit choice and resets.</div>
+  </a>
+  <a class="feature-card" href="user-guide/spectating.html">
+    <div class="fc-icon">11</div>
+    <div class="fc-title">Spectating</div>
+    <div class="fc-desc">Spectator camera, follow mode and what spectators see.</div>
+  </a>
+  <a class="feature-card" href="user-guide/match-effects.html">
+    <div class="fc-icon">12</div>
+    <div class="fc-title">Match Effects</div>
+    <div class="fc-desc">Start elevator, death animation, round launch, win flight and more.</div>
   </a>
   <a class="feature-card" href="user-guide/tournaments.html">
-    <div class="fc-icon">08</div>
-    <div class="fc-title">Tournament System</div>
-    <div class="fc-desc">Automated single-elimination brackets, persistent schedulers across restarts, wave arena duels, and visual live GUIs.</div>
+    <div class="fc-icon">13</div>
+    <div class="fc-title">Tournaments</div>
+    <div class="fc-desc">Automatic brackets with schedules and live menus.</div>
   </a>
   <a class="feature-card" href="user-guide/elo-ranks.html">
-    <div class="fc-icon">09</div>
-    <div class="fc-title">ELO &amp; Ranks</div>
-    <div class="fc-desc">Explore the 34-tier rank progression system, formulas for matchmaking ELO, and rank multipliers.</div>
+    <div class="fc-icon">14</div>
+    <div class="fc-title">Elo &amp; Ranks</div>
+    <div class="fc-desc">How Elo works and the rank list.</div>
   </a>
   <a class="feature-card" href="user-guide/tiers.html">
-    <div class="fc-icon">10</div>
+    <div class="fc-icon">15</div>
     <div class="fc-title">Tiers</div>
-    <div class="fc-desc">Per-kit tiers LT5 to HT1 earned in tier tests, readiness bars, tier leaderboards, and a McPvP-style setup where every part can be toggled.</div>
+    <div class="fc-desc">Kit tiers LT5 to HT1 earned in tier tests.</div>
+  </a>
+  <a class="feature-card" href="user-guide/bans-matchmaking.html">
+    <div class="fc-icon">16</div>
+    <div class="fc-title">Bans &amp; Matchmaking</div>
+    <div class="fc-desc">Duel bans and opponent filters.</div>
   </a>
   <a class="feature-card" href="user-guide/match-history.html">
-    <div class="fc-icon">11</div>
+    <div class="fc-icon">17</div>
     <div class="fc-title">Match History</div>
-    <div class="fc-desc">Every duel saved with results, rating changes, totems, health and the final inventory. Browse with /matchhistory or read it through the API.</div>
+    <div class="fc-desc">Every duel saved with results and inventories.</div>
   </a>
   <a class="feature-card" href="user-guide/menus.html">
-    <div class="fc-icon">12</div>
-    <div class="fc-title">Dialog Menus</div>
-    <div class="fc-desc">Modern dialog versions of the queue, duel, stats, tier, settings and history menus, with Back navigation and hover descriptions.</div>
+    <div class="fc-icon">18</div>
+    <div class="fc-title">Menus &amp; Dialogs</div>
+    <div class="fc-desc">Chest menus, dialog menus and kit placeholders.</div>
+  </a>
+  <a class="feature-card" href="user-guide/settings.html">
+    <div class="fc-icon">19</div>
+    <div class="fc-title">Player Settings</div>
+    <div class="fc-desc">Every option in /settings and custom toggles.</div>
   </a>
   <a class="feature-card" href="user-guide/practice-features.html">
-    <div class="fc-icon">13</div>
+    <div class="fc-icon">20</div>
     <div class="fc-title">Practice Features</div>
-    <div class="fc-desc">Practice duels, totem training, golden heads, death messages, VIP kit tools, and legacy command aliases.</div>
+    <div class="fc-desc">Practice duels, totem training, golden heads and VIP tools.</div>
   </a>
-  <a class="feature-card" href="user-guide/migration.html">
-    <div class="fc-icon">14</div>
-    <div class="fc-title">Upgrades &amp; Migration</div>
-    <div class="fc-desc">Update an existing ShyamDuels server with preserved configuration, or import supported StrikePractice data.</div>
-  </a>
-  <a class="feature-card" href="user-guide/configuration.html">
-    <div class="fc-icon">15</div>
-    <div class="fc-title">Configuration Files</div>
-    <div class="fc-desc">Detailed breakdowns of config.yml, database.yml, ranks.yml, tab configs, menus, and runtime data files.</div>
-  </a>
-  <a class="feature-card" href="user-guide/placeholders.html">
-    <div class="fc-icon">16</div>
-    <div class="fc-title">PlaceholderAPI</div>
-    <div class="fc-desc">Every %shyamduels_% variable: stats, queue, party, practice toggles, relational nametag colors, and tab tokens.</div>
+  <a class="feature-card" href="user-guide/country.html">
+    <div class="fc-icon">21</div>
+    <div class="fc-title">Country Flags</div>
+    <div class="fc-desc">Flags next to names, and who may hide them.</div>
   </a>
   <a class="feature-card" href="user-guide/advancements.html">
-    <div class="fc-icon">17</div>
+    <div class="fc-icon">22</div>
     <div class="fc-title">Advancements</div>
-    <div class="fc-desc">Challenge and achievement system: 9 tabs, 36 triggers, tree GUIs, toasts, points, and a step-by-step creation guide.</div>
+    <div class="fc-desc">Goals with points, toasts and rewards.</div>
   </a>
-  <a class="feature-card" href="api/overview.html">
-    <div class="fc-icon">18</div>
-    <div class="fc-title">Developer API</div>
-    <div class="fc-desc">Access duel services, custom events, entity models, and code examples for integration.</div>
-  </a>
-</div>
-
-<h2>Optional Capacity and Gameplay Features</h2>
-<p>New features are opt-in where noted; updating the plugin JAR does not automatically switch a dedicated practice server to instances or world isolation.</p>
-<div class="feature-grid">
-  <a class="feature-card" href="user-guide/arena-instances.html">
-    <div class="fc-title">Arena Instances &amp; Automatic Capacity</div>
-    <div class="fc-desc">Selected schematic templates, fixed pools, bounded expansion, commands, and safe upgrade/recovery instructions.</div>
+  <a class="feature-card" href="user-guide/configuration.html">
+    <div class="fc-icon">23</div>
+    <div class="fc-title">Configuration</div>
+    <div class="fc-desc">Every file and section, explained.</div>
   </a>
   <a class="feature-card" href="user-guide/world-isolation.html">
-    <div class="fc-title">Optional World Isolation</div>
-    <div class="fc-desc">Practice-world command and feature scope, mixed-world limitations, and inventory precautions.</div>
+    <div class="fc-icon">24</div>
+    <div class="fc-title">World Isolation</div>
+    <div class="fc-desc">Keep ShyamDuels inside its own worlds.</div>
   </a>
-  <a class="feature-card" href="user-guide/practice-features.html#xp-round-animation">
-    <div class="fc-title">Round Effects &amp; Queue Streaks</div>
-    <div class="fc-desc">Client-only XP score/skull animation and independent ranked/unranked 1v1 streak lore.</div>
+  <a class="feature-card" href="user-guide/migration.html">
+    <div class="fc-icon">25</div>
+    <div class="fc-title">Updating &amp; Migration</div>
+    <div class="fc-desc">Update safely, and import from StrikePractice.</div>
+  </a>
+  <a class="feature-card" href="user-guide/placeholders.html">
+    <div class="fc-icon">26</div>
+    <div class="fc-title">Placeholders</div>
+    <div class="fc-desc">All PlaceholderAPI placeholders and tab tokens.</div>
+  </a>
+  <a class="feature-card" href="user-guide/troubleshooting.html">
+    <div class="fc-icon">27</div>
+    <div class="fc-title">Troubleshooting</div>
+    <div class="fc-desc">Fixes for common problems.</div>
+  </a>
+  <a class="feature-card" href="api/overview.html">
+    <div class="fc-icon">28</div>
+    <div class="fc-title">Developer API</div>
+    <div class="fc-desc">Services, events, models and code examples.</div>
   </a>
 </div>
-<p>See <a href="user-guide/configuration.html#combat-death-drops">mode-specific death loot</a>, <a href="user-guide/arena-setup.html#border-shrinking">border warning sounds</a>, and <a href="user-guide/migration.html#existing-shyamduels">existing-server upgrade instructions</a>.</p>
 
-<h2>Core Requirements</h2>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Dependency</th>
-      <th>Minimum Version</th>
-      <th>Role in Plugin</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Paper / Spigot</strong></td>
-      <td>1.21+</td>
-      <td>Server core. Paper is recommended for async performance features.</td>
-    </tr>
-    <tr>
-      <td><strong>Java</strong></td>
-      <td>21+</td>
-      <td>Java 21 or newer. The plugin will not load on older JVM versions.</td>
-    </tr>
-    <tr>
-      <td><strong>FastAsyncWorldEdit (FAWE)</strong></td>
-      <td>2.x</td>
-      <td>Required. Saves arena schematics and handles instant block-rollback after duels.</td>
-    </tr>
-    <tr>
-      <td><strong>LuckPerms</strong></td>
-      <td>5.x</td>
-      <td>Required. Handles permissions for VIP tiers, limits, and admin overrides.</td>
-    </tr>
-    <tr>
-      <td><strong>PlaceholderAPI</strong></td>
-      <td>2.11+</td>
-      <td>Required. Exports match stats, ranks, and player states for scoreboards and chat.</td>
-    </tr>
-    <tr>
-      <td><strong>packetevents</strong></td>
-      <td>2.x</td>
-      <td>Required. Manages network packets for scoreboards, tab lists, and nametags.</td>
-    </tr>
-    <tr>
-      <td><strong>Nexo</strong></td>
-      <td>Latest</td>
-      <td>Optional. Enables custom menu icons via Nexo item IDs in GUI and item configs.</td>
-    </tr>
-    <tr>
-      <td><strong>FancyNpcs</strong></td>
-      <td>Latest</td>
-      <td>Optional. Required for NPC-driven tab/nametag hooks when configured.</td>
-    </tr>
-    <tr>
-      <td><strong>SkinsRestorer</strong></td>
-      <td>Latest</td>
-      <td>Optional. Provides skin textures for tab heads and bracket displays.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2>What You Need</h2>
+<p>Paper 1.21 or newer (or a Paper fork) and Java 21. Spigot and Folia are not supported. You also need FastAsyncWorldEdit, LuckPerms, PlaceholderAPI and packetevents. See <a href="user-guide/getting-started.html#requirements">Getting Started</a> for the full list.</p>
 
 <div class="alert alert-note">
-  <div class="alert-title">Dependency Boot Constraints</div>
-  FAWE, LuckPerms, PlaceholderAPI, and packetevents are required at startup. Nexo, FancyNpcs, and SkinsRestorer are optional soft-dependencies (declared in <code>plugin.yml</code> softdepend).
+  <div class="alert-title">Updating?</div>
+  New features are often off on servers that update. See <a href="user-guide/migration.html#what-changes">What Updates Turn On or Off</a>.
 </div>
 
 </main>

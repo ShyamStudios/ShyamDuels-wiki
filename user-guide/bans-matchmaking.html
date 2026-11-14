@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Bans &amp; Matchmaking: ShyamDuels</title>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<nav class="topnav">
+  <a class="logo-container" href="../index.html">
+    <img src="../shyam.webp" alt="ShyamDuels Logo" class="logo-img"/>
+    <span class="logo-text">ShyamDuels</span>
+  </a>
+  <span class="divider">/</span>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
+    <a href="../api/overview.html">Developer API</a>
+  </div>
+  <span class="spacer"></span>
+  <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.9 12.9 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    Discord
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</nav>
+<div id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">User Guide</span>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="commands.html">Commands</a>
+    <a href="permissions.html">Permissions</a>
+    <a href="arena-setup.html">Arena Setup</a>
+    <a href="arena-instances.html">Arena Instances</a>
+    <a href="gate-setup.html">Gate Setup</a>
+    <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
+    <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
+    <a href="party-system.html">Party System</a>
+    <a href="ffa.html">FFA Mode</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
+    <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
+    <a href="match-history.html">Match History</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
+    <a href="settings.html">Player Settings</a>
+    <a href="practice-features.html">Practice Features</a>
+    <a href="country.html">Country Flags</a>
+    <a href="advancements.html">Advancements</a>
+    <a href="configuration.html">Configuration Files</a>
+    <a href="world-isolation.html">World Isolation</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">Developer API</span>
+    <a href="../api/overview.html">Overview &amp; Setup</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
+    <a href="../api/models.html">Data Models</a>
+    <a href="../api/examples.html">Code Examples</a>
+  </div>
+</aside>
+<main class="content">
+
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Bans &amp; Matchmaking</div>
+<h1>Bans &amp; Matchmaking</h1>
+<p class="page-lead">Ban players from ranked play or from all duels, and let players choose which opponents the ranked queue may match them with.</p>
+
+<h2 id="duel-bans">Duel Bans</h2>
+<p>A duel ban stops a player from playing without banning them from the server. Bans are saved in the database, so they stay after a restart, and they also work for offline players.</p>
+
+<h3>Commands</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/duelban &lt;player&gt; &lt;length|perm&gt; [ranked|all] [reason]</code></td><td>Bans a player. Without a type, <code>bans.default-type</code> is used.</td></tr>
+    <tr><td><code>/duelban info &lt;player&gt;</code></td><td>Shows the ban: type, time left, who banned and the reason. Alias: <code>/duelban check</code>.</td></tr>
+    <tr><td><code>/duelunban &lt;player&gt;</code></td><td>Removes the ban.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Permission: <code>shyamduels.admin.ban</code>. Players with <code>shyamduels.ban.bypass</code> ignore bans.</p>
+<p>Lengths: <code>30m</code>, <code>12h</code>, <code>7d</code>, <code>2w</code>, mixed like <code>1d12h</code>, or <code>perm</code> for a ban that never ends.</p>
+
+<h3>Ban types</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Type</th><th>Blocks</th></tr></thead>
+  <tbody>
+    <tr><td><code>ranked</code></td><td>Ranked queues and tier tests.</td></tr>
+    <tr><td><code>all</code></td><td>Everything in <code>ranked</code>, plus unranked queues, party queues, duel requests and FFA.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Settings</h3>
+<pre><code>bans:
+  enabled: true
+  default-type: RANKED        # used when the command does not name a type
+  remove-from-queue: true     # take a newly banned online player out of the queues the ban blocks
+  nametag:
+    enabled: true
+    tag: "&lt;#FF5555&gt;&lt;b&gt;BANNED&lt;/b&gt;&lt;/#FF5555&gt; "       # in front of the nametag for ranked bans
+    tag-all: "&lt;#FF5555&gt;&lt;b&gt;BANNED&lt;/b&gt;&lt;/#FF5555&gt; "   # for all-duel bans</code></pre>
+<p>Messages are in <code>lang/messages.yml</code> under <code>bans:</code>.</p>
+
+<h3>Placeholders</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Placeholder</th><th>Shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>%shyamduels_banned%</code></td><td><code>true</code> or <code>false</code></td></tr>
+    <tr><td><code>%shyamduels_ban_type%</code></td><td>Ban type, for example "ranked play"</td></tr>
+    <tr><td><code>%shyamduels_ban_time_left%</code></td><td>Time left, or "permanent"</td></tr>
+    <tr><td><code>%shyamduels_ban_reason%</code></td><td>The reason</td></tr>
+    <tr><td><code>%shyamduels_ban_tag%</code></td><td>The nametag tag while banned, empty when not banned</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="matchmaking-filters">Matchmaking Filters</h2>
+<p>Players can pick filters in <code>/settings</code> under <strong>Matchmaking</strong>. The ranked 1v1 queue then only matches them with opponents who pass their filters. A match only starts when <strong>both</strong> players pass each other's filters.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Filter</th><th>What it checks</th><th>Needs</th></tr></thead>
+  <tbody>
+    <tr><td>Minimum tier</td><td>The opponent holds at least this tier in the queued kit.</td><td><code>tiers.yml</code> enabled</td></tr>
+    <tr><td>Elo range</td><td>The Elo difference in the queued kit is not bigger than this.</td><td>Nothing</td></tr>
+    <tr><td>Top ranking</td><td>The opponent is in the top N of the overall tier leaderboard.</td><td><code>tiers.yml</code> enabled</td></tr>
+  </tbody>
+</table>
+</div>
+<p>So nobody waits forever, filters stop applying once a player has waited <code>relax-after-seconds</code>.</p>
+<pre><code>matchmaking-filters:
+  enabled: true
+  unranked: false              # also use filters in unranked 1v1 queues
+  relax-after-seconds: 60      # 0 = filters never relax
+  min-tier:
+    enabled: true
+    options: [LT5, HT5, LT4, HT4, LT3, HT3, LT2, HT2, LT1, HT1]
+  elo-range:
+    enabled: true
+    options: [100, 200, 300, 500]
+  top-ranking:
+    enabled: true
+    options: [10, 50, 100, 500, 1000]</code></pre>
+<p>Servers that update from an older version get <code>enabled: false</code>. In the chest settings menu the button is <code>settings.items.matchmaking-filters</code> in <code>menus/player-settings.yml</code>. On updated servers it has no slot yet, so give it one to show it. The dialog settings menu shows it without changes.</p>
+
+<div class="page-navigation">
+  <a class="page-nav-link prev" href="tiers.html">
+    <span class="page-nav-label">Previous Page</span>
+    <span class="page-nav-title">Tiers</span>
+  </a>
+  <a class="page-nav-link next" href="match-history.html">
+    <span class="page-nav-label">Next Page</span>
+    <span class="page-nav-title">Match History</span>
+  </a>
+</div>
+
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

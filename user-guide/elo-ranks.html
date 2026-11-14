@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>ELO &amp; Ranks: ShyamDuels</title>
+<title>Elo &amp; Ranks: ShyamDuels</title>
 <link rel="stylesheet" href="../assets/style.css"/>
 </head>
 <body>
@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,254 +33,204 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html" class="active">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
 
-<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>ELO &amp; Ranks</div>
-<h1>ELO &amp; Ranks</h1>
-<p class="page-lead">How ELO calculations function, details on the 34-tier rank progression tree, and rank customization guides.</p>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Elo &amp; Ranks</div>
+<h1>Elo &amp; Ranks</h1>
+<p class="page-lead">How Elo goes up and down, the 34 default ranks, and how to make your own ranks in <code>ranks.yml</code>.</p>
 
-<h2>How ELO Matchmaking Works</h2>
-<p>The ELO system measures a player's relative skill level. All players start at <strong>1000 ELO</strong>. Following an eligible matchmaking duel, ratings are adjusted as follows:</p>
-
-<h3>Step-by-Step ELO Example Scenario</h3>
-<p>To see how ELO is calculated, let's look at a match between two players:</p>
+<h2 id="how">How Elo Works</h2>
+<p>Elo shows how good a player is. Every player starts at <code>starting-elo</code> (1000). After a ranked match the winner gains Elo and the loser loses Elo.</p>
 <ul>
-  <li><strong>WeThink</strong>: Overall ELO of <strong>1200</strong> (Gold V rank).</li>
-  <li><strong>ErRoR25</strong>: Overall ELO of <strong>1000</strong> (Silver V rank).</li>
+  <li>Beat a stronger player: you gain a lot.</li>
+  <li>Beat a weaker player: you gain a little.</li>
+  <li>Lose to a weaker player: you lose a lot.</li>
+  <li>Higher ranks lose more Elo on a loss (the rank's <code>loss-multiplier</code>).</li>
 </ul>
 
-<h4>Step 1: Expected Score Calculation</h4>
-<p>First, the plugin calculates the <strong>Expected Score</strong> (win probability) for each player. Because WeThink has a higher rating, WeThink is expected to have a higher chance of winning:</p>
-<ul>
-  <li>
-    <strong>WeThink's Expected Score:</strong>
-    <pre><code>Expected = 1 / (1 + 10^((1000 - 1200) / 400))
-Expected = 1 / (1 + 10^(-0.5))
-Expected = 1 / (1 + 0.316) ≈ 0.76 (76% chance of winning)</code></pre>
-  </li>
-  <li>
-    <strong>ErRoR25's Expected Score:</strong>
-    <pre><code>Expected = 1 / (1 + 10^((1200 - 1000) / 400))
-Expected = 1 / (1 + 10^(0.5))
-Expected = 1 / (1 + 3.162) ≈ 0.24 (24% chance of winning)</code></pre>
-  </li>
-</ul>
-
-<h4>Step 2: Calculate Rating Adjustments (Win / Loss Scenarios)</h4>
-<p>Ratings are computed using the default parameters: <code>base-gain: 25</code>, <code>base-loss: 20</code>, <code>min-gain: 1</code>, <code>max-gain: 40</code>, <code>min-loss: 1</code>, and <code>max-loss: 40</code> (verified against <code>EloSettings.java</code>).</p>
-
-<h5>Scenario A: WeThink Wins (The expected outcome)</h5>
-<ul>
-  <li>
-    <strong>WeThink's Elo Gain:</strong>
-    <pre><code>Gain = base-gain * 2.0 * (1.0 - Expected)
-Gain = 25 * 2.0 * (1.0 - 0.76) = 50 * 0.24 = 12.0
-Gain = clamp(min-gain, max-gain, round(12.0)) = +12 ELO</code></pre>
-    <p>WeThink's ELO increases from 1200 to <strong>1212</strong>.</p>
-  </li>
-  <li>
-    <strong>ErRoR25's Elo Loss:</strong>
-    <pre><code>Loss = base-loss * 2.0 * Expected
-Loss = 20 * 2.0 * 0.24 = 9.6
-Loss = Loss * 0.70x (Silver V loss multiplier) = 6.72
-Loss = clamp(min-loss, max-loss, round(6.72)) = -7 ELO</code></pre>
-    <p>ErRoR25's ELO decreases from 1000 to <strong>993</strong>.</p>
-  </li>
-</ul>
-
-<h5>Scenario B: ErRoR25 Wins (The upset outcome)</h5>
-<ul>
-  <li>
-    <strong>ErRoR25's Elo Gain:</strong>
-    <pre><code>Gain = base-gain * 2.0 * (1.0 - Expected)
-Gain = 25 * 2.0 * (1.0 - 0.24) = 50 * 0.76 = 38.0
-Gain = clamp(min-gain, max-gain, round(38.0)) = +38 ELO</code></pre>
-    <p>ErRoR25's ELO increases from 1000 to <strong>1038</strong> (a much larger gain since this was an upset victory).</p>
-  </li>
-  <li>
-    <strong>WeThink's Elo Loss:</strong>
-    <pre><code>Loss = base-loss * 2.0 * Expected
-Loss = 20 * 2.0 * 0.76 = 30.4
-Loss = Loss * 0.80x (Silver III loss multiplier) = 24.32
-Loss = clamp(min-loss, max-loss, round(24.32)) = -24 ELO</code></pre>
-    <p>WeThink's ELO decreases from 1200 to <strong>1176</strong>.</p>
-  </li>
-</ul>
-
-<p>ELO cannot drop below the configured <code>min-elo</code> (default 0). FFA matches and deaths do not affect ELO ratings.</p>
-
-<h2>How Min/Max Gain & Loss Work Together</h2>
-<p>The <code>min-gain</code>, <code>max-gain</code>, <code>min-loss</code>, and <code>max-loss</code> settings act as a safety range for ELO adjustments. They prevent extreme rating swings (such as losing hundreds of points in a single match) while ensuring there is always a meaningful rating change. For example, a win against a far stronger player is capped at <code>max-gain</code> (40 ELO) instead of awarding a massive rating boost, and a defeat by a far weaker player is capped at <code>max-loss</code> (40 ELO) to avoid excessive penalty. Conversely, the <code>min-gain</code> and <code>min-loss</code> floors guarantee that players always receive a token rating change (at least 1 ELO) even for completely expected matches.</p>
-
-<h2>Overall ELO vs. Per-Kit ELO</h2>
-<p>The plugin tracks two types of Elo metrics:</p>
-<ul>
-  <li><strong>Overall ELO</strong>: Used as the primary skill seed for matchmaking. The expected score and the resulting delta (gain/loss) are calculated using the overall Elo of the participants.</li>
-  <li><strong>Per-Kit ELO</strong>: Tracks a player's skill specific to each kit category. When a player wins or loses a match, their per-kit Elo is updated by the <em>exact same delta</em> computed from the overall Elo matchmaking formula.</li>
-</ul>
-
-<div class="alert alert-note">
-  <div class="alert-title">Custom Kits ELO Toggle</div>
-  <p>Per-kit ELO is tracked for all standard official kits (including player-edited loadouts of internal kits). ELO/Win-Loss for custom-kit-system fights depends on the <code>elo.custom-kits</code> toggle in <code>ranks.yml</code>. If this option is set to <code>false</code>, custom kit matches are unranked; Kill/Death still update so K/D stays meaningful. Which match types count as ranked is controlled separately via <code>elo.match-types.*</code>.</p>
-</div>
-
-<div class="alert alert-note">
-  <div class="alert-title">ELO Settings in ranks.yml</div>
-  Options: <code>elo.rank-system</code>, <code>elo.enabled</code>, <code>elo.custom-kits</code>, <code>elo.match-types.*</code>, <code>elo.base-gain</code>, <code>elo.base-loss</code>, <code>elo.kill-gain</code>, <code>elo.opponent-based</code>, <code>elo.min-elo</code>, <code>elo.min-gain</code>, <code>elo.max-gain</code>, <code>elo.min-loss</code>, <code>elo.max-loss</code>, <code>elo.starting-elo</code>, <code>elo.anti-farm.*</code>, and <code>elo.progress-bar.*</code>.
-</div>
-
-<div class="alert alert-note">
-  <div class="alert-title">Ranked match types &amp; anti-farm</div>
-  <p><code>QueueType</code> is <code>RANKED</code> / <code>UNRANKED</code> (accepts <code>r</code> / <code>u</code> / <code>casual</code> aliases). Which <code>EloMatchTypes</code> count as ranked is controlled by <code>elo.match-types.*</code> (keys: <code>duel, queue, unranked-queue, unranked-duel, party, party-vs-party, party-split, team-battle, party-ffa (ffa alias), rematch, tournament</code>). Defaults: <code>duel</code> and <code>queue</code> true, the rest false.</p>
-  <p>Anti-farm has two namespaces: <code>elo.anti-farm.*</code> (ELO gates: <code>cooldown-hours</code> default 3, <code>max-wins-per-opponent</code> default 2) and <code>death-messages.kill-commands.anti-farm.*</code> (kill-reward gates: <code>SAME_IP</code> / <code>REPEAT_WINS</code> via <code>canAwardAntiFarmReward</code>).</p>
-</div>
-
-<h2>Default Ranks Database</h2>
-<p>The 34 default ranks below ship in the bundled <code>ranks.yml</code> resource and are copied to <code>plugins/ShyamDuels/ranks.yml</code> on first start, where you can edit them:</p>
+<h3 id="example">Example</h3>
+<p>WeThink has 1200 Elo (Silver III). ErRoR25 has 1000 Elo (Silver V). With the default settings (<code>base-gain: 20</code>, <code>base-loss: 20</code>), WeThink is expected to win about 76% of the time.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Rank Tier</th>
-      <th>ELO Range</th>
-      <th>Loss Multiplier</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Who wins</th><th>WeThink</th><th>ErRoR25</th></tr></thead>
   <tbody>
-    <tr><td>Bronze V</td><td>0 - 199</td><td>0.40x</td></tr>
-    <tr><td>Bronze IV</td><td>200 - 399</td><td>0.45x</td></tr>
-    <tr><td>Bronze III</td><td>400 - 599</td><td>0.50x</td></tr>
-    <tr><td>Bronze II</td><td>600 - 799</td><td>0.55x</td></tr>
-    <tr><td>Bronze I</td><td>800 - 999</td><td>0.60x</td></tr>
-    <tr><td>Silver V</td><td>1000 - 1099</td><td>0.70x</td></tr>
-    <tr><td>Silver IV</td><td>1100 - 1199</td><td>0.75x</td></tr>
-    <tr><td>Silver III</td><td>1200 - 1299</td><td>0.80x</td></tr>
-    <tr><td>Silver II</td><td>1300 - 1399</td><td>0.85x</td></tr>
-    <tr><td>Silver I</td><td>1400 - 1499</td><td>0.90x</td></tr>
-    <tr><td>Gold V</td><td>1500 - 1599</td><td>1.00x</td></tr>
-    <tr><td>Gold IV</td><td>1600 - 1699</td><td>1.05x</td></tr>
-    <tr><td>Gold III</td><td>1700 - 1799</td><td>1.10x</td></tr>
-    <tr><td>Gold II</td><td>1800 - 1899</td><td>1.15x</td></tr>
-    <tr><td>Gold I</td><td>1900 - 1999</td><td>1.20x</td></tr>
-    <tr><td>Platinum V</td><td>2000 - 2099</td><td>1.25x</td></tr>
-    <tr><td>Platinum IV</td><td>2100 - 2199</td><td>1.30x</td></tr>
-    <tr><td>Platinum III</td><td>2200 - 2299</td><td>1.35x</td></tr>
-    <tr><td>Platinum II</td><td>2300 - 2399</td><td>1.40x</td></tr>
-    <tr><td>Platinum I</td><td>2400 - 2499</td><td>1.45x</td></tr>
-    <tr><td>Diamond V</td><td>2500 - 2599</td><td>1.50x</td></tr>
-    <tr><td>Diamond IV</td><td>2600 - 2699</td><td>1.55x</td></tr>
-    <tr><td>Diamond III</td><td>2700 - 2799</td><td>1.60x</td></tr>
-    <tr><td>Diamond II</td><td>2800 - 2899</td><td>1.65x</td></tr>
-    <tr><td>Diamond I</td><td>2900 - 2999</td><td>1.70x</td></tr>
-    <tr><td>Crown V</td><td>3000 - 3099</td><td>1.75x</td></tr>
-    <tr><td>Crown IV</td><td>3100 - 3199</td><td>1.80x</td></tr>
-    <tr><td>Crown III</td><td>3200 - 3299</td><td>1.85x</td></tr>
-    <tr><td>Crown II</td><td>3300 - 3399</td><td>1.90x</td></tr>
-    <tr><td>Crown I</td><td>3400 - 3499</td><td>1.95x</td></tr>
-    <tr><td>Ace</td><td>3500 - 3999</td><td>2.00x</td></tr>
-    <tr><td>Ace Master</td><td>4000 - 4499</td><td>2.25x</td></tr>
-    <tr><td>Ace Dominator</td><td>4500 - 4999</td><td>2.50x</td></tr>
+    <tr><td>WeThink (expected)</td><td>+10 (to 1210)</td><td>-7 (to 993)</td></tr>
+    <tr><td>ErRoR25 (upset)</td><td>-24 (to 1176)</td><td>+30 (to 1030)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>How it is worked out:</p>
+<pre><code>expected = 1 / (1 + 10^((opponent - you) / 400))
+gain     = base-gain x 2 x (1 - expected)
+loss     = base-loss x 2 x expected x your rank's loss-multiplier</code></pre>
+<p>A gain is kept between <code>min-gain</code> (1) and <code>max-gain</code> (40). A loss is kept between <code>min-loss</code> (1) and <code>max-loss</code> (40). Elo never goes below <code>min-elo</code> (0). Set <code>opponent-based: false</code> for a fixed gain and loss.</p>
+
+<h2 id="kit-elo">Overall Elo and Kit Elo</h2>
+<ul>
+  <li><strong>Overall Elo</strong> is used to work out the change.</li>
+  <li><strong>Kit Elo</strong> is kept for each kit and changes by the same amount.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+<p>All Elo settings are in <code>ranks.yml</code> under <code>elo:</code>.</p>
+<pre><code>elo:
+  enabled: true
+  rank-system: true
+  custom-kits: false       # true = custom kit fights change Elo too
+  match-types:             # which matches change Elo and wins/losses
+    duel: true
+    queue: true
+    party: false
+    party-vs-party: false
+    party-split: false
+    team-battle: false
+    party-ffa: false
+    ffa: false
+    rematch: false
+  base-gain: 20
+  base-loss: 20
+  kill-gain: 5
+  min-elo: 0
+  starting-elo: 1000
+  opponent-based: true
+  min-gain: 1
+  max-gain: 40
+  min-loss: 1
+  max-loss: 40
+  anti-farm:
+    enabled: true
+    cooldown-hours: 2          # time window for the two rules below
+    max-wins-per-opponent: 5   # wins against the same player that count
+    block-same-ip: true        # no Elo for players with the same IP
+  progress-bar:                # %shyamduels_elo_bar%
+    length: 10
+    completed-symbol: "■"
+    uncompleted-symbol: "■"
+    completed-color: "&lt;#00FF88&gt;"
+    uncompleted-color: "&lt;#555555&gt;"</code></pre>
+<p>Matches that do not change Elo still count kills and deaths. FFA never changes Elo. Reload with <code>/sd reload-ranks</code>.</p>
+
+<h2 id="ranks">Default Ranks</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Rank</th><th>Elo</th><th>Loss multiplier</th></tr></thead>
+  <tbody>
+    <tr><td>Bronze V</td><td>0 to 199</td><td>0.40x</td></tr>
+    <tr><td>Bronze IV</td><td>200 to 399</td><td>0.45x</td></tr>
+    <tr><td>Bronze III</td><td>400 to 599</td><td>0.50x</td></tr>
+    <tr><td>Bronze II</td><td>600 to 799</td><td>0.55x</td></tr>
+    <tr><td>Bronze I</td><td>800 to 999</td><td>0.60x</td></tr>
+    <tr><td>Silver V</td><td>1000 to 1099</td><td>0.70x</td></tr>
+    <tr><td>Silver IV</td><td>1100 to 1199</td><td>0.75x</td></tr>
+    <tr><td>Silver III</td><td>1200 to 1299</td><td>0.80x</td></tr>
+    <tr><td>Silver II</td><td>1300 to 1399</td><td>0.85x</td></tr>
+    <tr><td>Silver I</td><td>1400 to 1499</td><td>0.90x</td></tr>
+    <tr><td>Gold V</td><td>1500 to 1599</td><td>1.00x</td></tr>
+    <tr><td>Gold IV</td><td>1600 to 1699</td><td>1.05x</td></tr>
+    <tr><td>Gold III</td><td>1700 to 1799</td><td>1.10x</td></tr>
+    <tr><td>Gold II</td><td>1800 to 1899</td><td>1.15x</td></tr>
+    <tr><td>Gold I</td><td>1900 to 1999</td><td>1.20x</td></tr>
+    <tr><td>Platinum V</td><td>2000 to 2099</td><td>1.25x</td></tr>
+    <tr><td>Platinum IV</td><td>2100 to 2199</td><td>1.30x</td></tr>
+    <tr><td>Platinum III</td><td>2200 to 2299</td><td>1.35x</td></tr>
+    <tr><td>Platinum II</td><td>2300 to 2399</td><td>1.40x</td></tr>
+    <tr><td>Platinum I</td><td>2400 to 2499</td><td>1.45x</td></tr>
+    <tr><td>Diamond V</td><td>2500 to 2599</td><td>1.50x</td></tr>
+    <tr><td>Diamond IV</td><td>2600 to 2699</td><td>1.55x</td></tr>
+    <tr><td>Diamond III</td><td>2700 to 2799</td><td>1.60x</td></tr>
+    <tr><td>Diamond II</td><td>2800 to 2899</td><td>1.65x</td></tr>
+    <tr><td>Diamond I</td><td>2900 to 2999</td><td>1.70x</td></tr>
+    <tr><td>Crown V</td><td>3000 to 3099</td><td>1.75x</td></tr>
+    <tr><td>Crown IV</td><td>3100 to 3199</td><td>1.80x</td></tr>
+    <tr><td>Crown III</td><td>3200 to 3299</td><td>1.85x</td></tr>
+    <tr><td>Crown II</td><td>3300 to 3399</td><td>1.90x</td></tr>
+    <tr><td>Crown I</td><td>3400 to 3499</td><td>1.95x</td></tr>
+    <tr><td>Ace</td><td>3500 to 3999</td><td>2.00x</td></tr>
+    <tr><td>Ace Master</td><td>4000 to 4499</td><td>2.25x</td></tr>
+    <tr><td>Ace Dominator</td><td>4500 to 4999</td><td>2.50x</td></tr>
     <tr><td><strong>Conqueror</strong></td><td>5000+</td><td>3.00x</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Customizing Ranks</h2>
-<p>Define custom ranks inside <code>ranks.yml</code> under the <code>elo.ranks</code> section. The plugin orders ranks based on their minimum ELO thresholds:</p>
-<pre><span class="lang-badge">yaml</span><code>elo:
-  enabled: true
-  base-gain: 25
-  base-loss: 20
-  kill-gain: 5
-  min-elo: 0
-
+<h2 id="custom-ranks">Make Your Own Ranks</h2>
+<p>Ranks are under <code>elo.ranks</code> in <code>ranks.yml</code>. They are sorted by <code>min-elo</code>.</p>
+<pre><code>elo:
   ranks:
     iron:
       name: "Iron"
-      colored: "&7[Iron]"
+      colored: "&amp;7[Iron]"
       min-elo: 0
       max-elo: 499
       loss-multiplier: 0.5
     gold:
       name: "Gold"
-      colored: "&6[Gold]"
+      colored: "&amp;6[Gold]"
       min-elo: 500
       max-elo: 999
-      loss-multiplier: 1.0
-    diamond:
-      name: "Diamond"
-      colored: "&b[Diamond]"
-      min-elo: 1000
-      max-elo: 9999
-      loss-multiplier: 1.5</code></pre>
-<p>The <code>colored</code> property supports Kyori MiniMessage components.</p>
+      loss-multiplier: 1.0</code></pre>
+<p><code>colored</code> can use MiniMessage or <code>&amp;</code> color codes.</p>
 
-<h2>Tracked Player Statistics</h2>
-<p>The plugin tracks various player stats, accessible via <code>/stats</code> or PlaceholderAPI:</p>
+<h2 id="stats">Player Stats</h2>
+<p>Players see their stats in <code>/stats</code>. All stats also have <a href="placeholders.html">placeholders</a>.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Stat Key</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Stat</th><th>Meaning</th></tr></thead>
   <tbody>
-    <tr><td>Kills</td><td>Total player kills across duels and FFA modes.</td></tr>
-    <tr><td>Deaths</td><td>Total player deaths.</td></tr>
-    <tr><td>K/D Ratio</td><td>Kills divided by deaths, formatted to two decimal positions.</td></tr>
-    <tr><td>Wins</td><td>Total match wins inside matchmaking duels.</td></tr>
-    <tr><td>Losses</td><td>Total match losses.</td></tr>
-    <tr><td>W/L Ratio</td><td>Wins divided by losses, formatted to two decimal positions.</td></tr>
-    <tr><td>Killstreak</td><td>Current consecutive kills (resets to 0 upon death).</td></tr>
-    <tr><td>Best Killstreak</td><td>All-time highest consecutive kill record.</td></tr>
-    <tr><td>Winstreak</td><td>Current consecutive matchmaking duel wins (resets to 0 upon loss).</td></tr>
-    <tr><td>Best Winstreak</td><td>All-time highest consecutive matchmaking win record.</td></tr>
-    <tr><td>ELO</td><td>Current matchmaking rating (defaults to 1000).</td></tr>
-    <tr><td>Playtime</td><td>Total time spent online on the server, formatted as Xh Xm Xs.</td></tr>
+    <tr><td>Kills, Deaths, K/D</td><td>Kills and deaths in duels and FFA.</td></tr>
+    <tr><td>Wins, Losses, W/L</td><td>Match results.</td></tr>
+    <tr><td>Killstreak, Best Killstreak</td><td>Kills in a row without dying.</td></tr>
+    <tr><td>Winstreak, Best Winstreak</td><td>Match wins in a row.</td></tr>
+    <tr><td>Elo</td><td>Current Elo.</td></tr>
+    <tr><td>Playtime</td><td>Time online.</td></tr>
   </tbody>
 </table>
 </div>
-<h2>ELO and tiers</h2>
-<p>Tiers are a separate, optional per-kit ladder with their own rating (see <a href="tiers.html">Tiers</a>). Elo, divisions and stats keep working when tiers are on. In kits that have tiers, ranked match chat shows the opponent's tier instead of their division Elo and rank, and the match summary leaves out the Elo line; <code>match-chat</code> in <code>tiers.yml</code> turns each line back on.</p>
+
+<h2 id="tiers">Elo and Tiers</h2>
+<p><a href="tiers.html">Tiers</a> are a separate ladder with their own rating. Elo and ranks keep working when tiers are on. In tier kits, ranked match chat shows the opponent's tier instead of their Elo. <code>match-chat</code> in <code>tiers.yml</code> changes this.</p>
 
 <div class="page-navigation">
-  <a class="page-nav-link prev" href="ffa.html">
+  <a class="page-nav-link prev" href="tournaments.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">FFA Mode Guide</span>
+    <span class="page-nav-title">Tournaments</span>
   </a>
   <a class="page-nav-link next" href="tiers.html">
     <span class="page-nav-label">Next Page</span>

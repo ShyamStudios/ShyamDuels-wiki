@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Match Effects: ShyamDuels</title>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<nav class="topnav">
+  <a class="logo-container" href="../index.html">
+    <img src="../shyam.webp" alt="ShyamDuels Logo" class="logo-img"/>
+    <span class="logo-text">ShyamDuels</span>
+  </a>
+  <span class="divider">/</span>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
+    <a href="../api/overview.html">Developer API</a>
+  </div>
+  <span class="spacer"></span>
+  <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.9 12.9 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    Discord
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</nav>
+<div id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">User Guide</span>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="commands.html">Commands</a>
+    <a href="permissions.html">Permissions</a>
+    <a href="arena-setup.html">Arena Setup</a>
+    <a href="arena-instances.html">Arena Instances</a>
+    <a href="gate-setup.html">Gate Setup</a>
+    <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
+    <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
+    <a href="party-system.html">Party System</a>
+    <a href="ffa.html">FFA Mode</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
+    <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
+    <a href="match-history.html">Match History</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
+    <a href="settings.html">Player Settings</a>
+    <a href="practice-features.html">Practice Features</a>
+    <a href="country.html">Country Flags</a>
+    <a href="advancements.html">Advancements</a>
+    <a href="configuration.html">Configuration Files</a>
+    <a href="world-isolation.html">World Isolation</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">Developer API</span>
+    <a href="../api/overview.html">Overview &amp; Setup</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
+    <a href="../api/models.html">Data Models</a>
+    <a href="../api/examples.html">Code Examples</a>
+  </div>
+</aside>
+<main class="content">
+
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Match Effects</div>
+<h1>Match Effects</h1>
+<p class="page-lead">Extra effects that make duels look and feel better: the start elevator, round launch, death animation, health indicator, win flight and more. Every effect has a switch in <code>config.yml</code>, and most of them can also be turned off by each player in <code>/settings</code>.</p>
+
+<h2 id="overview">Overview</h2>
+<p>All settings on this page are in <code>config.yml</code>. Run <code>/sd reload-config confirm</code> after you change them.</p>
+<p>New servers get the bundled <code>config.yml</code>, so the effects marked "On" below are already running. When you <strong>update</strong> from an older version, the updater adds the new effects switched <strong>off</strong>. Your server keeps working the same way until you turn them on.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Effect</th><th>Setting</th><th>New install</th><th>After update</th><th>Player switch in /settings</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="#start-elevator">Start elevator</a></td><td><code>duels.start-elevator</code></td><td>On</td><td>Off</td><td>Yes</td></tr>
+    <tr><td><a href="#round-launch">Round launch</a></td><td><code>duels.round-launch</code></td><td>On</td><td>Off</td><td>Yes</td></tr>
+    <tr><td><a href="#death-animation">Death animation</a></td><td><code>duels.death-animation</code></td><td>On</td><td>Off</td><td>Yes</td></tr>
+    <tr><td><a href="#health-indicator">Health indicator</a></td><td><code>duels.health-indicator</code></td><td>On</td><td>Off</td><td>Yes</td></tr>
+    <tr><td><a href="#saturation-bar">Saturation action bar</a></td><td><code>saturation-action-bar</code></td><td>On (each player turns it on)</td><td>Off</td><td>Yes, off until the player turns it on</td></tr>
+    <tr><td><a href="#elimination">Elimination fly mode</a></td><td><code>duels.elimination.fly-mode</code></td><td>On</td><td>Kept as it was</td><td>No</td></tr>
+    <tr><td><a href="#win-flight">Win flight</a></td><td><code>duels.win-flight</code></td><td>Off</td><td>Off</td><td>No</td></tr>
+    <tr><td><a href="#round-titles">FIGHT title on early start</a></td><td><code>duels.round.fight-title-on-early-start</code></td><td>On</td><td>On</td><td>No</td></tr>
+    <tr><td><a href="#round-titles">Match Point title</a></td><td><code>duels.round.match-point</code></td><td>On</td><td>On</td><td>No</td></tr>
+    <tr><td><a href="#xp-animation">XP score animation</a></td><td><code>duels.xp-animation</code></td><td>Off</td><td>Off</td><td>No</td></tr>
+    <tr><td><a href="#world-border">Arena world border</a></td><td><code>world-border</code></td><td>On</td><td>Kept as it was</td><td>No</td></tr>
+  </tbody>
+</table>
+</div>
+<p>A player switch only shows in <code>/settings</code> while the effect is turned on in <code>config.yml</code>. If you turn an effect off in the config, it is off for everyone.</p>
+
+<h2 id="start-elevator">Start Elevator</h2>
+<p>At the start of a 1v1 match, each fighter starts in a small shaft under their spawn and floats up into the arena. The plugin digs the shaft for the ride and puts every block back afterwards.</p>
+
+<h3>How to set it up</h3>
+<ol class="steps">
+  <li>Open <code>config.yml</code> and set <code>duels.start-elevator.enabled: true</code>.</li>
+  <li>Make sure each arena has room under the spawns. The shaft is 3x3 blocks wide and <code>depth</code> blocks deep (default 5). The shaft must stay <strong>inside the arena region</strong>, so the lower arena corner must be at least <code>depth</code> blocks below the spawns.</li>
+  <li>Keep the two spawns at least 5 blocks apart (on the X or Z axis), so the two shafts do not overlap.</li>
+  <li>Do not put chests, beds, signs, portals or other special blocks under the spawns. The plugin skips the shaft if it would touch one.</li>
+  <li>Run <code>/sd reload-config confirm</code> and start a 1v1 duel to test it.</li>
+</ol>
+<p>If a player does not get the elevator, set <code>debug: true</code> at the top of <code>config.yml</code>. The console then says why the shaft was skipped for that spawn (outside the arena region or a special block in the way).</p>
+
+<h3>When it runs</h3>
+<ul>
+  <li>Only in 1v1 matches (one player on each side). Team, party and FFA matches skip it.</li>
+  <li>At the start of the countdown, for each fighter who has it on in <code>/settings</code>.</li>
+  <li>Open sides of the shaft are closed with <code>wall-material</code> while it is in use, so the player cannot walk out.</li>
+  <li>Blocks are put back when the player reaches the top, when the duel stops, or when the server stops.</li>
+  <li>If the player has not reached the top after <code>timeout-ticks</code>, they are placed on their spawn.</li>
+</ul>
+
+<pre><code>duels:
+  start-elevator:
+    enabled: true
+    depth: 5            # blocks below the spawn (3 to 12)
+    speed-level: 2      # levitation level 1 to 5; level 2 rises about 2 blocks per second
+    timeout-ticks: 100  # place the player on the spawn after this many ticks
+    wall-material: GLASS
+    particles: true
+    volume: 1.0</code></pre>
+
+<h2 id="round-launch">Round Launch</h2>
+<p>From round 2 on, players fly in an arc back to their spawn instead of being teleported. The normal round teleport still runs at the end, so everyone ends up in the exact spot.</p>
+<pre><code>duels:
+  round-launch:
+    enabled: true
+    arc-height: 12        # blocks above the higher of the start point and the spawn
+    ticks-per-block: 0.9  # flight time = distance x ticks-per-block
+    min-ticks: 16
+    max-ticks: 40
+    max-speed: 3.0        # blocks per tick
+    sound: "minecraft:entity.breeze.shoot"
+    volume: 1.0
+    pitch: 1.0</code></pre>
+<p>A player who is already on their spawn does not move. Players who turn it off in <code>/settings</code> are teleported as before.</p>
+
+<h2 id="death-animation">Death Animation</h2>
+<p>A copy of the player falls over where they died and then disappears in smoke. It is made with packets only, so nothing is added to the world.</p>
+<pre><code>duels:
+  death-animation:
+    enabled: true
+    duration-ticks: 20
+    view-distance: 48     # players further away do not see it
+    show-to-victim: true
+    death-sound: true</code></pre>
+
+<h2 id="health-indicator">Health Indicator</h2>
+<p>Shows hearts above each fighter's name. The other fighters and the spectators of that duel can see it.</p>
+<pre><code>duels:
+  health-indicator:
+    enabled: true
+    format: "&lt;#FFFFFF&gt;{hearts} &lt;#DA0000&gt;❤"
+    offset: 0.55          # blocks above the head
+    shadow: true
+    show-to-self: false
+    update-ticks: 2</code></pre>
+<p>Placeholders in <code>format</code>: <code>{hearts}</code> (health divided by 2), <code>{health}</code> (health points) and <code>{absorption}</code> (absorption hearts).</p>
+<p>To hide it for one kit, use <code>/kit nohealthindicator &lt;kit&gt; true</code>.</p>
+
+<h2 id="saturation-bar">Saturation Action Bar</h2>
+<p>Shows the player's food saturation above the hotbar. It is off for each player until they turn it on in <code>/settings</code>. While the match action bar is showing, the saturation is added to the end of it.</p>
+<pre><code>saturation-action-bar:
+  enabled: true
+  show-in: fights          # fights = duels and FFA only, everywhere = always
+  format: "&lt;#FFAA00&gt;Saturation: &lt;#FFFFFF&gt;{saturation}"
+  separator: " &lt;#555555&gt;|&lt;/#555555&gt; "
+  update-ticks: 10</code></pre>
+<p><code>{saturation}</code> shows one decimal. <code>{food}</code> shows hunger points (0 to 20).</p>
+
+<h2 id="elimination">Eliminated Players</h2>
+<p>In team and party matches, a player who dies before the round ends has to wait. You choose how they wait:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th><code>duels.elimination.fly-mode</code></th><th>What happens</th></tr></thead>
+  <tbody>
+    <tr><td><code>true</code> (default)</td><td>The player stays in Adventure mode. They are invisible, can fly, have an empty inventory and cannot touch anyone. Their swings make no sound and do no knockback.</td></tr>
+    <tr><td><code>false</code></td><td>The player goes into real Spectator mode until the round ends.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>This works in every duel type: 1v1 rounds, team duels, party split, party vs party and party FFA. FFA arenas do not eliminate anyone, players respawn there instead.</p>
+<div class="alert alert-note">
+  <div class="alert-title">Flight not working?</div>
+  If eliminated players cannot fly, another plugin is probably removing flight. Multiverse (per-world <code>allowFlight</code>), Essentials fly or an anticheat can do this when players change worlds. Allow flight in the arena worlds, or set <code>fly-mode: false</code> to use Spectator mode.
+</div>
+
+<h2 id="win-flight">Win Flight</h2>
+<p>After a round or a match is won, everyone in the arena (winners and eliminated players) can fly until the next round starts or they go back to the lobby.</p>
+<pre><code>duels:
+  win-flight:
+    enabled: false</code></pre>
+
+<h2 id="round-titles">Round Titles</h2>
+<ul>
+  <li><strong>Match Point:</strong> when one side is one round win away from winning the match, the round starts with a "Match Point!" title instead of FIGHT. It only shows in matches that need 2 or more wins. Text: <code>duel.title.match-point</code> in <code>lang/messages.yml</code>.</li>
+  <li><strong>FIGHT on early start:</strong> with start gates, the round starts early when both players hit the doors. With <code>fight-title-on-early-start: true</code> the FIGHT title and sounds still play in that case.</li>
+  <li><strong>Party Match Started:</strong> party matches (party FFA, split and party vs party) show their own start title. Change the text, subtitle, timing and sound in <code>lang/messages.yml</code> under <code>party-match-started-animation</code>.</li>
+</ul>
+<pre><code>duels:
+  round:
+    next-round-delay: 5s
+    score-chat: true
+    match-point:
+      enabled: true
+      fade-in: 4      # ticks
+      stay: 40
+      fade-out: 10
+    fight-title-on-early-start: true</code></pre>
+
+<h2 id="xp-animation">XP Score Animation</h2>
+<p>A short client-side effect (about 3.8 seconds) that shows the score and a skull in the XP bar after a round. It never makes the pause between rounds longer. It needs Minecraft 1.21.11 or newer on both the server and the client. See <a href="practice-features.html#xp-round-animation">Practice Features</a> for details.</p>
+<pre><code>duels:
+  xp-animation:
+    enabled: false</code></pre>
+
+<h2 id="world-border">Arena World Border</h2>
+<p>Each fighter sees a world border around the arena. It is sent only to the players in that duel, so other arenas and the lobby are not affected. Spectators of the duel see it too.</p>
+<pre><code>world-border:
+  enabled: true
+  padding: 0.0        # extra blocks around the arena region
+  warning-blocks: 0
+  warning-time: 0</code></pre>
+<p>The border can also shrink during a match. See <a href="arena-setup.html#border-shrinking">Border Shrinking</a>.</p>
+<div class="alert alert-note">
+  <div class="alert-title">Red screen or missing border</div>
+  A red screen means the game thinks the player is outside a border. If you use another plugin that sends world borders (a world border plugin, Multiverse or similar) in the arena worlds, turn that off for those worlds. See <a href="troubleshooting.html">Troubleshooting</a>.
+</div>
+
+<div class="page-navigation">
+  <a class="page-nav-link prev" href="spectating.html">
+    <span class="page-nav-label">Previous Page</span>
+    <span class="page-nav-title">Spectating</span>
+  </a>
+  <a class="page-nav-link next" href="tournaments.html">
+    <span class="page-nav-label">Next Page</span>
+    <span class="page-nav-title">Tournaments</span>
+  </a>
+</div>
+
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,62 +33,92 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
-    <a href="country.html" class="active">Country Flags</a>
+    <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
 
-<div class="breadcrumb"><a href="../index.html">Home</a><span>â€º</span><a href="getting-started.html">User Guide</a><span>â€º</span>Country Flags</div>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Country Flags</div>
 <h1>Country Flags</h1>
-<p class="page-lead">Let players wear their nation's flag as a head cosmetic. ShyamDuels bundles player-head textures for every country below.</p>
+<p class="page-lead">Show each player's country flag as a head next to their name. The country is found from the player's IP, or the player picks it.</p>
 
-<div class="callout" style="margin:12px 0;padding:12px;border-left:4px solid #5865f2;background:rgba(88,101,242,0.07)">
-  <strong>Developer API:</strong> Integrate flags in your plugin via <code>ShyamDuelsProvider.require().country()</code>.
-  See <a href="../api/services.html">CountryService</a>, <a href="../api/events.html">PlayerCountryChangeEvent</a> and <a href="../api/examples.html">Code Examples (Example 12)</a>.
+<h2 id="commands">Commands</h2>
+<pre><code>/countryflags              # open the flag menu
+/countryflags &lt;country&gt;    # pick by name or two letter code
+/countryflags reset        # remove your choice</code></pre>
+<p>Aliases: <code>/countryflag</code>, <code>/flags</code>, <code>/country</code>. Permission: <code>shyamduels.country</code> (everyone has it). Show flags in tab, scoreboards and duels with the <a href="placeholders.html">country placeholders</a>.</p>
+
+<h2 id="detection">Finding the Country</h2>
+<p>When a player joins, their country is found from their IP with the free MaxMind GeoLite2 database. The plugin downloads it for you.</p>
+<pre><code>country:
+  enabled: true
+  default-enabled: true     # flags shown for new players
+  update-on-join: true      # check the IP again on each join
+  maxmind:
+    database: "GeoLite2-Country.mmdb"
+    auto-download: true</code></pre>
+<ul>
+  <li>A flag the player picked by hand is never changed by the IP check.</li>
+  <li>Behind Velocity, turn on modern forwarding in Velocity and in <code>config/paper-global.yml</code> (<code>proxies.velocity.enabled: true</code> and the same secret). If not, every player gets the country of the proxy.</li>
+  <li>Local and private IPs are skipped.</li>
+</ul>
+
+<h2 id="hiding">Hiding the Flag</h2>
+<p>Players can hide their flag in <code>/settings</code>. <code>flag-hiding</code> sets who may do this:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Value</th><th>Who can hide their flag</th></tr></thead>
+  <tbody>
+    <tr><td><code>everyone</code></td><td>Every player.</td></tr>
+    <tr><td><code>small-countries</code></td><td>Only players from countries <strong>not</strong> in <code>large-countries</code>. A flag from a big country cannot point to one person, so those players always show it. This is the default for new installs.</td></tr>
+    <tr><td><code>nobody</code></td><td>Nobody. Flags always show.</td></tr>
+  </tbody>
+</table>
 </div>
+<pre><code>country:
+  flag-hiding: small-countries
+  large-countries: [US, CA, MX, BR, GB, DE, FR, IN, CN, JP, ...]</code></pre>
+<p>Servers that update get <code>everyone</code>, so nothing changes until you pick another value.</p>
 
-<h2>Commands</h2>
-<pre><code>/countryflags              # Opens the flag selection GUI
-/countryflags &lt;country&gt;    # Selects by full name or ISO code
-/countryflags reset        # Resets to the default head
-/flags flag &lt;country&gt;      # Alias syntax</code></pre>
-<p>All aliases (<code>/countryflags</code>, <code>/countryflag</code>, <code>/flags</code>, <code>/country</code>) require the <code>shyamduels.country</code> permission (default: all players). Selections persist per player and can be displayed in tab lists, scoreboards, and duels via the <a href="placeholders.html">Country placeholders</a>.</p>
+<h2 id="api">For Developers</h2>
+<p>Use <code>ShyamDuelsProvider.require().country()</code>. See <a href="../api/services.html">CountryService</a>, <a href="../api/events.html">PlayerCountryChangeEvent</a> and <a href="../api/examples.html">Code Examples</a>.</p>
 
-<h2>Auto-Detection</h2>
-<p>Resolution priority is <code>cache → player_stats.country_code → player_country table → MaxMind GeoIP → UNKNOWN</code>. Manual GUI selections are never overwritten by join resolves (<code>country.update-on-join</code>, default true). Private/loopback IPs are skipped, Velocity <code>getClientAddress</code> (with <code>::ffff:</code> unwrap) is used behind proxies, and every change fires <code>PlayerCountryChangeEvent</code> (<code>SELECT</code> / <code>RESET</code> / <code>GEOIP</code> / <code>JOIN_RESOLVE</code>). Toggle visibility per player in <code>/settings</code> (flag-hidden set).</p>
-
-<h2>Supported Countries (224)</h2>
-<p>The list below contains the exact display names shown in-game. Each name can be used directly with <code>/countryflags &lt;name&gt;</code>, or its two-letter code:</p>
+<h2 id="countries">All Countries (224)</h2>
+<p>These are the names shown in game. Use a name with <code>/countryflags &lt;name&gt;</code>, or its two-letter code:</p>
 <div class="table-wrap">
 <table>
   <thead>

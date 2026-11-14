@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html" class="active">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -69,26 +73,24 @@
 <main class="content">
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Tournaments</div>
-<h1>Tournament System</h1>
-<p class="page-lead">Comprehensive automated tournament system featuring single-elimination brackets, persistent countdown timers across reboots, wave arena scheduling, live visual bracket GUIs with auto-pagination, Nexo custom items, and spectator integrations.</p>
+<h1>Tournaments</h1>
+<p class="page-lead">Automatic knockout tournaments with a live bracket, a timer that survives restarts, and prizes for the top three players.</p>
 
-<div class="callout callout-info">
-  <div class="callout-title">Master Toggle</div>
-  <p>The entire tournament feature can be enabled or disabled in <code>tournament.yml</code> via <code>enabled: true/false</code>.</p>
+<div class="alert alert-note">
+  <div class="alert-title">On or off</div>
+  Turn tournaments on or off with <code>enabled: true</code> or <code>false</code> in <code>tournament.yml</code>. They are off by default.
 </div>
 
-<h2>Feature Highlights</h2>
+<h2 id="features">What It Does</h2>
 <ul>
-  <li><strong>Automatic Periodic Scheduling:</strong> Configure tournaments to run every X hours or days (e.g. <code>interval: "24h"</code>).</li>
-  <li><strong>Persistent Schedule Across Restarts:</strong> If the server reboots with 45 minutes remaining on the countdown, it resumes at 45 minutes rather than resetting.</li>
-  <li><strong>Interactive Live Visual Bracket:</strong> Dynamic GUI rendering round matchups, player heads, fight statuses, and winners.</li>
-  <li><strong>Auto-Pagination:</strong> Brackets exceeding 16 players automatically split across pages with previous/next controls.</li>
-  <li><strong>Non-Strict Wave Execution:</strong> Tournaments can run smoothly even when fewer arenas exist than concurrent matches. Waiting players receive interactive 1-click spectator prompts.</li>
-  <li><strong>Full Nexo &amp; CustomModelData Support:</strong> Borders, navigation buttons, and overview menu items fully support CustomModelData and Nexo custom items.</li>
-  <li><strong>Automated Prize Distribution:</strong> Execute custom console commands, send titles, and give rewards to 1st, 2nd, and 3rd place winners.</li>
+  <li><strong>Runs by itself:</strong> start a tournament every few hours or days (for example <code>interval: "24h"</code>).</li>
+  <li><strong>Keeps its timer:</strong> after a restart, the countdown goes on where it stopped.</li>
+  <li><strong>Live bracket:</strong> a menu shows every match, player heads and winners. Big brackets get pages.</li>
+  <li><strong>Works with few arenas:</strong> if there are more matches than arenas, matches wait for a free arena. Waiting players get a button to watch.</li>
+  <li><strong>Prizes:</strong> run commands and show titles for 1st, 2nd and 3rd place.</li>
 </ul>
 
-<h2>Commands Reference</h2>
+<h2 id="commands">Commands</h2>
 
 <div class="table-wrap">
 <table>
@@ -200,7 +202,7 @@
 </div>
 <p>All tournament admin subcommands accept either <code>shyamduels.tournament.admin</code> or the global <code>shyamduels.admin</code> permission. <code>/tournament stop</code> is aliased as <code>/tournament cancel</code>, and <code>/tournament forcestart</code> as <code>/tournament force-start</code>.</p>
 
-<h2>Configuration Overview (<code>tournament.yml</code>)</h2>
+<h2 id="config">Settings (<code>tournament.yml</code>)</h2>
 
 <pre><span class="lang-badge">yaml</span><code># Master toggle: disables all tournaments, commands, and schedulers when false
 enabled: false
@@ -231,7 +233,7 @@ match:
   time-limit: "5m"
   timeout-behavior: "DISQUALIFY_BOTH" # "DISQUALIFY_BOTH" (default/fallback), "HIGHEST_HEALTH", or "RANDOM_WINNER". Any other value falls back to double disqualification.
   rounds: 1
-  round-system: "BEST_OF" # "BEST_OF" (win majority e.g. Best of 3) or "FIRST_TO" (e.g. First to 3 wins)
+  round-system: "BEST_OF" # "BEST_OF" (win majority for example Best of 3) or "FIRST_TO" (for example First to 3 wins)
   affect-elo: false
   record-stats: false
 
@@ -276,7 +278,7 @@ rewards:
   # second-place / third-place / participation blocks follow the same layout
   # (participation has no title/subtitle, only enabled + commands)</code></pre>
 
-<h2>Bracket GUI: Navigation &amp; Pagination</h2>
+<h2 id="bracket">Bracket Menu</h2>
 <p>The live bracket viewer GUI supports full Nexo / CustomModelData items and auto-paginates brackets with more than 16 players.</p>
 
 <div class="table-wrap">
@@ -322,7 +324,7 @@ rewards:
     <tr>
       <td><code>gui.bracket.pagination.info.slot</code></td>
       <td><code>49</code></td>
-      <td>Centre slot showing current page / total pages. Supports <code>{page}</code> and <code>{total_pages}</code>.</td>
+      <td>Middle slot showing current page / total pages. Supports <code>{page}</code> and <code>{total_pages}</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -333,8 +335,8 @@ rewards:
   <p>For any bracket GUI button: if <code>nexo</code> is non-empty it takes priority; otherwise <code>item-model</code> is applied if set; otherwise the plain <code>material</code> is used. <code>custom-model-data</code> is always applied on top of whichever item is chosen.</p>
 </div>
 
-<h2>Messages: Waiting Player Notification</h2>
-<p>When <code>spectator.notify-waiting-players</code> is <code>true</code>, waiting participants receive a clickable chat prompt. Customise the text in <code>tournament.yml</code> under <code>messages.waiting-match-running</code>.</p>
+<h2 id="waiting">Message for Waiting Players</h2>
+<p>When <code>spectator.notify-waiting-players</code> is <code>true</code>, waiting participants receive a clickable chat prompt. Change the text in <code>tournament.yml</code> under <code>messages.waiting-match-running</code>.</p>
 
 <div class="table-wrap">
 <table>
@@ -362,7 +364,7 @@ rewards:
 </div>
 
 
-<h2>PlaceholderAPI Placeholders</h2>
+<h2 id="placeholders">Placeholders</h2>
 
 <div class="table-wrap">
 <table>
@@ -466,6 +468,17 @@ rewards:
     </tr>
   </tbody>
 </table>
+</div>
+
+<div class="page-navigation">
+  <a class="page-nav-link prev" href="match-effects.html">
+    <span class="page-nav-label">Previous Page</span>
+    <span class="page-nav-title">Match Effects</span>
+  </a>
+  <a class="page-nav-link next" href="elo-ranks.html">
+    <span class="page-nav-label">Next Page</span>
+    <span class="page-nav-title">Elo &amp; Ranks</span>
+  </a>
 </div>
 
 </main>

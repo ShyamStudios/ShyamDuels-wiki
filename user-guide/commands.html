@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html" class="active">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -69,1455 +73,371 @@
 <main class="content">
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Commands</div>
-<h1>Commands Reference</h1>
-<p class="page-lead">Comprehensive guide listing every player, party, arena, kit, and practice command in ShyamDuels, including arguments and permissions.</p>
+<h1>Commands</h1>
+<p class="page-lead">Every ShyamDuels command, what it does and who can use it. Commands without a permission can be used by every player. Arguments in <code>&lt;angle brackets&gt;</code> are needed, arguments in <code>[square brackets]</code> are optional.</p>
 
 <div class="alert alert-note">
-  <div class="alert-title">Command Tab Completion</div>
-  Commands feature automatic tab-completion for player names, kit configurations, and arena names.
+  <div class="alert-title">Tab completion</div>
+  Commands complete player names, kit names and arena names when you press Tab. Kit names complete with the display name from your config, so renamed kits show their new name.
 </div>
 
-<h2>Player Commands</h2>
+<h2 id="player">Player Commands</h2>
+
+<h3 id="matches">Duels and queues</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Aliases</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Aliases</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>/duel &lt;player&gt;</code></td>
-      <td><code>/1v1</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Challenges a player to a duel. Opens a kit selection GUI. The invite is blocked if the target player has duel invitations toggled off.</td>
-    </tr>
-    <tr>
-      <td><code>/duel accept &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Accepts a pending duel invitation.</td>
-    </tr>
-    <tr>
-      <td><code>/duel deny &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Rejects a pending duel invitation.</td>
-    </tr>
-    <tr>
-      <td><code>/rematch</code></td>
-      <td>-</td>
-      <td>-</td>
-      <td>Accepts your pending rematch request (same as clicking the rematch button shown after a duel ends). See <a href="configuration.html">Configuration</a> for rematch cooldown settings.</td>
-    </tr>
-    <tr>
-      <td><code>/ffa</code></td>
-      <td><code>/freeforall</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the Free For All (FFA) arena selection selector menu.</td>
-    </tr>
-    <tr>
-      <td><code>/ffa join &lt;arena&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Bypasses the GUI and immediately joins the specified FFA arena.</td>
-    </tr>
-    <tr>
-      <td><code>/ffa list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Lists all registered FFA arenas in chat (admin diagnostic).</td>
-    </tr>
-    <tr>
-      <td><code>/ffa leave</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Leaves your current FFA match and teleports you back to the lobby spawn.</td>
-    </tr>
-    <tr>
-      <td><code>/queue</code></td>
-      <td><code>/play</code>, <code>/ranked</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the primary ranked and unranked matchmaking queue selection GUI.</td>
-    </tr>
-    <tr>
-      <td><code>/queue [kit] [type]</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Queues you immediately for a match using the specified kit. Optional <code>type</code>: <code>ranked</code> / <code>unranked</code> (default ranked).</td>
-    </tr>
-    <tr>
-      <td><code>/queue leave</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Removes you from the matchmaking queues.</td>
-    </tr>
-    <tr>
-      <td><code>/kiteditor</code></td>
-      <td><code>/editkit</code>, <code>/kitedit</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens a GUI to select which kit layout you would like to customize.</td>
-    </tr>
-    <tr>
-      <td><code>/kiteditor [kit]</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Bypasses the selector and directly opens the editor layout for the specified kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kiteditor save</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>While inside the kit editor, saves your current layout to the active kit and exits.</td>
-    </tr>
-    <tr>
-      <td><code>/kiteditor reset</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Resets the in-editor layout to the base kit (subject to a cooldown).</td>
-    </tr>
-    <tr>
-      <td><code>/kiteditor leave</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Exits the kit editor without saving and returns you to the lobby.</td>
-    </tr>
-    <tr>
-      <td><code>/kitcreator</code></td>
-      <td><code>/customkit</code>, <code>/ckit</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the custom kit builder GUI, allowing players to build custom kit configurations.</td>
-    </tr>
-    <tr>
-      <td><code>/customkits</code></td>
-      <td><code>/ckits</code>, <code>/mykits</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the custom kits management GUI to play or edit saved layouts.</td>
-    </tr>
-    <tr>
-      <td><code>/customkits play</code></td>
-      <td><code>/ckits play</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the custom kits play selector directly.</td>
-    </tr>
-    <tr>
-      <td><code>/customkits edit</code></td>
-      <td><code>/ckits edit</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the custom kits editor directly.</td>
-    </tr>
-    <tr>
-      <td><code>/deathmessages</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Toggles custom practice death messages on or off. Requires <code>modules.practice-death-messages</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/practiceduel [player]</code></td>
-      <td><code>/pduel</code>, <code>/roundsduel</code></td>
-      <td><code>shyamduels.practice.duel</code></td>
-      <td>Challenges a player to a round-based practice duel. See <a href="practice-features.html">Practice Features</a>
-    <a href="country.html">Country Flags</a>.</td>
-    </tr>
-    <tr>
-      <td><code>/practiceduel accept &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.duel</code></td>
-      <td>Accepts a pending practice duel request.</td>
-    </tr>
-    <tr>
-      <td><code>/totempractice</code></td>
-      <td><code>/totem</code></td>
-      <td><code>shyamduels.practice.totempractice</code></td>
-      <td>Opens the Totem Reaction practice minigame GUI.</td>
-    </tr>
-    <tr>
-      <td><code>/leavefight</code></td>
-      <td><code>/leave</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Leaves a duel or FFA arena. Bypasses active combat timers if the player has bypass permissions.</td>
-    </tr>
-    <tr>
-      <td><code>/spawn</code></td>
-      <td><code>/lobby</code></td>
-      <td>-</td>
-      <td>Returns you to the lobby spawn (also used to exit spectator mode; see the spectator action bar prompt).</td>
-    </tr>
-    <tr>
-      <td><code>/spectate</code></td>
-      <td><code>/spec</code>, <code>/watch</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens a GUI listing all ongoing duels and matchmaking instances.</td>
-    </tr>
-    <tr>
-      <td><code>/spectate &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Teleports you as a spectator to watch the match of the specified player.</td>
-    </tr>
-    <tr>
-      <td><code>/spectate leave</code></td>
-      <td><code>/spectate exit</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Exits spectator mode and returns you to the lobby (same as <code>/spectatorleave</code>).</td>
-    </tr>
-    <tr>
-      <td><code>/spectatorleave</code></td>
-      <td><code>/spectateleave</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Exits spectator mode and returns you to the lobby.</td>
-    </tr>
-    <tr>
-      <td><code>/countryflags [country|reset]</code></td>
-      <td><code>/countryflag</code>, <code>/flags</code>, <code>/country</code></td>
-      <td><code>shyamduels.country</code></td>
-      <td>Opens the country flag selection menu, or directly selects a country by name/ISO code. <code>reset</code> restores the default (no flag). Requires the GeoLite2 country display feature to be enabled.</td>
-    </tr>
-    <tr>
-      <td><code>/settings</code></td>
-      <td><code>/preferences</code>, <code>/prefs</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the personal configuration menu to toggle visibility, auto-GG, sounds, scoreboard, time, and weather.</td>
-    </tr>
-    <tr>
-      <td><code>/profile</code></td>
-      <td><code>/prof</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the player profile GUI for yourself. Shows stats, public kits, and duel options. See <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>.</td>
-    </tr>
-    <tr>
-      <td><code>/profile &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the profile GUI for another <strong>online</strong> player (reads live cached stats and rank).</td>
-    </tr>
-    <tr>
-      <td><code>/stats</code></td>
-      <td><code>/stat</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens your stats (wins, losses, ELO, rank, killstreaks, winstreaks, and playtime).</td>
-    </tr>
-    <tr>
-      <td><code>/stats &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens another player's stats. Tab completes player names; offline players work too.</td>
-    </tr>
-    <tr>
-      <td><code>/matchhistory [player]</code></td>
-      <td><code>/match-history</code>, <code>/mh</code>, <code>/matches</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Recent matches with result, opponent, kit and rating change. Opens on Unranked; click a match for both players' health, totems, stats and final inventory.</td>
-    </tr>
-    <tr>
-      <td><code>/shyamduels resetstats &lt;player&gt;</code></td>
-      <td><code>/shyamduels stats delete</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Wipes all statistics for the specified player (supports offline targets).</td>
-    </tr>
-    <tr>
-      <td><code>/friend</code> / <code>/friend help</code></td>
-      <td><code>/f</code>, <code>/friends</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Displays list of subcommands for the friends module.</td>
-    </tr>
-    <tr>
-      <td><code>/friend add &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Dispatches a friend request to an online player.</td>
-    </tr>
-    <tr>
-      <td><code>/friend accept &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Accepts a pending friend request.</td>
-    </tr>
-    <tr>
-      <td><code>/friend deny &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Declines a pending friend request.</td>
-    </tr>
-    <tr>
-      <td><code>/friend remove &lt;player&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Removes a player from your friend list.</td>
-    </tr>
-    <tr>
-      <td><code>/friend list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Lists all your friends, indicating who is online or offline.</td>
-    </tr>
-    <tr>
-      <td><code>/partychat</code></td>
-      <td><code>/pc</code>, <code>/pchat</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Toggles party-only chat. While active, your public chat messages are redirected to your party members.</td>
-    </tr>
-    <tr>
-      <td><code>/advancements</code></td>
-      <td><code>/adv</code>, <code>/achievements</code>, <code>/sdadv</code></td>
-      <td><code>shyamduels.advancements.use</code></td>
-      <td>Opens the advancement GUI. Admin subcommands: <code>list</code>, <code>grant</code>, <code>revoke</code>, <code>reset</code>, <code>resetall</code>, <code>reload</code> (require <code>shyamduels.advancements.admin</code>).</td>
-    </tr>
-    <tr>
-      <td><code>/shulkerlore</code></td>
-      <td><code>/shulker-lore</code></td>
-      <td>None (open)</td>
-      <td>Toggles your shulker-box sprite lore preview (same as the <code>SHULKER_LORE</code> setting in <code>/settings</code>).</td>
-    </tr>
+    <tr><td><code>/duel &lt;player&gt; [mode]</code></td><td><code>/1v1</code></td><td>Sends a duel request. Opens the kit menu first. Blocked if the player turned duel requests off.</td></tr>
+    <tr><td><code>/duel accept &lt;player&gt;</code></td><td></td><td>Accepts a duel request.</td></tr>
+    <tr><td><code>/duel deny &lt;player&gt;</code></td><td></td><td>Denies a duel request.</td></tr>
+    <tr><td><code>/rematch</code></td><td></td><td>Accepts your rematch request after a duel.</td></tr>
+    <tr><td><code>/queue [kit] [ranked|unranked]</code></td><td><code>/play</code></td><td>Opens the queue menu, or joins the queue for a kit. Without a type, <code>queue.default-type</code> is used.</td></tr>
+    <tr><td><code>/queue leave</code></td><td></td><td>Leaves all queues.</td></tr>
+    <tr><td><code>/ranked [kit]</code></td><td></td><td>Opens the ranked queue menu, or joins the ranked queue for a kit. <code>/ranked leave</code> leaves.</td></tr>
+    <tr><td><code>/unranked [kit]</code></td><td></td><td>Same for unranked. <code>/unranked leave</code> leaves.</td></tr>
+    <tr><td><code>/quickqueue [mode] [type]</code></td><td><code>/qq</code></td><td>Joins the queue with a random kit.</td></tr>
+    <tr><td><code>/leavefight</code></td><td><code>/leave</code>, <code>/surrender</code>, <code>/forfeit</code>, <code>/ff</code></td><td>Leaves your duel or FFA fight. In a duel this counts as a loss.</td></tr>
+    <tr><td><code>/spawn</code></td><td></td><td>Goes back to the lobby. Also stops spectating.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Party Subcommands</h2>
-<p>All party commands are invoked as subcommands under the primary command <code>/party &lt;subcommand&gt;</code> (aliases: <code>/p</code>, <code>/team</code>). Run <code>/party help</code> in-game for a quick reference.</p>
+<h3 id="ffa">FFA</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Leader Only?</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Aliases</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>create</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Creates a party, designating you as the leader.</td>
-    </tr>
-    <tr>
-      <td><code>invite</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Yes</td>
-      <td>Sends a party invitation to the specified player.</td>
-    </tr>
-    <tr>
-      <td><code>accept</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Accepts an incoming party invite.</td>
-    </tr>
-    <tr>
-      <td><code>deny</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Declines an incoming party invite.</td>
-    </tr>
-    <tr>
-      <td><code>join</code></td>
-      <td><code>&lt;leader&gt;</code></td>
-      <td>No</td>
-      <td>Joins an open public or friend-restricted party by specifying the leader's name.</td>
-    </tr>
-    <tr>
-      <td><code>leave</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Leaves your current party. Opens a confirmation UI before leaving.</td>
-    </tr>
-    <tr>
-      <td><code>kick</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Yes</td>
-      <td>Kicks the specified player from the party.</td>
-    </tr>
-    <tr>
-      <td><code>disband</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Disbands the party. Opens a confirmation UI.</td>
-    </tr>
-    <tr>
-      <td><code>promote</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Yes</td>
-      <td>Transfers party leadership to another party member.</td>
-    </tr>
-    <tr>
-      <td><code>public</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Sets the party join accessibility status to PUBLIC.</td>
-    </tr>
-    <tr>
-      <td><code>private</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Sets the party join accessibility status to PRIVATE (Invite-only).</td>
-    </tr>
-    <tr>
-      <td><code>friends</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Restricts party joining to players on your friend list.</td>
-    </tr>
-    <tr>
-      <td><code>mode</code></td>
-      <td><code>&lt;queue|split|ffa|duel&gt;</code></td>
-      <td>Yes</td>
-      <td>Configures the party behavior when matchmaking actions are performed.</td>
-    </tr>
-    <tr>
-      <td><code>announce</code></td>
-      <td><code>&lt;text&gt;</code></td>
-      <td>Yes</td>
-      <td>Sends a formatted broadcast notification to all party members.</td>
-    </tr>
-    <tr>
-      <td><code>list</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Lists all current party members in chat.</td>
-    </tr>
-    <tr>
-      <td><code>info</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Displays party state, current size constraints, leadership details, and active mode.</td>
-    </tr>
-    <tr>
-      <td><code>chat</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Toggles party-only chat. Same functionality as <code>/partychat</code>.</td>
-    </tr>
-    <tr>
-      <td><code>mute</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Yes</td>
-      <td>Mutes the specified member from using the party chat channels.</td>
-    </tr>
-    <tr>
-      <td><code>unmute</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Yes</td>
-      <td>Unmutes the specified member in party chat.</td>
-    </tr>
-    <tr>
-      <td><code>uninvite</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Yes</td>
-      <td>Revokes a pending invitation before the target player accepts it.</td>
-    </tr>
-    <tr>
-      <td><code>limit</code></td>
-      <td><code>[limit]</code></td>
-      <td>Yes</td>
-      <td>Sets a custom maximum capacity limit for the party members. Opens sign interface if limit argument is omitted.</td>
-    </tr>
-    <tr>
-      <td><code>resetlimit</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Removes custom capacity limits, returning to default capacity sizes.</td>
-    </tr>
-    <tr>
-      <td><code>forcelimit</code></td>
-      <td><code>&lt;player&gt; &lt;limit&gt;</code></td>
-      <td>Admin</td>
-      <td>Forces any arbitrary party member limit for a specific player (no upper cap). Alias: <code>setlimit</code>. Requires <code>shyamduels.party.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>forceresetlimit</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td>Admin</td>
-      <td>Resets the specified player's party limit back to default/permissions. Alias: <code>resetlimit &lt;player&gt;</code>. Requires <code>shyamduels.party.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>defaultlimit</code></td>
-      <td><code>&lt;limit&gt;</code></td>
-      <td>Admin</td>
-      <td>Updates the global default party size (<code>party.default-max-size</code>) in <code>config.yml</code>. Requires <code>shyamduels.party.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>refresh</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Refreshes party items for all members (hotbar queue items).</td>
-    </tr>
-    <tr>
-      <td><code>inviteall</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Bulk invites all of your online friends to join the party.</td>
-    </tr>
-    <tr>
-      <td><code>ffa</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Opens the party Free-For-All arena selection GUI, allowing members to fight each other.</td>
-    </tr>
-    <tr>
-      <td><code>split</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Opens the team battle splitting GUI to partition members into two teams for internal duels.</td>
-    </tr>
-    <tr>
-      <td><code>duel</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Opens a vs-party challenge selector GUI, allowing the leader to challenge another party.</td>
-    </tr>
-    <tr>
-      <td><code>duel accept</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Accepts a pending vs-party challenge from another party.</td>
-    </tr>
-    <tr>
-      <td><code>member</code> / <code>play</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Opens the party play menu.</td>
-    </tr>
-    <tr>
-      <td><code>manage</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Opens the party member management dashboard GUI.</td>
-    </tr>
-    <tr>
-      <td><code>settings</code></td>
-      <td>-</td>
-      <td>Yes</td>
-      <td>Opens the party options GUI.</td>
-    </tr>
-    <tr>
-      <td><code>forceowner</code></td>
-      <td>-</td>
-      <td>No</td>
-      <td>Bypasses ownership and assigns you as the party leader. Requires <code>shyamduels.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>forcejoin</code></td>
-      <td><code>&lt;player&gt; &lt;leader&gt;</code></td>
-      <td>No</td>
-      <td>Forces a player directly into another leader's party. Requires <code>shyamduels.admin</code>.</td>
-    </tr>
+    <tr><td><code>/ffa</code></td><td><code>/freeforall</code></td><td>Opens the FFA arena menu.</td></tr>
+    <tr><td><code>/ffa join &lt;arena&gt; [kit]</code></td><td></td><td>Joins an FFA arena. If the arena has more than one kit, you can name the kit.</td></tr>
+    <tr><td><code>/ffa leave</code></td><td></td><td>Leaves FFA and goes back to the lobby.</td></tr>
+    <tr><td><code>/ffa list</code></td><td></td><td>Lists the FFA arenas.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Arena Admin Commands</h2>
-<p>Admin commands are accessed under <code>/arena &lt;subcommand&gt;</code> (aliases: <code>/arenas</code>, <code>/shyamarenas</code>) and require <code>shyamduels.admin</code>. Run <code>/arena help</code> in-game for a quick reference.</p>
+<h3 id="spectate">Spectating</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Aliases</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>help</code></td>
-      <td>-</td>
-      <td>Lists all arena setup commands.</td>
-    </tr>
-    <tr>
-      <td><code>create</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Registers a new arena. Sets corner 1 coordinates to your current position.</td>
-    </tr>
-    <tr>
-      <td><code>delete</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Deletes a normal arena record and its schematic. Generated instances instead use guarded retirement, and selected source templates cannot be deleted until removed from instance selection and restarted; see below.</td>
-    </tr>
-    <tr>
-      <td><code>list</code></td>
-      <td>-</td>
-      <td>Lists all registered arenas, including setup checks, types, and linked kits.</td>
-    </tr>
-    <tr>
-      <td><code>info</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Prints a detailed dump of the arena: corners, spawns, center, build/FFA flags, linked kits, and gate status.</td>
-    </tr>
-    <tr>
-      <td><code>corner1</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Sets selection corner 1 to your position. Automatically saves the schematic if corner 2 is already set. Alias: <code>pos1</code>.</td>
-    </tr>
-    <tr>
-      <td><code>corner2</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Sets selection corner 2 to your position. Automatically saves the schematic if corner 1 is already set. Alias: <code>pos2</code>.</td>
-    </tr>
-    <tr>
-      <td><code>spawn1</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Sets spawn point 1 coordinates and player facing yaw/pitch to your location. Alias: <code>p1</code>.</td>
-    </tr>
-    <tr>
-      <td><code>spawn2</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Sets spawn point 2 coordinates and player facing yaw/pitch to your location. Alias: <code>p2</code>.</td>
-    </tr>
-    <tr>
-      <td><code>center</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Sets the arena center location used for spectator boundaries and team battle layouts.</td>
-    </tr>
-    <tr>
-      <td><code>teleport</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Teleports your player directly to the center of the arena. Alias: <code>tp</code>.</td>
-    </tr>
-    <tr>
-      <td><code>build</code></td>
-      <td><code>&lt;name&gt; &lt;true|false&gt;</code></td>
-      <td>Enables or disables block placing/breaking during matches in this arena. Must match the linked kit's build mode (see <a href="kit-setup.html#build-mode">Kit Build Mode</a>).</td>
-    </tr>
-    <tr>
-      <td><code>ffa</code></td>
-      <td><code>&lt;name&gt; &lt;true|false&gt;</code></td>
-      <td>Sets the arena type to FFA, making it accessible through <code>/ffa</code>.</td>
-    </tr>
-    <tr>
-      <td><code>addffaspawn</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Registers your current position as an additional random FFA spawn point.</td>
-    </tr>
-    <tr>
-      <td><code>clearffaspawns</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Clears all custom FFA spawn points; players fall back to <code>spawn1</code> / <code>spawn2</code>.</td>
-    </tr>
-    <tr>
-      <td><code>copypaste</code></td>
-      <td><code>&lt;source&gt; &lt;newName&gt;</code></td>
-      <td>Pastes the source arena schematic at your location and registers a new arena. Copies kit links, build mode, DUEL/FFA type, spawns, center, FFA spawn points, FFA GUI settings, and door gates.</td>
-    </tr>
-    <tr>
-      <td><code>addkit</code></td>
-      <td><code>&lt;name&gt; &lt;kit&gt;</code></td>
-      <td>Links a kit to the arena so matchmaking and queues can use it.</td>
-    </tr>
-    <tr>
-      <td><code>removekit</code></td>
-      <td><code>&lt;name&gt; &lt;kit&gt;</code></td>
-      <td>Unlinks a kit from the arena.</td>
-    </tr>
-    <tr>
-      <td><code>reset</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Forces FAWE to immediately paste and reset the arena back to its saved schematic layout.</td>
-    </tr>
-    <tr>
-      <td><code>resetall</code></td>
-      <td>-</td>
-      <td>Resets all arenas back to their saved schematics.</td>
-    </tr>
-    <tr>
-      <td><code>setdisplayname</code></td>
-      <td><code>&lt;name&gt; &lt;display&gt;</code></td>
-      <td>Sets a custom display name used for this arena in the FFA menu. Alias: <code>setname</code>.</td>
-    </tr>
-    <tr>
-      <td><code>seticon</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Sets the FFA selector GUI icon to the item in your hand.</td>
-    </tr>
-    <tr>
-      <td><code>saveschem</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>Manually saves or resaves the arena schematic. Useful after making changes to an arena. Aliases: <code>saveschematic</code>, <code>resaveschem</code>.</td>
-    </tr>
-    <tr>
-      <td><code>copypasteundo</code></td>
-      <td>-</td>
-      <td>Undoes the last <code>/arena copypaste</code> operation, removing the newly created arena.</td>
-    </tr>
+    <tr><td><code>/spectate</code></td><td><code>/spec</code>, <code>/watch</code></td><td>Opens the live matches menu.</td></tr>
+    <tr><td><code>/spectate &lt;player&gt;</code></td><td></td><td>Follows a player and watches their match now or when it starts. Run it again to stop. See <a href="spectating.html">Spectating</a>.</td></tr>
+    <tr><td><code>/spectate leave</code></td><td><code>/spectate exit</code></td><td>Stops spectating and following.</td></tr>
+    <tr><td><code>/spectatorleave</code></td><td><code>/spectateleave</code></td><td>Same as <code>/spectate leave</code>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h3 id="arena-instance-commands">Optional Arena Instance Administration</h3>
-<p>Requires the same <code>shyamduels.admin</code> permission. Available to console and authorised players; no separate root command or permission is added. Both instance switches ship disabled. Read <a href="arena-instances.html">Arena Instances &amp; Automatic Capacity</a> before activation.</p>
-<div class="table-wrap"><table>
-  <thead><tr><th>Command</th><th>Description</th></tr></thead>
-  <tbody>
-    <tr><td><code>/arena instances status [template]</code></td><td>Manager readiness, counts, limits, and pause reason; at most 20 template rows by default.</td></tr>
-    <tr><td><code>/arena instances slot &lt;slot&gt;</code></td><td>Inspect a numeric slot ID, generation, current work, preparation duration, and last error.</td></tr>
-    <tr><td><code>/arena instances prepare &lt;template&gt; [count]</code></td><td>Request more copies within caps; count defaults to 1. A request is not immediate readiness.</td></tr>
-    <tr><td><code>/arena instances retry &lt;slot&gt;</code></td><td>Retry an eligible failed reservation after fixing its cause.</td></tr>
-    <tr><td><code>/arena instances refresh &lt;template&gt;</code></td><td>Validate saved source changes; busy matches retain their accepted revision until release.</td></tr>
-    <tr><td><code>/arena instances resume</code></td><td>Attempt safe resumption; cannot bypass ownership/durability checks or outstanding physical work.</td></tr>
-  </tbody>
-</table></div>
-<p><code>/arena delete &lt;generated-name&gt;</code> retires an eligible idle instance, without deleting its blocks or freeing its permanent slot reservation. Busy/preparing/resetting copies are refused. Selected source templates must be removed from the instance selection and the server restarted before source deletion.</p>
-
-<h2>Kit Admin Commands</h2>
-<p>Kit commands are accessed under <code>/kit &lt;subcommand&gt;</code> (aliases: <code>/kits</code>, <code>/shyamkits</code>). Run <code>/kit help</code> in-game for a quick reference. Modifying commands require <code>shyamduels.admin</code>.</p>
+<h3 id="kits-player">Kits</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Aliases</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>help</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Lists all kit commands.</td>
-    </tr>
-    <tr>
-      <td><code>create</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Saves your inventory, armor layout, offhand item, and active potion status as a new kit.</td>
-    </tr>
-    <tr>
-      <td><code>delete</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Deletes the specified kit and clears its saved data.</td>
-    </tr>
-    <tr>
-      <td><code>list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Lists all registered kits with build mode, round count, match-start potion, and kit-room tags.</td>
-    </tr>
-    <tr>
-      <td><code>info</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Shows details about a kit, including item counts, effects, saturation values, and whitelists.</td>
-    </tr>
-    <tr>
-      <td><code>setinv</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Overwrites the items of a kit to match your current inventory contents.</td>
-    </tr>
-    <tr>
-      <td><code>seticon</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets the display icon of the kit in GUIs to the item in your main hand.</td>
-    </tr>
-    <tr>
-      <td><code>setitem</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets the GUI icon to your held item and applies its name as the kit's display name.</td>
-    </tr>
-    <tr>
-      <td><code>setdisplayname</code></td>
-      <td><code>&lt;name&gt; &lt;display&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets a custom display name. Use <code>clear</code> or <code>reset</code> to remove custom names. Alias: <code>setname</code>.</td>
-    </tr>
-    <tr>
-      <td><code>load</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td>None - dual-use (admins load any kit; players import via <code>/kit load &lt;ShareCode&gt;</code>)</td>
-      <td>Loads the kit items directly into your inventory. Players may also run <code>/kit load &lt;ShareCode&gt;</code> to import a shared kit (see <a href="kit-sharing.html">Kit Sharing</a>).</td>
-    </tr>
-    <tr>
-      <td><code>give</code></td>
-      <td><code>&lt;kit&gt; &lt;player&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Gives the kit items to the specified player.</td>
-    </tr>
-    <tr>
-      <td><code>allowblock</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Adds the block in your hand to the build whitelist and enables build mode for this kit. Also sets build mode to <code>true</code>.</td>
-    </tr>
-    <tr>
-      <td><code>removeblock</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Removes the block in your hand from the build whitelist. Clears build mode when the whitelist becomes empty.</td>
-    </tr>
-    <tr>
-      <td><code>build</code></td>
-      <td><code>&lt;name&gt; &lt;true|false&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Enables or disables build mode for the kit. Must match the linked arena's build mode (see <a href="arena-setup.html#build-mode">Arena Build Mode</a>). Setting <code>false</code> also clears the block whitelist.</td>
-    </tr>
-    <tr>
-      <td><code>kitroom</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles whether the Kit Room editor feature is active for this kit.</td>
-    </tr>
-    <tr>
-      <td><code>deleteeditedkits</code></td>
-      <td><code>&lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Clears all player-customized layouts for this kit, resetting everyone to the base configuration.</td>
-    </tr>
-    <tr>
-      <td><code>queuerounds</code></td>
-      <td><code>&lt;kit&gt; &lt;amount&gt; [ranked|unranked|all]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Configures default queue rounds for matchmaking. Can be set independently for ranked, unranked, or both (defaults to all). Aliases: <code>setrounds</code>, <code>rounds</code>.</td>
-    </tr>
-    <tr>
-      <td><code>setsaturation</code></td>
-      <td><code>&lt;kit&gt; &lt;0-20&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets the starting saturation level applied to players when entering matches with this kit.</td>
-    </tr>
-    <tr>
-      <td><code>matchstartpots</code></td>
-      <td><code>&lt;kit&gt; &lt;enable|disable|scan&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Manages start potion scanning. <code>scan</code> registers all splash potions. <code>enable</code> scans and auto-fires them on start (without consuming from inventory when <code>take-from-inventory: false</code>). Alias: <code>matchstartpotions</code>.</td>
-    </tr>
-    <tr>
-      <td><code>matchstartpots list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Lists all kits that have match-start potion scanning enabled. Also accepts <code>/kit matchstartpots &lt;kit&gt; list</code>.</td>
-    </tr>
-    <tr>
-      <td><code>autoignite</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles or sets automatic TNT block priming and Creeper ignition for matches using this kit.</td>
-    </tr>
-    <tr>
-      <td><code>nofalldamage</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles or sets fall damage immunity for players fighting with this kit.</td>
-    </tr>
-    <tr>
-      <td><code>crafttable</code></td>
-      <td><code>&lt;kit&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles crafting table usability during matches using this kit.</td>
-    </tr>
-    <tr>
-      <td><code>bedwars</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles BedFight mechanics for this kit; auto-enables build when set true.</td>
-    </tr>
-    <tr>
-      <td><code>nohunger</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles hunger suppression during matches using this kit.</td>
-    </tr>
-    <tr>
-      <td><code>bridge</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles Bridge scoring mechanics for this kit.</td>
-    </tr>
-    <tr>
-      <td><code>disablenaturalregen</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Disables natural health regeneration for this kit.</td>
-    </tr>
-    <tr>
-      <td><code>nohealthindicator</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Hides below-name health indicator for this kit (refreshes nametags).</td>
-    </tr>
-    <tr>
-      <td><code>uhcgaps</code></td>
-      <td><code>&lt;kit&gt; [true|false]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles UHC gapple handling for this kit.</td>
-    </tr>
-    <tr>
-      <td><code>category create</code></td>
-      <td><code>&lt;id&gt; &lt;displayName&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Creates a new kit category. Supports MiniMessage and Hex color formats in the display name.</td>
-    </tr>
-    <tr>
-      <td><code>category delete</code></td>
-      <td><code>&lt;category&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Deletes a category. Linked kits remain intact and return to uncategorized status.</td>
-    </tr>
-    <tr>
-      <td><code>category setname</code></td>
-      <td><code>&lt;category&gt; &lt;displayName&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Updates the display name of a category.</td>
-    </tr>
-    <tr>
-      <td><code>category seticon</code></td>
-      <td><code>&lt;category&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets the category display icon to your currently held item.</td>
-    </tr>
-    <tr>
-      <td><code>category addkit</code></td>
-      <td><code>&lt;category&gt; &lt;kit&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Adds/links an existing kit to a category.</td>
-    </tr>
-    <tr>
-      <td><code>category removekit</code></td>
-      <td><code>&lt;category&gt; &lt;kit&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Removes/unlinks a kit from a category.</td>
-    </tr>
-    <tr>
-      <td><code>category list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Lists all categories and their member kits in chat.</td>
-    </tr>
-    <tr>
-      <td><code>category setpermission</code></td>
-      <td><code>&lt;category&gt; &lt;perm|none&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets the permission required to view a category (alias: <code>setperm</code>; <code>shyamduels.admin</code> bypasses).</td>
-    </tr>
-    <tr>
-      <td><code>category setslot</code></td>
-      <td><code>&lt;category&gt; &lt;slot&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Sets the GUI slot for a category.</td>
-    </tr>
-    <tr>
-      <td><code>category importorder</code></td>
-      <td><code>&lt;category&gt; [display]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Imports legacy kit order into a category.</td>
-    </tr>
-    <tr>
-      <td><code>category reload</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>categories.yml</code> from disk.</td>
-    </tr>
-    <tr>
-      <td><code>category help</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Displays syntax and descriptions for all category commands.</td>
-    </tr>
+    <tr><td><code>/kiteditor [kit]</code></td><td><code>/editkit</code>, <code>/kitedit</code></td><td>Opens the kit editor to change your layout of a kit.</td></tr>
+    <tr><td><code>/kiteditor save</code></td><td></td><td>Saves your layout and leaves the editor.</td></tr>
+    <tr><td><code>/kiteditor reset</code></td><td></td><td>Resets the layout to the kit's default (has a cooldown).</td></tr>
+    <tr><td><code>/kiteditor leave</code></td><td></td><td>Leaves the editor without saving.</td></tr>
+    <tr><td><code>/kitcreator</code></td><td><code>/customkit</code>, <code>/ckit</code></td><td>Opens the custom kit builder.</td></tr>
+    <tr><td><code>/customkits [play|edit]</code></td><td><code>/ckits</code>, <code>/mykits</code></td><td>Opens your custom kits.</td></tr>
+    <tr><td><code>/kit load &lt;code&gt;</code></td><td></td><td>Imports a shared kit by its code. See <a href="kit-sharing.html">Kit Sharing</a>.</td></tr>
+    <tr><td><code>/kit regencode &lt;kit&gt;</code></td><td></td><td>Makes a new share code for one of your kits.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Kit Sharing Commands (Players)</h2>
-<p>These <code>/kit</code> subcommands are available to regular players for the
-<a href="kit-sharing.html">kit sharing</a> system. They operate on the player's own edited kits.</p>
+<h3 id="profile">Profile, stats and social</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Aliases</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>load</code></td>
-      <td><code>&lt;ShareCode&gt;</code></td>
-      <td>-</td>
-      <td>Imports a shared edited kit by its code. The owner must be online with sharing enabled.</td>
-    </tr>
-    <tr>
-      <td><code>regencode</code></td>
-      <td><code>&lt;kit&gt;</code></td>
-      <td>-</td>
-      <td>Regenerates the share code for one of your edited kits. Tab-completes your edited kit names.</td>
-    </tr>
+    <tr><td><code>/profile [player]</code></td><td><code>/prof</code></td><td>Opens a player profile: stats, public kits and a duel button.</td></tr>
+    <tr><td><code>/stats [player]</code></td><td><code>/stat</code></td><td>Opens stats. Works for offline players too.</td></tr>
+    <tr><td><code>/matchhistory [player]</code></td><td><code>/mh</code>, <code>/matches</code>, <code>/match-history</code></td><td>Recent matches with results and final inventories. See <a href="match-history.html">Match History</a>.</td></tr>
+    <tr><td><code>/settings</code></td><td><code>/preferences</code>, <code>/prefs</code></td><td>Opens your settings. See <a href="settings.html">Player Settings</a>.</td></tr>
+    <tr><td><code>/settings shulker-lore [on|off]</code></td><td><code>/shulkerlore</code></td><td>Turns the shulker box preview in item lore on or off.</td></tr>
+    <tr><td><code>/countryflags [country|reset]</code></td><td><code>/country</code>, <code>/flags</code>, <code>/countryflag</code></td><td>Picks your country flag, or resets it. Permission: <code>shyamduels.country</code>.</td></tr>
+    <tr><td><code>/friend add|accept|deny|remove &lt;player&gt;</code></td><td><code>/f</code>, <code>/friends</code></td><td>Manages friends. <code>/friend list</code> shows them.</td></tr>
+    <tr><td><code>/partychat</code></td><td><code>/pc</code>, <code>/pchat</code></td><td>Turns party-only chat on or off.</td></tr>
+    <tr><td><code>/advancements [category]</code></td><td><code>/adv</code>, <code>/achievements</code></td><td>Opens your advancements. Permission: <code>shyamduels.advancements.use</code>.</td></tr>
+    <tr><td><code>/deathmessages</code></td><td></td><td>Turns custom death messages on or off for you.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Plugin &amp; Practice Admin Commands</h2>
-<p>These core subcommands are run under the main command <code>/shyamduels &lt;subcommand&gt;</code> (aliases: <code>/sd</code>, <code>/duels</code>). In addition to system configurations, they cover practice utilities and feature set-ups.</p>
-<div class="alert alert-note">
-  <div class="alert-title">Granular reload commands</div>
-  There is no single <code>/shyamduels reload</code> command. Use the <code>reload-*</code> subcommands below to reload specific config files. Arena and kit data are <strong>not</strong> hot-reloaded; restart the server after changing arenas or kits.
-</div>
+<h3 id="tiers-player">Tiers</h3>
+<p>Only there while tiers are enabled in <code>tiers.yml</code>. See <a href="tiers.html">Tiers</a>.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Aliases</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>help</code></td>
-      <td><code>[page]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Displays in-game help logs (3 pages).</td>
-    </tr>
-    <tr>
-      <td><code>guide</code></td>
-      <td><code>[arena|kit|gate]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Prints setup instructions in the chat.</td>
-    </tr>
-    <tr>
-      <td><code>setlobby</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Configures the lobby location and yaw/pitch to your current position.</td>
-    </tr>
-    <tr>
-      <td><code>arenasworld</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Teleports you to the spawn of the main Arenas world (the configured <code>arenas.world</code>), never a numbered clone world like <code>Arenas1</code>.</td>
-    </tr>
-    <tr>
-      <td><code>edit-kitroom</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Opens the Kit Room editor GUI workspace.</td>
-    </tr>
-    <tr>
-      <td><code>reload-config</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>config.yml</code> and merged <code>database.yml</code> / <code>ranks.yml</code> scalars.</td>
-    </tr>
-    <tr>
-      <td><code>reload-messages</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>lang/messages.yml</code>.</td>
-    </tr>
-    <tr>
-      <td><code>reload-ranks</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>ranks.yml</code> (ELO rank ladder).</td>
-    </tr>
-    <tr>
-      <td><code>reload-gui</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads all <code>menus/*.yml</code> GUI configurations.</td>
-    </tr>
-    <tr>
-      <td><code>reload-items</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads lobby, queue, and party hotbar item configs (<code>items/*.yml</code>).</td>
-    </tr>
-    <tr>
-      <td><code>reload-tab</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>tab/display.yml</code> and <code>tab/animations.yml</code>.</td>
-    </tr>
-    <tr>
-      <td><code>reload-scoreboard</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>tab/scoreboard.yml</code>.</td>
-    </tr>
-    <tr>
-      <td><code>reload-order</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>data/order.yml</code> (kit display order and names).</td>
-    </tr>
-    <tr>
-      <td><code>reload-advancements</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>advancement.yml</code> and the advancement registry.</td>
-    </tr>
-    <tr>
-      <td><code>settings [setting] [on|off]</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Views or toggles global settings at runtime.</td>
-    </tr>
-    <tr>
-      <td><code>setpartylimit</code></td>
-      <td><code>&lt;limit&gt;</code></td>
-      <td><code>shyamduels.party.admin</code></td>
-      <td>Updates the global default party member limit (<code>party.default-max-size</code>) in <code>config.yml</code>.</td>
-    </tr>
-    <tr>
-      <td><code>reload-sounds</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads <code>sounds.yml</code>.</td>
-    </tr>
-    <tr>
-      <td><code>reload-practice</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads the practice module configuration.</td>
-    </tr>
-    <tr>
-      <td><code>reload-customkits</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Reloads the custom kits module configuration.</td>
-    </tr>
-    <tr>
-      <td><code>migrate strikepractice</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Migrates kits, arenas, animations, and historical databases from StrikePractice/ShyamStrikeCore files.</td>
-    </tr>
-    <tr>
-      <td><code>practiceduel</code></td>
-      <td><code>[player]</code></td>
-      <td><code>shyamduels.practice.duel</code></td>
-      <td>Invites a player to a practice duel. Opens kit selection.</td>
-    </tr>
-    <tr>
-      <td><code>practiceduel accept</code></td>
-      <td><code>&lt;player&gt;</code></td>
-      <td><code>shyamduels.practice.duel</code></td>
-      <td>Accepts a pending practice duel invitation.</td>
-    </tr>
-    <tr>
-      <td><code>totem-practice</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.totempractice</code></td>
-      <td>Opens the Totem Reaction practice game GUI. Alias: <code>totempractice</code>.</td>
-    </tr>
-    <tr>
-      <td><code>totem-practice help</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Displays setup details for Totem Practice.</td>
-    </tr>
-    <tr>
-      <td><code>armor-trimmer</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.armortrimmer.use</code></td>
-      <td>Opens the Armor Trimmer GUI to customize patterns for the armor piece in your hand. Alias: <code>armortrimmer</code>.</td>
-    </tr>
-    <tr>
-      <td><code>armor-trimmer help</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Displays help for the Armor Trimmer module.</td>
-    </tr>
-    <tr>
-      <td><code>shield-customizer</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.shieldcustomizer.use</code></td>
-      <td>Opens the Shield Customizer GUI to apply pattern layers to the shield in your hand. Alias: <code>shieldcustomizer</code>.</td>
-    </tr>
-    <tr>
-      <td><code>shield-customizer help</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Displays help for the Shield Customizer.</td>
-    </tr>
+    <tr><td><code>/tiers [player]</code></td><td><code>/tier</code>, <code>/tierinfo</code></td><td>Opens the tier menu.</td></tr>
+    <tr><td><code>/tiers top</code></td><td><code>/tiers lb</code>, <code>/tiers leaderboard</code></td><td>Opens the tier leaderboard.</td></tr>
+    <tr><td><code>/tiers test &lt;kit&gt;</code></td><td></td><td>Joins or leaves the tier test queue of a kit.</td></tr>
+    <tr><td><code>/tiers tester &lt;kit&gt;</code></td><td></td><td>Waits as a tester in a kit. Permission: <code>shyamduels.tiers.tester</code>.</td></tr>
+    <tr><td><code>/leaderboard</code></td><td><code>/lb</code></td><td>Shortcut to the tier leaderboard. Off by default (<code>leaderboard.command</code> in <code>tiers.yml</code>).</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Complex Door Gates (<code>/shyamduels gate</code>)</h2>
-<p>Configure animated start gates on duel arenas. Full setup steps, video tutorial, and command reference: <a href="gate-setup.html">Gate Setup Guide</a>.</p>
+<h3 id="practice-player">Practice</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Permission</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>gate</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Displays gate command help.</td>
-    </tr>
-    <tr>
-      <td><code>gate wand</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Gives the Gate Selection Wand. Left-click = Corner 1, right-click = Corner 2.</td>
-    </tr>
-    <tr>
-      <td><code>gate addgate</code></td>
-      <td><code>&lt;arena&gt;</code></td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Saves wand selection as a gate on the arena. Stand on the arena floor side when running this.</td>
-    </tr>
-    <tr>
-      <td><code>gate delete</code></td>
-      <td><code>&lt;arena&gt;</code></td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Deletes all gates for the arena.</td>
-    </tr>
-    <tr>
-      <td><code>gate list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Lists all arenas with gates and gate counts.</td>
-    </tr>
-    <tr>
-      <td><code>gate reload</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Reloads gate YAML files from <code>data/complex-door-data/</code>.</td>
-    </tr>
+    <tr><td><code>/sd practiceduel [player]</code></td><td><code>shyamduels.practice.duel</code></td><td>Sends a practice duel request. <code>/sd practiceduel accept &lt;player&gt;</code> accepts. Also <code>/pduel</code>.</td></tr>
+    <tr><td><code>/totempractice</code></td><td><code>shyamduels.practice.totempractice</code></td><td>Opens totem training. Also <code>/sd totem-practice</code>.</td></tr>
+    <tr><td><code>/sd armor-trimmer</code></td><td><code>shyamduels.practice.armortrimmer.use</code></td><td>Opens the armor trimmer for the armor in your hand.</td></tr>
+    <tr><td><code>/sd shield-customizer</code></td><td><code>shyamduels.practice.shieldcustomizer.use</code></td><td>Opens the shield customizer for the shield in your hand.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Golden Head &amp; Custom Kits Commands</h2>
+<h2 id="party">Party Commands</h2>
+<p>All party commands start with <code>/party</code> (aliases <code>/p</code>, <code>/team</code>). See <a href="party-system.html">Party System</a>.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Subcommand</th>
-      <th>Arguments</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>Leader only</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>golden-head</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.goldenhead</code></td>
-      <td>Displays golden-head commands help.</td>
-    </tr>
-    <tr>
-      <td><code>golden-head give</code></td>
-      <td><code>&lt;player&gt; [amount]</code></td>
-      <td><code>shyamduels.practice.goldenhead</code></td>
-      <td>Gives the specified amount of Golden Heads to a player.</td>
-    </tr>
-    <tr>
-      <td><code>customkits</code></td>
-      <td>-</td>
-      <td><code>customkits.admin</code></td>
-      <td>Displays custom kits admin command help.</td>
-    </tr>
-    <tr>
-      <td><code>customkits edit-category</code></td>
-      <td>-</td>
-      <td><code>customkits.admin</code></td>
-      <td>Opens the Custom Kits GUI Editor to set item categories.</td>
-    </tr>
-    <tr>
-      <td><code>customkits reload</code></td>
-      <td>-</td>
-      <td><code>customkits.admin</code></td>
-      <td>Reloads custom kits configuration files.</td>
-    </tr>
+    <tr><td><code>/party create</code></td><td>No</td><td>Makes a party with you as leader.</td></tr>
+    <tr><td><code>/party invite &lt;player&gt;</code></td><td>Yes</td><td>Invites a player.</td></tr>
+    <tr><td><code>/party inviteall</code></td><td>Yes</td><td>Invites all your online friends.</td></tr>
+    <tr><td><code>/party uninvite &lt;player&gt;</code></td><td>Yes</td><td>Takes back an invite.</td></tr>
+    <tr><td><code>/party accept</code> / <code>/party deny</code></td><td>No</td><td>Accepts or denies an invite.</td></tr>
+    <tr><td><code>/party join &lt;leader&gt;</code></td><td>No</td><td>Joins a public party (or a friends party if you are friends).</td></tr>
+    <tr><td><code>/party leave</code></td><td>No</td><td>Leaves the party.</td></tr>
+    <tr><td><code>/party kick &lt;player&gt;</code></td><td>Yes</td><td>Kicks a member.</td></tr>
+    <tr><td><code>/party promote &lt;player&gt;</code></td><td>Yes</td><td>Makes another member the leader.</td></tr>
+    <tr><td><code>/party disband</code></td><td>Yes</td><td>Ends the party.</td></tr>
+    <tr><td><code>/party public</code> / <code>private</code> / <code>friends</code></td><td>Yes</td><td>Who can join: everyone, invited players only, or your friends.</td></tr>
+    <tr><td><code>/party mode</code></td><td>Yes</td><td>Changes what the party does when the leader starts a match.</td></tr>
+    <tr><td><code>/party ffa</code></td><td>Yes</td><td>Starts a party FFA (everyone against everyone).</td></tr>
+    <tr><td><code>/party split</code></td><td>Yes</td><td>Splits the party into two teams that fight each other.</td></tr>
+    <tr><td><code>/party duel</code></td><td>Yes</td><td>Challenges another party. <code>/party duel accept</code> accepts.</td></tr>
+    <tr><td><code>/party announce &lt;text&gt;</code></td><td>Yes</td><td>Sends a message to all members.</td></tr>
+    <tr><td><code>/party chat</code></td><td>No</td><td>Turns party chat on or off.</td></tr>
+    <tr><td><code>/party mute|unmute &lt;player&gt;</code></td><td>Yes</td><td>Mutes or unmutes a member in party chat.</td></tr>
+    <tr><td><code>/party list</code> / <code>/party info</code></td><td>No</td><td>Shows members, or the party details.</td></tr>
+    <tr><td><code>/party member</code></td><td>No</td><td>Opens the party play menu. Alias: <code>play</code>.</td></tr>
+    <tr><td><code>/party manage</code></td><td>No</td><td>Opens the member menu.</td></tr>
+    <tr><td><code>/party settings</code></td><td>Yes</td><td>Opens party settings.</td></tr>
+    <tr><td><code>/party limit [number]</code></td><td>Yes</td><td>Sets the member limit. Without a number a sign or chat prompt opens.</td></tr>
+    <tr><td><code>/party resetlimit</code></td><td>Yes</td><td>Goes back to the default limit.</td></tr>
+    <tr><td><code>/party refresh</code></td><td>Yes</td><td>Gives all members their party items again.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Admin party commands (permission <code>shyamduels.admin</code> or <code>shyamduels.party.admin</code>):</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/party forceowner</code></td><td>Makes you the leader of your party.</td></tr>
+    <tr><td><code>/party forcejoin &lt;player&gt; &lt;leader&gt;</code></td><td>Puts a player in another player's party.</td></tr>
+    <tr><td><code>/party forcelimit &lt;player&gt; &lt;limit&gt;</code></td><td>Sets any member limit for a player. Alias: <code>setlimit</code>.</td></tr>
+    <tr><td><code>/party forceresetlimit &lt;player&gt;</code></td><td>Resets a player's limit to default.</td></tr>
+    <tr><td><code>/party defaultlimit &lt;limit&gt;</code></td><td>Changes <code>party.default-max-size</code> in <code>config.yml</code>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>StrikePractice Migration</h2>
-<p>Run <code>/shyamduels migrate strikepractice</code> to import kits, arenas, gates, and schematics. Full steps: <a href="migration.html">Migration Guide</a>.</p>
-
-<h2>Miscellaneous Admin Commands</h2>
+<h2 id="arena">Arena Commands</h2>
+<p>All start with <code>/arena</code> (aliases <code>/arenas</code>, <code>/shyamarenas</code>). Permission: <code>shyamduels.admin</code>. See <a href="arena-setup.html">Arena Setup</a>.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Aliases</th>
-      <th>Permissions</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>/tab</code></td>
-      <td><code>/tablist</code></td>
-      <td><code>shyamduels.tab.admin</code></td>
-      <td>Shows tab list admin help when run with no arguments.</td>
-    </tr>
-    <tr>
-      <td><code>/tab reload</code></td>
-      <td><code>/tablist</code></td>
-      <td><code>shyamduels.tab.admin</code></td>
-      <td>Reloads tab list YAML files and refreshes headers/footers for online players.</td>
-    </tr>
-    <tr>
-      <td><code>/tab update</code></td>
-      <td>-</td>
-      <td><code>shyamduels.tab.admin</code></td>
-      <td>Forces a tab list refresh for yourself (player-only).</td>
-    </tr>
-    <tr>
-      <td><code>/tab test &lt;message&gt;</code></td>
-      <td>-</td>
-      <td><code>shyamduels.tab.admin</code></td>
-      <td>Preview MiniMessage formatting in chat (useful when editing <code>tab/display.yml</code>).</td>
-    </tr>
-    <tr>
-      <td><code>/practice</code></td>
-      <td><code>/shyamduelspractice</code></td>
-      <td>Varies</td>
-      <td>Legacy alias tree. With no args, prints admin practice command help. Prefer <code>/shyamduels</code> for new setups. See <a href="practice-features.html">Practice Features</a>
-    <a href="country.html">Country Flags</a>.</td>
-    </tr>
-    <tr>
-      <td><code>/practice reload</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Legacy alias for reloading practice module configs. Prefer <code>/shyamduels reload-practice</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/practice edit-kitroom</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Legacy alias for <code>/shyamduels edit-kitroom</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/practice golden-head …</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.goldenhead</code></td>
-      <td>Legacy alias for <code>/shyamduels golden-head</code> subcommands.</td>
-    </tr>
-    <tr>
-      <td><code>/practice gate …</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td>Legacy alias for <code>/shyamduels gate</code> subcommands.</td>
-    </tr>
-    <tr>
-      <td><code>/practice practiceduel …</code></td>
-      <td>-</td>
-      <td><code>shyamduels.practice.duel</code></td>
-      <td>Legacy alias for <code>/shyamduels practiceduel</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/practice totem-practice</code></td>
-      <td><code>/practice totempractice</code></td>
-      <td><code>shyamduels.practice.totempractice</code></td>
-      <td>Legacy alias for <code>/shyamduels totem-practice</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/practice armor-trimmer</code></td>
-      <td><code>/practice armortrimmer</code></td>
-      <td><code>shyamduels.practice.armortrimmer.use</code></td>
-      <td>Legacy alias for <code>/shyamduels armor-trimmer</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/practice shield-customizer</code></td>
-      <td><code>/practice shieldcustomizer</code></td>
-      <td><code>shyamduels.practice.shieldcustomizer.use</code></td>
-      <td>Legacy alias for <code>/shyamduels shield-customizer</code>.</td>
-    </tr>
+    <tr><td><code>/arena create &lt;name&gt;</code></td><td>Makes a new arena.</td></tr>
+    <tr><td><code>/arena delete &lt;name&gt;</code></td><td>Deletes an arena and its saved build.</td></tr>
+    <tr><td><code>/arena list</code></td><td>Lists arenas with their setup state and kits.</td></tr>
+    <tr><td><code>/arena info &lt;name&gt;</code></td><td>Shows corners, spawns, center, flags, kits and gates.</td></tr>
+    <tr><td><code>/arena corner1 &lt;name&gt;</code> / <code>corner2</code></td><td>Sets a corner at your feet. Aliases: <code>pos1</code>, <code>pos2</code>. The build is saved when both corners are set.</td></tr>
+    <tr><td><code>/arena spawn1 &lt;name&gt;</code> / <code>spawn2</code></td><td>Sets a player start point and the way they face. Aliases: <code>p1</code>, <code>p2</code>.</td></tr>
+    <tr><td><code>/arena center &lt;name&gt;</code></td><td>Sets the arena center.</td></tr>
+    <tr><td><code>/arena saveschem &lt;name&gt;</code></td><td>Saves the build again after you changed it.</td></tr>
+    <tr><td><code>/arena teleport [name]</code></td><td>Teleports you to the arena. Alias: <code>tp</code>.</td></tr>
+    <tr><td><code>/arena addkit &lt;arena&gt; &lt;kit&gt;</code></td><td>Lets matches with this kit use the arena.</td></tr>
+    <tr><td><code>/arena removekit &lt;arena&gt; &lt;kit&gt;</code></td><td>Removes a kit from the arena.</td></tr>
+    <tr><td><code>/arena build &lt;name&gt; &lt;true|false&gt;</code></td><td>Lets players build in the arena. The kit must also allow building.</td></tr>
+    <tr><td><code>/arena rule &lt;name&gt; [rule] [kit|on|off]</code></td><td>Shows or changes arena rules. See <a href="match-rules.html#arena-rules">Arena Rules</a>.</td></tr>
+    <tr><td><code>/arena rule reload</code></td><td>Reloads <code>arena-rules.yml</code>.</td></tr>
+    <tr><td><code>/arena ffa &lt;name&gt; &lt;true|false&gt;</code></td><td>Makes the arena an FFA arena.</td></tr>
+    <tr><td><code>/arena addffaspawn &lt;name&gt;</code></td><td>Adds your spot as an FFA spawn.</td></tr>
+    <tr><td><code>/arena clearffaspawns &lt;name&gt;</code></td><td>Removes all FFA spawns.</td></tr>
+    <tr><td><code>/arena setdisplayname &lt;name&gt; &lt;text&gt;</code></td><td>Name shown in the FFA menu. Alias: <code>setname</code>.</td></tr>
+    <tr><td><code>/arena seticon &lt;name&gt;</code></td><td>Uses the item in your hand as the FFA menu icon.</td></tr>
+    <tr><td><code>/arena copypaste &lt;source&gt; &lt;newName&gt;</code></td><td>Pastes a copy of an arena at your spot and registers it.</td></tr>
+    <tr><td><code>/arena copypasteundo</code></td><td>Undoes the last copypaste.</td></tr>
+    <tr><td><code>/arena reset &lt;name&gt;</code></td><td>Puts the arena's blocks back now.</td></tr>
+    <tr><td><code>/arena resetall</code></td><td>Puts all arenas back.</td></tr>
+    <tr><td><code>/arena instances ...</code></td><td>Arena copy tools: <code>status</code>, <code>slot</code>, <code>prepare</code>, <code>retry</code>, <code>refresh</code>, <code>resume</code>. See <a href="arena-instances.html">Arena Instances</a>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Tournament Commands (<code>/tournament</code>, <code>/tourney</code>, <code>/t</code>)</h2>
-<p>Player and administrative commands for automated brackets, registrations, and spectating:</p>
+<h2 id="kit">Kit Commands</h2>
+<p>All start with <code>/kit</code> (aliases <code>/kits</code>, <code>/shyamkits</code>). Permission: <code>shyamduels.admin</code>, except <code>load</code> and <code>regencode</code>. See <a href="kit-setup.html">Kit Setup</a>.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Permission</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>/tournament</code></td><td>None</td><td>Opens the Tournament Overview GUI.</td></tr>
-    <tr><td><code>/tournament join</code></td><td>None</td><td>Joins an open tournament.</td></tr>
-    <tr><td><code>/tournament leave</code></td><td>None</td><td>Leaves an open tournament.</td></tr>
-    <tr><td><code>/tournament bracket</code></td><td>None</td><td>Opens the visual live bracket GUI.</td></tr>
-    <tr><td><code>/tournament info</code></td><td>None</td><td>Prints tournament information to chat.</td></tr>
-    <tr><td><code>/tournament list</code></td><td>None</td><td>Lists joined participants.</td></tr>
-    <tr><td><code>/tournament spectate [player]</code></td><td>None</td><td>Spectates an active tournament match.</td></tr>
-    <tr><td><code>/tournament start [kit]</code></td><td><code>shyamduels.tournament.admin</code></td><td>Starts a tournament registration.</td></tr>
-    <tr><td><code>/tournament forcestart</code></td><td><code>shyamduels.tournament.admin</code></td><td>Force-starts active registration immediately.</td></tr>
-    <tr><td><code>/tournament stop</code></td><td><code>shyamduels.tournament.admin</code></td><td>Cancels active tournament.</td></tr>
-    <tr><td><code>/tournament setkit &lt;kit&gt;</code></td><td><code>shyamduels.tournament.admin</code></td><td>Changes default/active tournament kit.</td></tr>
-    <tr><td><code>/tournament setmin &lt;amount&gt;</code></td><td><code>shyamduels.tournament.admin</code></td><td>Sets minimum participants.</td></tr>
-    <tr><td><code>/tournament setmax &lt;amount&gt;</code></td><td><code>shyamduels.tournament.admin</code></td><td>Sets maximum player capacity.</td></tr>
-    <tr><td><code>/tournament nextmatch</code></td><td><code>shyamduels.tournament.admin</code></td><td>Pushes wave matches into free arenas.</td></tr>
-    <tr><td><code>/tournament skipround</code></td><td><code>shyamduels.tournament.admin</code></td><td>Resolves active round and advances bracket.</td></tr>
-    <tr><td><code>/tournament add &lt;player&gt;</code></td><td><code>shyamduels.tournament.admin</code></td><td>Manually adds a player into an open tournament. Requires WAITING state.</td></tr>
-    <tr><td><code>/tournament remove &lt;player&gt;</code></td><td><code>shyamduels.tournament.admin</code></td><td>Removes a player from the tournament; during IN_PROGRESS forfeits their active match.</td></tr>
-    <tr><td><code>/tournament reload</code></td><td><code>shyamduels.tournament.admin</code></td><td>Reloads <code>tournament.yml</code> into cache.</td></tr>
-    <tr><td><code>/tournament debug</code></td><td><code>shyamduels.tournament.admin</code></td><td>Outputs internal tournament engine state.</td></tr>
+    <tr><td><code>/kit create &lt;name&gt;</code></td><td>Saves your inventory as a new kit.</td></tr>
+    <tr><td><code>/kit delete &lt;name&gt;</code></td><td>Deletes a kit.</td></tr>
+    <tr><td><code>/kit list</code></td><td>Lists all kits.</td></tr>
+    <tr><td><code>/kit info &lt;name&gt;</code></td><td>Shows kit details.</td></tr>
+    <tr><td><code>/kit setinv &lt;name&gt;</code></td><td>Saves your current inventory as the kit.</td></tr>
+    <tr><td><code>/kit seticon &lt;name&gt;</code></td><td>Uses the item in your hand as the menu icon.</td></tr>
+    <tr><td><code>/kit setitem &lt;name&gt;</code></td><td>Uses the item in your hand as icon and its name as the kit name.</td></tr>
+    <tr><td><code>/kit setdisplayname &lt;name&gt; &lt;text&gt;</code></td><td>Name shown in menus. Use <code>clear</code> to remove it. Alias: <code>setname</code>.</td></tr>
+    <tr><td><code>/kit give &lt;kit&gt; &lt;player&gt;</code></td><td>Gives the kit to a player.</td></tr>
+    <tr><td><code>/kit load &lt;name&gt;</code></td><td>Puts the kit in your inventory.</td></tr>
+    <tr><td><code>/kit deleteeditedkits &lt;kit&gt;</code></td><td>Deletes every player's edited layout of the kit.</td></tr>
+    <tr><td><code>/kit kitroom &lt;kit&gt; [true|false|room]</code></td><td>Turns the kit room on or off for the kit, or picks which kit room it opens.</td></tr>
+    <tr><td><code>/kit crafttable &lt;kit&gt;</code></td><td>Shows or hides the crafting table button in the kit editor.</td></tr>
+    <tr><td><code>/kit queuerounds &lt;kit&gt; &lt;amount&gt; [ranked|unranked|all]</code></td><td>Rounds for queue matches. Aliases: <code>setrounds</code>, <code>rounds</code>.</td></tr>
+    <tr><td><code>/kit setsaturation &lt;kit&gt; &lt;0-20&gt;</code></td><td>Saturation players start with.</td></tr>
+    <tr><td><code>/kit matchstartpots &lt;kit&gt; &lt;enable|disable|scan|list&gt;</code></td><td>Throws the kit's splash potions at match start.</td></tr>
+    <tr><td>Rule commands</td><td><code>build</code>, <code>allowblock</code>, <code>removeblock</code>, <code>nofalldamage</code>, <code>doublejump</code>, <code>flight</code>, <code>infiniteblocks</code>, <code>bedbombing</code>, <code>autoignite</code>, <code>blockdecay</code>, <code>nohunger</code>, <code>disablenaturalregen</code>, <code>uhcgaps</code>, <code>nohealthindicator</code>, <code>bedwars</code>, <code>bridge</code>. See <a href="match-rules.html#kit-rules">Kit Rules</a>.</td></tr>
+    <tr><td>Where it can be played</td><td><code>types</code>, <code>ranked</code>, <code>duelonly</code>, <code>ffaonly</code>, <code>unqueueable</code>. See <a href="match-rules.html#kit-types">Kit Types</a>.</td></tr>
+    <tr><td><code>/kit limit item|enchant|list|clear|reload ...</code></td><td>Item and enchant limits. See <a href="match-rules.html#kit-limits">Kit Limits</a>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Dynamically Registered Commands</h2>
-<p>These commands are registered at runtime when their module is enabled. They are not all listed in <code>plugin.yml</code> but work on a live server:</p>
+<h3 id="categories">Kit categories</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr><th>Command</th><th>Aliases</th><th>Module</th><th>Notes</th></tr>
-  </thead>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>/stats</code></td><td><code>/stat</code></td><td>Core</td><td>Registered via ACF (<code>StatsCommand</code>).</td></tr>
-    <tr><td><code>/profile</code></td><td><code>/prof</code></td><td>Core</td><td>Registered via ACF (<code>ProfileCommand</code>).</td></tr>
-    <tr><td><code>/practiceduel</code></td><td><code>/pduel</code>, <code>/roundsduel</code></td><td>Practice</td><td>Requires <code>modules.practice-duel-command</code>.</td></tr>
-    <tr><td><code>/deathmessages</code></td><td>-</td><td>Practice</td><td>Requires <code>modules.practice-death-messages</code>.</td></tr>
-    <tr><td><code>/totempractice</code></td><td><code>/totem</code></td><td>Practice</td><td>Requires <code>modules.practice-totem-practice</code>. Configurable name via <code>totem-practice.command</code>.</td></tr>
-    <tr><td><code>/kitcreator</code></td><td><code>/customkit</code>, <code>/ckit</code></td><td>Custom Kits</td><td>Requires <code>modules.custom-kits</code>.</td></tr>
-    <tr><td><code>/customkits</code></td><td><code>/ckits</code>, <code>/mykits</code></td><td>Custom Kits</td><td>Requires <code>modules.custom-kits</code>.</td></tr>
-    <tr><td><code>/&lt;toggle&gt; [on|off]</code></td><td>-</td><td>Custom Toggles</td><td>Per-player custom toggles defined in <code>menus/player-settings.yml</code> under <code>custom-toggles.toggles.&lt;key&gt;</code>. Example: <code>/autogg on</code>. Each toggle has its own optional <code>permission</code> node. Requires <code>custom-toggles.enabled: true</code>. Registered at runtime via <code>CustomToggleManager</code>.</td></tr>
+    <tr><td><code>/kit category create &lt;id&gt; [name]</code></td><td>Makes a category.</td></tr>
+    <tr><td><code>/kit category delete &lt;id&gt;</code></td><td>Deletes a category. Its kits are kept.</td></tr>
+    <tr><td><code>/kit category setname &lt;id&gt; &lt;name&gt;</code></td><td>Renames a category. Alias: <code>rename</code>.</td></tr>
+    <tr><td><code>/kit category seticon &lt;id&gt;</code></td><td>Uses the item in your hand as the icon.</td></tr>
+    <tr><td><code>/kit category setslot &lt;id&gt; &lt;slot&gt;</code></td><td>Menu slot of the category.</td></tr>
+    <tr><td><code>/kit category setpermission &lt;id&gt; &lt;permission|none&gt;</code></td><td>Permission needed to see it. Alias: <code>setperm</code>.</td></tr>
+    <tr><td><code>/kit category addkit|removekit &lt;id&gt; &lt;kit&gt;</code></td><td>Adds or removes a kit.</td></tr>
+    <tr><td><code>/kit category importorder &lt;id&gt; [name]</code></td><td>Makes a category from the old kit order.</td></tr>
+    <tr><td><code>/kit category list</code> / <code>reload</code> / <code>help</code></td><td>Lists categories, reloads them, or shows help.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Custom Toggle Commands</h2>
-<p>When <code>custom-toggles.enabled: true</code> in <code>menus/player-settings.yml</code>, each entry under <code>custom-toggles.toggles</code> becomes a standalone <code>/&lt;key&gt;</code> command (e.g. <code>/autogg</code>, <code>/fastcrystal</code> if configured). Syntax: <code>/&lt;toggle&gt; [on|off]</code> toggles the player's preference. Tab completion suggests <code>on</code>/<code>off</code>. Each definition may specify a <code>permission</code> and on/off console/player commands run via <code>GuiCommandExecutor</code>.</p>
-
-<h2>Tier commands</h2>
-<p>Only registered while tiers are enabled in <code>tiers.yml</code>. With tiers off they are removed from the command list and suggestions; <code>/shyamduels reload-tiers</code> adds or removes them without a restart. See <a href="tiers.html">Tiers</a> for how tier tests work.</p>
+<h2 id="admin">Admin Commands (/shyamduels)</h2>
+<p>All start with <code>/shyamduels</code> (aliases <code>/sd</code>, <code>/duels</code>). Permission: <code>shyamduels.admin</code>.</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Command</th><th>Aliases</th><th>Permission</th><th>Description</th></tr></thead>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>/tiers [player]</code></td><td><code>/tier</code>, <code>/tierinfo</code></td><td>none</td><td>Tier menu: overall tier, points, rank and a page per kit with the readiness bars.</td></tr>
-    <tr><td><code>/tiers top</code></td><td><code>/tiers leaderboard</code>, <code>/tiers lb</code></td><td>none</td><td>Tier leaderboard with kit tabs, search and country and client filters.</td></tr>
-    <tr><td><code>/tiers test &lt;kit&gt;</code></td><td>-</td><td>none</td><td>Join or leave the tier test queue of a kit.</td></tr>
-    <tr><td><code>/tiers tester &lt;kit&gt;</code></td><td>-</td><td><code>shyamduels.tiers.tester</code></td><td>Wait as a tester in a kit (several kits at once are allowed).</td></tr>
-    <tr><td><code>/leaderboard</code></td><td><code>/lb</code></td><td>none</td><td>Optional shortcut to the tier leaderboard. Off by default (<code>leaderboard.command</code> in <code>tiers.yml</code>).</td></tr>
-    <tr><td><code>/tieradmin set &lt;player&gt; &lt;kit&gt; &lt;tier|none&gt;</code></td><td>-</td><td><code>shyamduels.tiers.admin</code></td><td>Set a player's tier in a kit.</td></tr>
-    <tr><td><code>/tieradmin rating &lt;player&gt; &lt;kit&gt; &lt;value&gt;</code></td><td>-</td><td><code>shyamduels.tiers.admin</code></td><td>Set a player's kit rating.</td></tr>
-    <tr><td><code>/tieradmin reset &lt;player&gt; [kit]</code></td><td>-</td><td><code>shyamduels.tiers.admin</code></td><td>Delete tier data for one kit or all kits.</td></tr>
-    <tr><td><code>/tieradmin refresh</code></td><td>-</td><td><code>shyamduels.tiers.admin</code></td><td>Rebuild the tier leaderboards now.</td></tr>
-    <tr><td><code>/tieradmin status</code></td><td>-</td><td><code>shyamduels.tiers.admin</code></td><td>Loaded players, board sizes and last build time.</td></tr>
-    <tr><td><code>/shyamduels reload-tiers</code></td><td>-</td><td><code>shyamduels.admin</code></td><td>Reload <code>tiers.yml</code>.</td></tr>
+    <tr><td><code>/sd help [page]</code></td><td>Shows help.</td></tr>
+    <tr><td><code>/sd guide [arena|kit|gate]</code></td><td>Shows setup steps in chat.</td></tr>
+    <tr><td><code>/sd setlobby</code></td><td>Sets the lobby spawn to your spot.</td></tr>
+    <tr><td><code>/sd setkiteditor</code></td><td>Sets the kit editor lobby to your spot and turns it on.</td></tr>
+    <tr><td><code>/sd arenasworld</code></td><td>Teleports you to the main Arenas world.</td></tr>
+    <tr><td><code>/sd settings [setting] [on|off]</code></td><td>Opens the server settings menu or changes one setting.</td></tr>
+    <tr><td><code>/sd edit-kitroom [room]</code></td><td>Edits the items of the default kit room, or of a named room.</td></tr>
+    <tr><td><code>/sd kitroom create &lt;name&gt; [copy-from]</code></td><td>Makes a new kit room, empty or copied from another.</td></tr>
+    <tr><td><code>/sd kitroom edit &lt;room&gt;</code></td><td>Edits a kit room's items.</td></tr>
+    <tr><td><code>/sd kitroom delete &lt;room&gt;</code></td><td>Deletes a kit room. Its kits go back to the default room.</td></tr>
+    <tr><td><code>/sd kitroom list</code></td><td>Lists kit rooms and the kits that use them.</td></tr>
+    <tr><td><code>/sd edit-customkits</code></td><td>Opens the custom kits category editor.</td></tr>
+    <tr><td><code>/sd resetstats &lt;player&gt;</code></td><td>Deletes all stats of a player. Alias: <code>stats delete</code>.</td></tr>
+    <tr><td><code>/sd elo set|give|take &lt;player&gt; &lt;amount&gt;</code></td><td>Changes a player's Elo.</td></tr>
+    <tr><td><code>/sd elo setkit &lt;player&gt; &lt;kit&gt; &lt;amount&gt;</code></td><td>Sets a player's Elo in one kit.</td></tr>
+    <tr><td><code>/sd elo reset &lt;player&gt;</code></td><td>Resets a player's Elo.</td></tr>
+    <tr><td><code>/sd setpartylimit &lt;limit&gt;</code></td><td>Changes the default party size. Also allowed with <code>shyamduels.party.admin</code>.</td></tr>
+    <tr><td><code>/sd migrate strikepractice</code></td><td>Imports data from StrikePractice. See <a href="migration.html">Migration</a>.</td></tr>
   </tbody>
 </table>
 </div>
-<p>Admin commands work for offline players too. <code>shyamduels.admin</code> includes <code>shyamduels.tiers.admin</code>.</p>
+
+<h3 id="reload">Reload commands</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>Reloads</th></tr></thead>
+  <tbody>
+    <tr><td><code>/sd reload-config confirm</code></td><td><code>config.yml</code></td></tr>
+    <tr><td><code>/sd reload-messages</code></td><td><code>lang/messages.yml</code></td></tr>
+    <tr><td><code>/sd reload-ranks</code></td><td><code>ranks.yml</code></td></tr>
+    <tr><td><code>/sd reload-tiers</code></td><td><code>tiers.yml</code></td></tr>
+    <tr><td><code>/sd reload-gui</code></td><td>All menus in <code>menus/</code></td></tr>
+    <tr><td><code>/sd reload-items</code></td><td>Lobby, queue and party hotbar items</td></tr>
+    <tr><td><code>/sd reload-tab</code></td><td>Tab list files</td></tr>
+    <tr><td><code>/sd reload-scoreboard</code></td><td><code>tab/scoreboard.yml</code></td></tr>
+    <tr><td><code>/sd reload-order</code></td><td><code>data/order.yml</code></td></tr>
+    <tr><td><code>/sd reload-sounds</code></td><td><code>sounds.yml</code></td></tr>
+    <tr><td><code>/sd reload-advancements</code></td><td><code>advancement.yml</code></td></tr>
+    <tr><td><code>/sd reload-practice</code></td><td>Practice features</td></tr>
+    <tr><td><code>/sd reload-customkits</code></td><td>Custom kits</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="gates">Start gates</h3>
+<p>Permission: <code>shyamduels.practice.gate.setup</code>. See <a href="gate-setup.html">Gate Setup</a>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/sd gate wand</code></td><td>Gives the gate wand. Left click sets corner 1, right click sets corner 2.</td></tr>
+    <tr><td><code>/sd gate addgate &lt;arena&gt;</code></td><td>Saves the selection as a gate of the arena.</td></tr>
+    <tr><td><code>/sd gate delete &lt;arena&gt;</code></td><td>Deletes all gates of the arena.</td></tr>
+    <tr><td><code>/sd gate list</code></td><td>Lists arenas with gates.</td></tr>
+    <tr><td><code>/sd gate reload</code></td><td>Reloads gate files.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="other-admin">Other admin commands</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>Permission</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/duelban &lt;player&gt; &lt;length|perm&gt; [ranked|all] [reason]</code></td><td><code>shyamduels.admin.ban</code></td><td>Bans a player from duels. See <a href="bans-matchmaking.html">Bans</a>.</td></tr>
+    <tr><td><code>/duelban info &lt;player&gt;</code></td><td><code>shyamduels.admin.ban</code></td><td>Shows a ban.</td></tr>
+    <tr><td><code>/duelunban &lt;player&gt;</code></td><td><code>shyamduels.admin.ban</code></td><td>Removes a ban.</td></tr>
+    <tr><td><code>/tieradmin set &lt;player&gt; &lt;kit&gt; &lt;tier|none&gt;</code></td><td><code>shyamduels.tiers.admin</code></td><td>Sets a player's tier.</td></tr>
+    <tr><td><code>/tieradmin rating &lt;player&gt; &lt;kit&gt; &lt;value&gt;</code></td><td><code>shyamduels.tiers.admin</code></td><td>Sets a player's kit rating.</td></tr>
+    <tr><td><code>/tieradmin reset &lt;player&gt; [kit]</code></td><td><code>shyamduels.tiers.admin</code></td><td>Deletes tier data.</td></tr>
+    <tr><td><code>/tieradmin eligible &lt;player&gt; &lt;kit&gt;</code></td><td><code>shyamduels.tiers.admin</code></td><td>Lets a player take a tier test now.</td></tr>
+    <tr><td><code>/tieradmin status</code> / <code>refresh</code></td><td><code>shyamduels.tiers.admin</code></td><td>Shows tier stats, or rebuilds the leaderboards.</td></tr>
+    <tr><td><code>/sd golden-head give &lt;player&gt; [amount]</code></td><td><code>shyamduels.practice.goldenhead</code></td><td>Gives golden heads.</td></tr>
+    <tr><td><code>/sd customkits edit</code> / <code>reload</code></td><td><code>customkits.admin</code></td><td>Custom kit category editor, or reload.</td></tr>
+    <tr><td><code>/advancements grant|revoke &lt;player&gt; &lt;id&gt;</code></td><td><code>shyamduels.advancements.admin</code></td><td>Gives or takes an advancement. Also <code>reset</code>, <code>resetall</code>, <code>reload</code>.</td></tr>
+    <tr><td><code>/tab reload</code></td><td><code>shyamduels.tab.admin</code></td><td>Reloads the tab list. Also <code>/tab update</code> and <code>/tab test &lt;text&gt;</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="tournament">Tournament Commands</h2>
+<p>All start with <code>/tournament</code> (aliases <code>/tourney</code>, <code>/t</code>). Admin commands need <code>shyamduels.tournament.admin</code>. See <a href="tournaments.html">Tournaments</a>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>Admin</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/tournament</code></td><td>No</td><td>Opens the tournament menu.</td></tr>
+    <tr><td><code>/tournament join</code> / <code>leave</code></td><td>No</td><td>Joins or leaves the open tournament.</td></tr>
+    <tr><td><code>/tournament bracket</code></td><td>No</td><td>Opens the live bracket.</td></tr>
+    <tr><td><code>/tournament info</code> / <code>list</code></td><td>No</td><td>Shows tournament info, or the players.</td></tr>
+    <tr><td><code>/tournament spectate [player]</code></td><td>No</td><td>Watches a tournament match.</td></tr>
+    <tr><td><code>/tournament start [kit]</code></td><td>Yes</td><td>Opens sign ups.</td></tr>
+    <tr><td><code>/tournament forcestart</code></td><td>Yes</td><td>Starts now.</td></tr>
+    <tr><td><code>/tournament stop</code></td><td>Yes</td><td>Cancels the tournament. Alias: <code>cancel</code>.</td></tr>
+    <tr><td><code>/tournament setkit &lt;kit&gt;</code></td><td>Yes</td><td>Changes the kit.</td></tr>
+    <tr><td><code>/tournament setmin|setmax &lt;amount&gt;</code></td><td>Yes</td><td>Fewest or most players.</td></tr>
+    <tr><td><code>/tournament add|remove &lt;player&gt;</code></td><td>Yes</td><td>Adds or removes a player.</td></tr>
+    <tr><td><code>/tournament nextmatch</code></td><td>Yes</td><td>Starts waiting matches in free arenas.</td></tr>
+    <tr><td><code>/tournament skipround</code></td><td>Yes</td><td>Ends the round and moves the bracket on.</td></tr>
+    <tr><td><code>/tournament reload</code> / <code>debug</code></td><td>Yes</td><td>Reloads <code>tournament.yml</code>, or prints debug info.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="custom-toggles">Custom Toggle Commands</h2>
+<p>When <code>custom-toggles.enabled: true</code> in <code>menus/player-settings.yml</code>, each toggle under <code>custom-toggles.toggles</code> becomes its own command: <code>/&lt;key&gt; [on|off]</code>. See <a href="settings.html#custom-toggles">Player Settings</a>.</p>
+
+<h2 id="legacy">Old Command Names</h2>
+<p><code>/practice</code> (alias <code>/shyamduelspractice</code>) still works for older setups: <code>/practice reload</code>, <code>edit-kitroom</code>, <code>golden-head</code>, <code>gate</code>, <code>practiceduel</code>, <code>totem-practice</code>, <code>armor-trimmer</code> and <code>shield-customizer</code>. Use <code>/shyamduels</code> for new setups.</p>
+
 <div class="page-navigation">
   <a class="page-nav-link prev" href="getting-started.html">
     <span class="page-nav-label">Previous Page</span>
@@ -1525,7 +445,7 @@
   </a>
   <a class="page-nav-link next" href="permissions.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Permissions Reference</span>
+    <span class="page-nav-title">Permissions</span>
   </a>
 </div>
 

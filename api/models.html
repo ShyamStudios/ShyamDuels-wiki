@@ -16,7 +16,7 @@
   <div class="nav-links">
     <a href="../index.html">Home</a>
     <a href="../user-guide/getting-started.html">User Guide</a>
-    <a href="overview.html" class="active">Developer API</a>
+    <a href="../api/overview.html" class="active">Developer API</a>
   </div>
   <span class="spacer"></span>
   <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
@@ -33,36 +33,40 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="../user-guide/getting-started.html">Getting Started</a>
-    <a href="../user-guide/commands.html">Commands Reference</a>
+    <a href="../user-guide/commands.html">Commands</a>
     <a href="../user-guide/permissions.html">Permissions</a>
     <a href="../user-guide/arena-setup.html">Arena Setup</a>
     <a href="../user-guide/arena-instances.html">Arena Instances</a>
     <a href="../user-guide/gate-setup.html">Gate Setup</a>
     <a href="../user-guide/kit-setup.html">Kit Setup</a>
+    <a href="../user-guide/match-rules.html">Match Rules &amp; Limits</a>
     <a href="../user-guide/kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="../user-guide/tournaments.html">Tournament System</a>
     <a href="../user-guide/party-system.html">Party System</a>
     <a href="../user-guide/ffa.html">FFA Mode</a>
-    <a href="../user-guide/elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="../user-guide/spectating.html">Spectating</a>
+    <a href="../user-guide/match-effects.html">Match Effects</a>
+    <a href="../user-guide/tournaments.html">Tournaments</a>
+    <a href="../user-guide/elo-ranks.html">Elo &amp; Ranks</a>
     <a href="../user-guide/tiers.html">Tiers</a>
+    <a href="../user-guide/bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="../user-guide/match-history.html">Match History</a>
-    <a href="../user-guide/menus.html">Dialog Menus</a>
+    <a href="../user-guide/menus.html">Menus &amp; Dialogs</a>
     <a href="../user-guide/settings.html">Player Settings</a>
     <a href="../user-guide/practice-features.html">Practice Features</a>
     <a href="../user-guide/country.html">Country Flags</a>
     <a href="../user-guide/advancements.html">Advancements</a>
     <a href="../user-guide/configuration.html">Configuration Files</a>
     <a href="../user-guide/world-isolation.html">World Isolation</a>
-    <a href="../user-guide/migration.html">Migration Guide</a>
-    <a href="../user-guide/placeholders.html">PlaceholderAPI</a>
+    <a href="../user-guide/migration.html">Updating &amp; Migration</a>
+    <a href="../user-guide/placeholders.html">Placeholders</a>
     <a href="../user-guide/troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="overview.html">Overview &amp; Setup</a>
-    <a href="services.html">Services Reference</a>
-    <a href="events.html">Events Reference</a>
-    <a href="models.html" class="active">Data Models</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events</a>
+    <a href="models.html">Data Models</a>
     <a href="examples.html">Code Examples</a>
   </div>
 </aside>
@@ -77,8 +81,8 @@
 Represents an active matchmaking or challenged combat instance between players or teams:</p>
 <ul>
   <li><code>getDuelId()</code>: Returns the unique <code>UUID</code> of the duel match.</li>
-  <li><code>getMode()</code>: Returns the active <code>QueueMode</code> team-size mode (e.g. <code>ONE_V_ONE</code>, <code>TWO_V_TWO</code>).</li>
-  <li><code>getFightType()</code>: Returns <code>DuelFightType</code> (e.g., <code>ONE_V_ONE</code>, <code>PARTY_SPLIT</code>, <code>PARTY_FFA</code>).</li>
+  <li><code>getMode()</code>: Returns the active <code>QueueMode</code> team-size mode (for example <code>ONE_V_ONE</code>, <code>TWO_V_TWO</code>).</li>
+  <li><code>getFightType()</code>: Returns <code>DuelFightType</code> (for example <code>ONE_V_ONE</code>, <code>PARTY_SPLIT</code>, <code>PARTY_FFA</code>).</li>
   <li><code>getArena()</code>: Returns the <a href="#arena">Arena</a> assigned to the match.</li>
   <li><code>getKit()</code>: Returns the <a href="#kit">Kit</a> layout applied to match players.</li>
   <li><code>getTeam1()</code> / <code>getTeam2()</code>: Returns a list of player <code>UUID</code>s representing Team 1 and Team 2.</li>
@@ -92,7 +96,7 @@ Represents a configured match environment:</p>
 <ul>
   <li><code>getName()</code>: Returns the case-insensitive name ID of the arena.</li>
   <li><code>getType()</code>: Returns the <code>ArenaType</code>: <code>DUEL</code> or <code>FFA</code>.</li>
-  <li><code>getStatus()</code>: Returns the current <code>ArenaStatus</code> (e.g. <code>AVAILABLE</code>, <code>IN_USE</code>, <code>REGENERATING</code>).</li>
+  <li><code>getStatus()</code>: Returns the current <code>ArenaStatus</code> (for example <code>AVAILABLE</code>, <code>IN_USE</code>, <code>REGENERATING</code>).</li>
   <li><code>getOriginalName()</code> / <code>getTemplateName()</code>: The original arena name / schematic template name (used for copied arenas).</li>
   <li><code>isCopy()</code>: Returns true when the arena is a schematic copy of another arena.</li>
   <li><code>isBuildEnabled()</code>: Returns true if the arena allows block placing/breaking.</li>
@@ -136,7 +140,7 @@ Represents a player's edited (customized) version of a base kit, with its share 
 Represents cached player statistics:</p>
 <ul>
   <li><code>getUuid()</code>: Returns the player's <code>UUID</code>.</li>
-  <li><code>getElo()</code>: Returns current ELO ranking values.</li>
+  <li><code>getElo()</code>: Returns current Elo ranking values.</li>
   <li><code>getKills()</code> / <code>getDeaths()</code>: Kills and deaths counts.</li>
   <li><code>getWins()</code> / <code>getLosses()</code>: Wins and losses counts.</li>
   <li><code>getKillstreak()</code> / <code>getBestKillstreak()</code>: Current streak and highest historical record.</li>
@@ -145,14 +149,14 @@ Represents cached player statistics:</p>
   <li><code>getWL()</code>: Returns the win/loss ratio (returns wins when losses is zero).</li>
   <li><code>getPlaytime()</code>: Returns total tracked playtime in seconds.</li>
   <li><code>getPlaytimeHours()</code>: Returns total tracked playtime rounded down to whole hours.</li>
-  <li><code>getFormattedPlaytime()</code>: Returns a human-readable playtime string (e.g. <code>3h 24m</code>).</li>
+  <li><code>getFormattedPlaytime()</code>: Returns a human-readable playtime string (for example <code>3h 24m</code>).</li>
 </ul>
 
 <h2 id="kitstats">KitStats</h2>
 <p>Class: <code>com.shyamstudio.shyamduels.stats.KitStats</code><br/>
 Represents cached per-player statistics for a specific kit loadout:</p>
 <ul>
-  <li><code>getElo()</code>: Current ELO matchmaking rating for this kit (default 1000).</li>
+  <li><code>getElo()</code>: Current Elo matchmaking rating for this kit (default 1000).</li>
   <li><code>getWins()</code> / <code>getLosses()</code>: Match victories and defeats with this kit.</li>
   <li><code>getKills()</code> / <code>getDeaths()</code>: Kills and deaths recorded using this kit.</li>
   <li><code>getKillstreak()</code> / <code>getBestKillstreak()</code>: Current and all-time highest kill streaks with this kit.</li>
@@ -188,13 +192,13 @@ Represents personal preference configuration options:</p>
 
 <h2 id="rank">Rank</h2>
 <p>Record: <code>com.shyamstudio.shyamduels.stats.Rank</code><br/>
-Represents an ELO-based competitive rank tier (defined under <code>elo.ranks</code> in the config):</p>
+Represents an Elo-based competitive rank tier (defined under <code>elo.ranks</code> in the config):</p>
 <ul>
   <li><code>id()</code>: The rank identifier key.</li>
   <li><code>displayName()</code>: Returns the display name of the rank.</li>
   <li><code>coloredName()</code>: Returns the colored display name of the rank.</li>
-  <li><code>minElo()</code> / <code>maxElo()</code>: The inclusive ELO boundaries of the rank tier.</li>
-  <li><code>lossMultiplier()</code>: ELO loss multiplier applied to players in this tier.</li>
+  <li><code>minElo()</code> / <code>maxElo()</code>: The inclusive Elo boundaries of the rank tier.</li>
+  <li><code>lossMultiplier()</code>: Elo loss multiplier applied to players in this tier.</li>
   <li><code>order()</code>: Returns the sort order index (lower is a lower tier).</li>
 </ul>
 <p>Static helpers: <code>getRankForElo(int)</code>, <code>getNextRank(Rank)</code>, <code>getEloProgress(int)</code>, <code>getEloNeeded(int)</code>, <code>getProgressBar(int)</code>, <code>getEloPercent(int)</code>, and <code>getRanks()</code>.</p>
@@ -205,7 +209,7 @@ Represents a matchmaking team-size mode: <code>ONE_V_ONE</code>, <code>TWO_V_TWO
 <ul>
   <li><code>getTeamSize()</code>: Returns the number of players per team.</li>
   <li><code>getTotalPlayers()</code>: Returns the total players in a match (team size &times; 2).</li>
-  <li><code>getDisplay()</code>: Returns the display label (e.g. <code>1v1</code>, <code>2v2</code>).</li>
+  <li><code>getDisplay()</code>: Returns the display label (for example <code>1v1</code>, <code>2v2</code>).</li>
   <li><code>getConfigKey()</code>: Returns the config key used by this mode.</li>
   <li><code>isEnabled(FileConfiguration)</code>: Whether the mode is enabled in queue settings.</li>
   <li><code>fromTeamSize(int)</code>: Resolves a mode from its team size.</li>
@@ -296,7 +300,7 @@ A resolved reference to a shared kit, returned by <code>KitShareService.resolve(
 </ul>
 
 <h2>Country Flag Data</h2>
-<p>Country codes are uppercase ISO 3166-1 alpha-2 strings (e.g. <code>IN</code>, <code>US</code>, <code>GB</code>). The internal registry (<code>CountryFlagRegistry</code>) exposes exactly 224 textures via <code>CountryService.getAllTextures()</code> / <code>getAllCountryCodes()</code>. The registry-level <code>getExtraTextures()</code> currently returns empty (no synthetic entries enabled). Use <code>CountryService.UNKNOWN = "UNKNOWN"</code> as the sentinel for absent/unknown; the API getters return <code>null</code> (not UNKNOWN) for unknown/hidden. Display name lookup and input resolution are handled by <code>CountryNames</code> via <code>getDisplayName</code>/<code>resolveIsoCode</code> (accepts <code>"India"</code>, <code>"IN"</code>, <code>"United_States"</code>, <code>"United"</code> prefix).</p>
+<p>Country codes are uppercase ISO 3166-1 alpha-2 strings (for example <code>IN</code>, <code>US</code>, <code>GB</code>). The internal registry (<code>CountryFlagRegistry</code>) exposes exactly 224 textures via <code>CountryService.getAllTextures()</code> / <code>getAllCountryCodes()</code>. The registry-level <code>getExtraTextures()</code> currently returns empty (no synthetic entries enabled). Use <code>CountryService.UNKNOWN = "UNKNOWN"</code> as the sentinel for absent/unknown; the API getters return <code>null</code> (not UNKNOWN) for unknown/hidden. Display name lookup and input resolution are handled by <code>CountryNames</code> via <code>getDisplayName</code>/<code>resolveIsoCode</code> (accepts <code>"India"</code>, <code>"IN"</code>, <code>"United_States"</code>, <code>"United"</code> prefix).</p>
 <ul>
   <li><code>normalize(String)</code>: 2-32 chars, starts with letter, <code>A-Z0-9_-</code>, must exist in registry. Returns null for <code>"USA"</code> etc.</li>
   <li><code>normalizeIso(String)</code>: Strict 2-letter ISO only.</li>
@@ -306,11 +310,11 @@ A resolved reference to a shared kit, returned by <code>KitShareService.resolve(
 <div class="page-navigation">
   <a class="page-nav-link prev" href="events.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Events Reference</span>
+    <span class="page-nav-title">Events</span>
   </a>
   <a class="page-nav-link next" href="examples.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Integration Code Examples</span>
+    <span class="page-nav-title">Code Examples</span>
   </a>
 </div>
 

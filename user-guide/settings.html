@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
-    <a href="settings.html" class="active">Player Settings</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
+    <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,200 +74,86 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Player Settings</div>
 <h1>Player Settings</h1>
-<p class="page-lead">Per-player preferences stored in the database. Players open and toggle their options using <code>/settings</code>.</p>
+<p class="page-lead">Each player picks their own options in <code>/settings</code>. Choices are saved in the database.</p>
 
-<h2>Opening Player Settings</h2>
-<pre><code>/settings
-# Aliases:
-/preferences
-/prefs</code></pre>
-<p>This command opens a GUI menu where players can click to toggle settings. Changes apply immediately and are persisted in the database.</p>
-<p>Set <code>gui.settings-mode: DIALOG</code> in <code>config.yml</code> to use the dialog version instead. It opens on a page of category buttons (Gameplay, Chat, Social, Display, World) with a search box. Each category, and each search, opens a page of checkboxes and option pickers; changes save when the player presses Back or Done (closing with Esc discards them). Text lives in <code>dialog-menus/settings.yml</code> under <code>dialog-settings-menu</code>.</p>
-<p>To hide or remove specific options from the dialog menu (e.g. <code>country-flag</code>), add their keys to <code>disabled: [...]</code> in <code>dialog-menus/settings.yml</code>, or set <code>enabled: false</code> on the individual setting under <code>settings:</code>. Entire categories can be hidden via <code>disabled-categories: [...]</code>. Settings tied to disabled features (such as Country Flags when GeoIP is disabled in <code>config.yml</code>) are hidden automatically.</p>
+<h2 id="open">Opening Settings</h2>
+<pre><code>/settings      # also /preferences and /prefs</code></pre>
+<p>The chest menu is <code>menus/player-settings.yml</code>. Set <code>gui.settings-mode: DIALOG</code> for the dialog menu. It has categories (Gameplay, Matchmaking, Effects, Chat, Social, Display, World) and a search box. Changes save on Back or Done. Esc throws them away. Its texts are in <code>dialog-menus/settings.yml</code>.</p>
 
-<h2>Toggleable Settings Reference</h2>
-<p>The options below are configured per player profile:</p>
+<h3 id="hide">Hiding options</h3>
+<ul>
+  <li>Dialog menu: add the key to <code>disabled: [...]</code>, or a category to <code>disabled-categories: [...]</code>, in <code>dialog-menus/settings.yml</code>.</li>
+  <li>Chest menu: set <code>enabled: false</code> on the item in <code>menus/player-settings.yml</code>.</li>
+  <li>Options for features you turned off in <code>config.yml</code> hide by themselves.</li>
+</ul>
+
+<h2 id="options">Options</h2>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Setting Key</th>
-      <th>Default Value</th>
-      <th>Functional Behavior</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>AUTO_GG</code></td>
-      <td>ON</td>
-      <td>Sends an automated "GG" message after a match concludes. Chooses from options inside <code>messages.yml</code>.</td>
-    </tr>
-    <tr>
-      <td><code>DEATH_MESSAGES</code></td>
-      <td>ON</td>
-      <td>Toggles whether death notifications are visible to the player during active duels.</td>
-    </tr>
-    <tr>
-      <td><code>KILLSTREAK_MESSAGES</code></td>
-      <td>ON</td>
-      <td>Toggles whether consecutive kill streak milestones display in chat.</td>
-    </tr>
-    <tr>
-      <td><code>MATCH_START_SOUNDS</code></td>
-      <td>ON</td>
-      <td>Toggles countdown and combat start sound effects.</td>
-    </tr>
-    <tr>
-      <td><code>DUEL_REQUESTS</code></td>
-      <td>ON</td>
-      <td>Configures whether the player is open to receives challenges from others. If toggled off, challengers receive a notification.</td>
-    </tr>
-    <tr>
-      <td><code>PARTY_INVITES</code></td>
-      <td>ON</td>
-      <td>Toggles whether the player is receptive to party invites.</td>
-    </tr>
-    <tr>
-      <td><code>FRIEND_REQUESTS</code></td>
-      <td>ON</td>
-      <td>Toggles whether other players can add them to their friends list.</td>
-    </tr>
-    <tr>
-      <td><code>SCOREBOARD</code></td>
-      <td>ON</td>
-      <td>Shows or hides the sidebar match/lobby scoreboard.</td>
-    </tr>
-    <tr>
-      <td><code>TAB_LIST</code></td>
-      <td>ON</td>
-      <td>Shows or hides the custom headers and footers in the player list.</td>
-    </tr>
-    <tr>
-      <td><code>NAMETAGS</code></td>
-      <td>ON</td>
-      <td>Enables or disables custom formatting tags displayed above heads.</td>
-    </tr>
-    <tr>
-      <td><code>ACTION_BAR</code></td>
-      <td>ON</td>
-      <td>Toggles queue status and waiting duration messages on the action bar.</td>
-    </tr>
-    <tr>
-      <td><code>SHARE_KITS</code></td>
-      <td>OFF</td>
-      <td>Makes your edited kits public and importable by others via their share codes. See <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>.</td>
-    </tr>
-    <tr>
-      <td><code>ITEM_PICKUP</code></td>
-      <td>ON</td>
-      <td>Toggles whether players can pick up items while in lobby (match pickup is handled separately by kit settings).</td>
-    </tr>
-    <tr>
-      <td><code>COUNTRY_FLAG_VISIBLE</code></td>
-      <td>ON</td>
-      <td>Toggles whether your selected country flag head is shown in tab/nametag integrations.</td>
-    </tr>
-    <tr>
-      <td><code>MATCH_CHAT</code></td>
-      <td>Configured by <code>match-chat.default-enabled</code></td>
-      <td>Controls whether the player sends and receives global chat while in a duel or FFA match. When disabled, their match chat is limited to relevant match participants and spectators.</td>
-    </tr>
-    <tr>
-      <td><code>SHULKER_LORE</code></td>
-      <td>Configured by <code>shulker-lore.default-enabled</code> (default ON)</td>
-      <td>Controls shulker-box sprite lore preview visibility (packet-based, 1.21.9+ only, hidden for Bedrock players). Toggle with <code>/settings</code> or <code>/shulkerlore</code>.</td>
-    </tr>
+    <tr><td>Auto GG</td><td>On (<code>auto-gg.default-enabled</code>)</td><td>Says GG after a match.</td></tr>
+    <tr><td>Death Messages</td><td>On</td><td>Shows death messages.</td></tr>
+    <tr><td>Killstreak Messages</td><td>On</td><td>Shows killstreak messages.</td></tr>
+    <tr><td>Match Sounds</td><td>On</td><td>Countdown and start sounds.</td></tr>
+    <tr><td>Duel Requests</td><td>On</td><td>Lets players send you duels.</td></tr>
+    <tr><td>Party Invites</td><td>On</td><td>Lets players invite you to parties.</td></tr>
+    <tr><td>Friend Requests</td><td>On</td><td>Lets players add you as a friend.</td></tr>
+    <tr><td>Share Kits</td><td>Off</td><td>Lets players see and copy your kits. See <a href="kit-sharing.html">Kit Sharing</a>.</td></tr>
+    <tr><td>Scoreboard</td><td>On</td><td>Shows the sidebar.</td></tr>
+    <tr><td>Tab List</td><td>On</td><td>Shows the custom tab list.</td></tr>
+    <tr><td>Nametags</td><td>On</td><td>Shows custom nametags.</td></tr>
+    <tr><td>Action Bar</td><td>On</td><td>Shows match and queue info above the hotbar.</td></tr>
+    <tr><td>Item Pickup</td><td>On</td><td>Picks up items in the lobby.</td></tr>
+    <tr><td>Country Flag</td><td>On</td><td>Shows your flag. Who may turn it off is set by <code>country.flag-hiding</code>. See <a href="country.html">Country Flags</a>.</td></tr>
+    <tr><td>Match Chat Only</td><td><code>match-chat.default-enabled</code></td><td>In a match, only see chat from players in that match.</td></tr>
+    <tr><td>Shulker Preview</td><td><code>shulker-lore.default-enabled</code></td><td>Shows shulker box contents in the item lore (Java 1.21.9+).</td></tr>
+    <tr><td>Keep Queuing</td><td>Off</td><td>Joins your queues again after each match (dialog queue menu).</td></tr>
+    <tr><td>Duel Sent Notice</td><td>On</td><td>Shows a message after you send a duel (dialog mode).</td></tr>
+    <tr><td>Tab View</td><td>Lobby</td><td><code>LOBBY</code> or <code>FRIENDS</code>: what the tab list shows in the lobby.</td></tr>
+    <tr><td>Join Messages</td><td><code>join-message-filter.default</code></td><td>Whose join and leave messages you see: everyone, friends or nobody.</td></tr>
+    <tr><td>Time</td><td>Server</td><td>Your own time: server, day or night. Only you see it.</td></tr>
+    <tr><td>Weather</td><td>Server</td><td>Your own weather: server, clear, rain or storm.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Custom Toggles</h2>
-<p>Admins can define additional per-player toggles in <code>menus/player-settings.yml</code> under <code>custom-toggles</code>. Each entry becomes a standalone <code>/&lt;key&gt; [on|off]</code> command (e.g. <code>/fastcrystal &lt;on|off&gt;</code> if configured) and a toggle button in <code>/settings</code>. Each toggle has its own <code>permission</code>, icons (<code>enabled-material</code>/<code>disabled-material</code>), and optional on/off commands executed via <code>GuiCommandExecutor</code>. Requires <code>custom-toggles.enabled: true</code>.</p>
+<h3 id="effects">Effects</h3>
+<p>The <strong>Effects</strong> button opens a page to turn match effects on or off for yourself. Only effects the server has on are shown. See <a href="match-effects.html">Match Effects</a>.</p>
+<ul>
+  <li>Death Animation</li>
+  <li>Round Launch</li>
+  <li>Health Indicator</li>
+  <li>Start Elevator</li>
+  <li>Saturation Bar (off for every player until they turn it on)</li>
+</ul>
 
-<h2>Personal Time Overrides</h2>
-<p>Players can configure a custom time layout. This changes daylight visibility only for their client view:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Setting Option</th>
-      <th>Visual Effect</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>DEFAULT</code></td>
-      <td>Syncs with server time.</td>
-    </tr>
-    <tr>
-      <td><code>DAY</code></td>
-      <td>Forces local daylight (Daytime).</td>
-    </tr>
-    <tr>
-      <td><code>NIGHT</code></td>
-      <td>Forces local nighttime.</td>
-    </tr>
-  </tbody>
-</table>
+<h3 id="matchmaking">Matchmaking</h3>
+<p>The <strong>Matchmaking</strong> button opens the opponent filters: minimum tier, Elo range and top ranking. See <a href="bans-matchmaking.html#matchmaking-filters">Matchmaking Filters</a>.</p>
+
+<h3 id="join-messages">Join message filter</h3>
+<pre><code>join-message-filter:
+  enabled: true
+  default: everyone   # everyone, friends or none</code></pre>
+<p>The messages come from <code>join-leave-messages</code> in <code>lang/messages.yml</code>. Servers that update get <code>enabled: false</code>.</p>
+
+<div class="alert alert-note">
+  <div class="alert-title">Updated servers and the chest menu</div>
+  After an update, new buttons like Effects, Matchmaking and Join Messages may have no slot in your old <code>menus/player-settings.yml</code>. Give them a free <code>slot</code> to show them. The dialog menu shows them without changes.
 </div>
 
-<h2>Personal Weather Overrides</h2>
-<p>Same concept as time overrides, allowing players to customize weather visual cues:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Setting Option</th>
-      <th>Visual Effect</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>DEFAULT</code></td>
-      <td>Syncs with active server weather.</td>
-    </tr>
-    <tr>
-      <td><code>CLEAR</code></td>
-      <td>Forces clear weather locally.</td>
-    </tr>
-    <tr>
-      <td><code>RAIN</code></td>
-      <td>Forces raining weather locally.</td>
-    </tr>
-    <tr>
-      <td><code>STORM</code></td>
-      <td>Forces thunderstorms locally.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2 id="custom-toggles">Custom Toggles</h2>
+<p>You can add your own on/off options in <code>menus/player-settings.yml</code> under <code>custom-toggles</code> (set <code>custom-toggles.enabled: true</code>). Each one gets:</p>
+<ul>
+  <li>a button in <code>/settings</code>,</li>
+  <li>its own command: <code>/&lt;key&gt; [on|off]</code>, for example <code>/fastcrystal on</code>,</li>
+  <li>a permission, an on and an off icon, and commands to run when it turns on or off.</li>
+</ul>
 
-<h2>Lobby Tab List View</h2>
-<p>Determines what is rendered in the tab list panel when the player is inside the lobby:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Setting Option</th>
-      <th>Tab View Rendered</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>LOBBY</code></td>
-      <td>Standard lobby layout (player stats, server name, etc.).</td>
-    </tr>
-    <tr>
-      <td><code>FRIENDS</code></td>
-      <td>Lists online friends and online status indexes.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
 <div class="page-navigation">
   <a class="page-nav-link prev" href="menus.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Dialog Menus</span>
+    <span class="page-nav-title">Menus &amp; Dialogs</span>
   </a>
   <a class="page-nav-link next" href="practice-features.html">
     <span class="page-nav-label">Next Page</span>

@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -32,179 +32,154 @@
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
-    <a href="getting-started.html" class="active">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
 
-<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span>User Guide<span>›</span>Getting Started</div>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Getting Started</div>
 <h1>Getting Started</h1>
-<p class="page-lead">Install ShyamDuels, set up your lobby, create your first kit and arena, and run your first match in about 10 minutes.</p>
+<p class="page-lead">Install ShyamDuels, set your lobby, make your first kit and arena, and play your first match. It takes about 10 minutes.</p>
 
-<h2>Core Requirements</h2>
-<p>Use Paper or a compatible fork for the documented Paper-specific features. The current core plugin does not support Folia. Match the JVM to your chosen server and dependency versions; the XP round effect additionally requires server and client 1.21.11+.</p>
+<h2 id="requirements">What You Need</h2>
+<p>ShyamDuels runs on <strong>Paper</strong> (or a Paper fork). It does not run on Spigot or Folia. Use the newest Minecraft 1.21 version for the best results.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Dependency</th>
-      <th>Minimum Version</th>
-      <th>Notes</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Plugin or software</th><th>Version</th><th>Needed?</th><th>What it is for</th></tr></thead>
   <tbody>
-    <tr>
-      <td><strong>Paper / Spigot</strong></td>
-      <td>1.21+</td>
-      <td>Paper recommended. Requires Minecraft 1.21 or newer.</td>
-    </tr>
-    <tr>
-      <td><strong>Java</strong></td>
-      <td>21+</td>
-      <td>Java 21 or newer. Older JVM versions will refuse to load the plugin.</td>
-    </tr>
-    <tr>
-      <td><strong>FastAsyncWorldEdit (FAWE)</strong></td>
-      <td>2.x</td>
-      <td>Required. Saves arena schematics and restores blocks after each match.</td>
-    </tr>
-    <tr>
-      <td><strong>LuckPerms</strong></td>
-      <td>5.x</td>
-      <td>Required. Manages permissions for VIP tiers, limits, and admin bypasses.</td>
-    </tr>
-    <tr>
-      <td><strong>PlaceholderAPI</strong></td>
-      <td>2.11+</td>
-      <td>Required. Powers scoreboard fields and dynamic chat placeholders.</td>
-    </tr>
-    <tr>
-      <td><strong>packetevents</strong></td>
-      <td>2.x</td>
-      <td>Required. Handles custom nametags, tab list, and scoreboard packets.</td>
-    </tr>
+    <tr><td><strong>Paper</strong></td><td>1.21 or newer</td><td>Yes</td><td>The server software.</td></tr>
+    <tr><td><strong>Java</strong></td><td>21 or newer</td><td>Yes</td><td>The plugin does not start on older Java.</td></tr>
+    <tr><td><strong>FastAsyncWorldEdit (FAWE)</strong></td><td>2.x</td><td>Yes</td><td>Saves arenas and puts the blocks back after each match.</td></tr>
+    <tr><td><strong>LuckPerms</strong></td><td>5.x</td><td>Yes</td><td>Permissions for ranks, limits and admins.</td></tr>
+    <tr><td><strong>PlaceholderAPI</strong></td><td>2.11 or newer</td><td>Yes</td><td>Placeholders for scoreboards, chat and menus.</td></tr>
+    <tr><td><strong>packetevents</strong></td><td>2.x</td><td>Yes</td><td>Nametags, tab list, scoreboard and world border packets.</td></tr>
+    <tr><td><strong>Nexo</strong></td><td>Latest</td><td>No</td><td>Custom item icons in menus.</td></tr>
+    <tr><td><strong>FancyNpcs</strong></td><td>Latest</td><td>No</td><td>NPC support for tab and nametags.</td></tr>
+    <tr><td><strong>SkinsRestorer</strong></td><td>Latest</td><td>No</td><td>Skins for heads in tab and brackets.</td></tr>
+    <tr><td><strong>UltimateAdvancementAPI</strong></td><td>Latest</td><td>No</td><td>Advancement tree screens. See <a href="advancements.html">Advancements</a>.</td></tr>
   </tbody>
 </table>
 </div>
-
 <div class="alert alert-danger">
-  <div class="alert-title">Strict Boot Dependencies</div>
-  All four hard dependencies (FastAsyncWorldEdit, LuckPerms, PlaceholderAPI, packetevents) are listed under the hard dependency section in plugin.yml. If any of these are missing, the server will refuse to enable ShyamDuels. Nexo, FancyNpcs, and SkinsRestorer are optional soft dependencies that unlock extra integrations.
+  <div class="alert-title">The four needed plugins</div>
+  If FastAsyncWorldEdit, LuckPerms, PlaceholderAPI or packetevents is missing, the server will not start ShyamDuels.
 </div>
+<p>The XP score animation also needs Minecraft 1.21.11 or newer on the server and the client.</p>
 
-<h2>Installation Steps</h2>
+<h2 id="install">Install</h2>
 <ol class="steps">
-  <li>Download and install <strong>FastAsyncWorldEdit</strong>, <strong>LuckPerms</strong>, <strong>PlaceholderAPI</strong>, and <strong>packetevents</strong> into your server's <code>plugins/</code> folder.</li>
-  <li>Place <strong>ShyamDuels.jar</strong> inside the <code>plugins/</code> folder.</li>
-  <li>Perform a <strong>full server restart</strong> (do not use <code>/reload</code>, as reloads can cause conflict hooks with FAWE packet wrappers).</li>
-  <li>The plugin generates the <code>plugins/ShyamDuels/</code> data directory with all default configurations on initial load.</li>
+  <li>Put <strong>FastAsyncWorldEdit</strong>, <strong>LuckPerms</strong>, <strong>PlaceholderAPI</strong> and <strong>packetevents</strong> in your <code>plugins/</code> folder.</li>
+  <li>Put <strong>ShyamDuels.jar</strong> in the <code>plugins/</code> folder.</li>
+  <li><strong>Restart</strong> the server. Do not use <code>/reload</code>.</li>
+  <li>The plugin makes the <code>plugins/ShyamDuels/</code> folder with all default files.</li>
+  <li>Put your licence key in <code>License:</code> at the top of <code>config.yml</code> and restart again.</li>
 </ol>
 
-<h2>Generated Folder Structure</h2>
+<h2 id="files">Files the Plugin Makes</h2>
 <pre><code>plugins/ShyamDuels/
-├── config.yml              ← Main settings (modules, lobby, duels, party, practice)
-├── database.yml            ← SQLite or MySQL connection
-├── ranks.yml               ← ELO gains/losses and rank tiers
-├── tiers.yml               ← Per-kit tiers and tier tests (off by default)
-├── sounds.yml              ← Event sounds
-├── lang/
-│   └── messages.yml        ← Chat strings and GUI messages
-├── tab/
-│   ├── display.yml         ← Tab list headers, footers, sort ranks
-│   ├── scoreboard.yml      ← Lobby and match scoreboards
-│   └── animations.yml      ← Scrolling tab animations
-├── menus/                  ← GUI layouts (duel, queue, FFA, party, kit editor, custom kits, …)
-├── dialog-menus/           ← Dialog menu texts and layout (gui.mode: DIALOG)
-├── items/                  ← Lobby, party, and queue hotbar items
-├── data/
-│   ├── order.yml           ← Kit/FFA GUI order and display names
-│   ├── arenas.db           ← Arena data (SQLite)
-│   ├── kits.db             ← Kit data (SQLite)
-│   ├── stats.db            ← Player stats (SQLite)
-│   ├── customkits/         ← Saved player custom kit profiles
-│   └── playerdata/         ← Per-player custom kit slot data
-├── data/complex-door-data/ ← Per-arena gate definitions
-├── categories/             ← Per-category kit category files (each <id>.yml)
-│   └── &lt;id&gt;.yml        ← id, display-name, slot, icon, lore, kits, sub-menu overrides
-└── schematics/
-    └── &lt;ArenaName&gt;.schem  ← FAWE arena snapshots</code></pre>
+├── config.yml              main settings
+├── database.yml            SQLite or MySQL
+├── ranks.yml               Elo ranks
+├── tiers.yml               per-kit tiers and tier tests (off by default)
+├── sounds.yml              sounds
+├── tournament.yml          tournaments
+├── advancement.yml         advancements
+├── arena-rules.yml         per-arena rules (made when you first use /arena rule)
+├── kit-limits.yml          kit item and enchant limits (made when you first use /kit limit)
+├── lang/messages.yml       all chat messages, titles and action bars
+├── tab/                    tab list, nametags and scoreboards
+├── menus/                  chest menu layouts
+├── dialog-menus/           dialog menu texts (gui.mode: DIALOG)
+├── items/                  lobby, party and queue hotbar items
+├── categories/             kit categories, one file each
+├── data/                   databases, kit order, custom kits, gates
+└── schematics/             saved arenas</code></pre>
+<p>See <a href="configuration.html">Configuration Files</a> for what each file does.</p>
 
-<h2>Step 1: Set the Lobby Spawn</h2>
-<p>Stand at the exact coordinates and facing direction where you want players to land, and execute:</p>
+<h2 id="lobby">Step 1: Set the Lobby</h2>
+<p>Stand where players should appear, look the way they should face, and run:</p>
 <pre><code>/shyamduels setlobby</code></pre>
-<p>This writes your location to the <code>config.yml</code> file. All players return here when running <code>/leavefight</code>, spectating, or after a duel concludes.</p>
+<p>Players go here when they join, after a match, and when they use <code>/spawn</code> or <code>/leave</code>. Also add your lobby world to <code>lobby.worlds</code> in <code>config.yml</code> if it is not called <code>spawn</code>.</p>
 
-<div class="alert alert-note">
-  <div class="alert-title">Lobby Configuration is Crucial</div>
-  If the lobby location is not configured, the plugin defaults back to the spawn location of the primary world, which may not correspond to your server lobby spawn.
-</div>
-
-<h2>Step 2: Create a Kit</h2>
-<p>A <strong>kit</strong> is a snapshot of your inventory items, hotbar layout, armor pieces, offhand slot, and active potion effects. Fill your inventory with the desired items, wear the appropriate armor, and run:</p>
+<h2 id="kit">Step 2: Make a Kit</h2>
+<p>A <strong>kit</strong> saves your inventory: items, hotbar, armor, offhand and potion effects. Put the items in your inventory, wear the armor, and run:</p>
 <pre><code>/kit create NoDebuff</code></pre>
-<p>Hold the item you want to represent the kit in GUIs, and run:</p>
+<p>Hold the item that should show the kit in menus and run:</p>
 <pre><code>/kit seticon NoDebuff</code></pre>
-<p>You can update existing kits at any time:</p>
-<pre><code>/kit setinv NoDebuff     # Updates the items to match your current inventory contents
-/kit seticon NoDebuff   # Replaces the GUI display item with the item in your hand</code></pre>
+<p>To change the kit later:</p>
+<pre><code>/kit setinv NoDebuff    # save your current inventory as the kit
+/kit seticon NoDebuff   # use the item in your hand as the menu icon</code></pre>
+<p>Kits have many more options, like building, no fall damage and rounds. See <a href="kit-setup.html">Kit Setup</a> and <a href="match-rules.html">Match Rules</a>.</p>
 
-<h2>Step 3: Create an Arena</h2>
-<p>An <strong>arena</strong> is a registered region of blocks that is saved as a schematic and restored back after every match. You must select two opposite corners to outline the boundaries.</p>
-<pre><code>/arena create Arena1</code></pre>
-<p>Stand at the first corner and run:</p>
-<pre><code>/arena corner1 Arena1</code></pre>
-<p>Walk diagonally to the opposite corner, stand at that boundary, and run:</p>
-<pre><code>/arena corner2 Arena1</code></pre>
-<div class="alert alert-warning">
-  <div class="alert-title">FAWE Schematic Auto-Save</div>
-  When both corners are set, the plugin immediately requests FAWE to save the region as a schematic file. If you make structural edits to the arena, you must execute the corner commands again to update the saved schematic file.
-</div>
-<p>Set player spawn points (stand facing the desired match direction for each player):</p>
+<h2 id="arena">Step 3: Make an Arena</h2>
+<p>An <strong>arena</strong> is an area that is saved and put back after every match. Build arenas in the <strong>Arenas</strong> world. The plugin makes this empty world for you. To go there, run:</p>
+<pre><code>/shyamduels arenasworld</code></pre>
+<p>Create the arena and mark two opposite corners:</p>
+<pre><code>/arena create Arena1
+/arena corner1 Arena1    # stand on the first corner
+/arena corner2 Arena1    # stand on the opposite corner</code></pre>
+<p>Set where the two players start. Stand on each spot and face the way the player should look:</p>
 <pre><code>/arena spawn1 Arena1
 /arena spawn2 Arena1</code></pre>
-<p>Add a kit link to specify that this arena is compatible with the kit:</p>
+<p>Link the kit, so matches with this kit can use the arena:</p>
 <pre><code>/arena addkit Arena1 NoDebuff</code></pre>
-<p>Arenas are only selectable for matchmaking if the queued kit has been linked to that specific arena.</p>
+<div class="alert alert-warning">
+  <div class="alert-title">Changed the build?</div>
+  The arena is saved when you set the corners. If you change blocks later, run <code>/arena saveschem Arena1</code> to save it again.
+</div>
+<p>See <a href="arena-setup.html">Arena Setup</a> for FFA arenas, build arenas, centers and border settings.</p>
 
-<h2>Step 4: Test Matchmaking</h2>
-<p>Have two players execute the <code>/queue</code> command, select the <strong>NoDebuff</strong> kit, and wait. Once both players enter the queue, they are matched, shown a startup animation, and teleported to Arena1 with a brief countdown before the fight begins.</p>
+<h2 id="test">Step 4: Test a Match</h2>
+<p>Two players run <code>/queue</code> and pick <strong>NoDebuff</strong>. When both are in the queue, they are matched, teleported to Arena1 and the countdown starts.</p>
+
+<h2 id="next">What to Do Next</h2>
+<ul>
+  <li>Add start gates: <a href="gate-setup.html">Gate Setup</a>.</li>
+  <li>Turn on match effects like the start elevator: <a href="match-effects.html">Match Effects</a>.</li>
+  <li>Set up spectating: <a href="spectating.html">Spectating</a>.</li>
+  <li>Change menus to dialogs: <a href="menus.html">Menus &amp; Dialogs</a>.</li>
+  <li>Give permissions to your ranks: <a href="permissions.html">Permissions</a>.</li>
+</ul>
 
 <div class="page-navigation">
-  <div class="spacer"></div>
   <a class="page-nav-link next" href="commands.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Commands Reference</span>
+    <span class="page-nav-title">Commands</span>
   </a>
 </div>
 

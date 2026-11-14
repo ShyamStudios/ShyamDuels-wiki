@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
-    <a href="configuration.html" class="active">Configuration Files</a>
+    <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,734 +74,378 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Configuration Files</div>
 <h1>Configuration Files</h1>
-<p class="page-lead">Detailed specifications of variables and settings inside the plugin configuration files.</p>
+<p class="page-lead">What every file in <code>plugins/ShyamDuels/</code> does, and every section of <code>config.yml</code> in short. Each feature page has more detail.</p>
 
-<h2>Main Configuration File (config.yml)</h2>
-<p>Located at <code>plugins/ShyamDuels/config.yml</code>. This file manages module toggles, world structures, command limitations, and party and duel matchmaking metrics.</p>
+<h2 id="files">The Files</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>File</th><th>What it holds</th><th>Reload</th></tr></thead>
+  <tbody>
+    <tr><td><code>config.yml</code></td><td>Main settings (below).</td><td><code>/sd reload-config confirm</code></td></tr>
+    <tr><td><code>database.yml</code></td><td>SQLite or MySQL, and thread settings.</td><td>Restart</td></tr>
+    <tr><td><code>ranks.yml</code></td><td>Elo and ranks. See <a href="elo-ranks.html">Elo &amp; Ranks</a>.</td><td><code>/sd reload-ranks</code></td></tr>
+    <tr><td><code>tiers.yml</code></td><td>Tiers and tier tests. See <a href="tiers.html">Tiers</a>.</td><td><code>/sd reload-tiers</code></td></tr>
+    <tr><td><code>sounds.yml</code></td><td>Every sound.</td><td><code>/sd reload-sounds</code></td></tr>
+    <tr><td><code>tournament.yml</code></td><td>Tournaments. See <a href="tournaments.html">Tournaments</a>.</td><td><code>/tournament reload</code></td></tr>
+    <tr><td><code>advancement.yml</code></td><td>Advancements. See <a href="advancements.html">Advancements</a>.</td><td><code>/sd reload-advancements</code></td></tr>
+    <tr><td><code>arena-rules.yml</code></td><td>Rules per arena. See <a href="match-rules.html#arena-rules">Arena Rules</a>.</td><td><code>/arena rule reload</code></td></tr>
+    <tr><td><code>kit-limits.yml</code></td><td>Item and enchant limits per kit. See <a href="match-rules.html#kit-limits">Kit Limits</a>.</td><td><code>/kit limit reload</code></td></tr>
+    <tr><td><code>lang/messages.yml</code></td><td>All chat messages, titles and action bars.</td><td><code>/sd reload-messages</code></td></tr>
+    <tr><td><code>menus/</code></td><td>Chest menus. See <a href="menus.html">Menus</a>.</td><td><code>/sd reload-gui</code></td></tr>
+    <tr><td><code>dialog-menus/</code></td><td>Dialog menu texts.</td><td><code>/sd reload-gui</code></td></tr>
+    <tr><td><code>items/</code></td><td>Lobby, queue and party hotbar items, and the rematch item.</td><td><code>/sd reload-items</code></td></tr>
+    <tr><td><code>tab/</code></td><td>Tab list, nametags and scoreboards.</td><td><code>/sd reload-tab</code>, <code>/sd reload-scoreboard</code></td></tr>
+    <tr><td><code>categories/</code></td><td>Kit categories, one file each. See <a href="kit-setup.html#kit-categories">Kit Categories</a>.</td><td><code>/kit category reload</code></td></tr>
+    <tr><td><code>data/</code></td><td>Databases, kit order, custom kits and gates. Do not edit while the server runs.</td><td></td></tr>
+    <tr><td><code>schematics/</code></td><td>Saved arena builds.</td><td></td></tr>
+  </tbody>
+</table>
+</div>
+<p>When you update the plugin, new settings are added to your files and your own values are kept. See <a href="migration.html">Updating &amp; Migration</a>.</p>
 
-<h3>Module Toggles</h3>
-<p>Disable specific sub-modules server-wide:</p>
-<pre><span class="lang-badge">yaml</span><code>License: ""                    # BuiltByBit license key (injected at build time)
-debug: false                    # Verbose display/logging output
+<h2 id="config-yml">config.yml</h2>
 
+<h3 id="basics">Basics</h3>
+<pre><code>config-version: 39   # do not change
+License: ""          # your licence key
+debug: false         # extra console lines, for example why the start elevator was skipped
 server:
-  name: Practice Server         # Shown in messages and display configs
+  name: Practice Server</code></pre>
 
-modules:
-  queue: true
-  ffa: true
-  party: true
-  spectate: true
-  friends: true
-  duels: true
-  custom-kits: true
-  killstreaks: true
-  auto-gg: true
-  action-bar: true
-  tab-list: true
-  scoreboard: true
-  practice-kit-editor: true
-  practice-duel-command: true
-  practice-right-click-duel: true
-  practice-death-messages: true
-  practice-golden-head: true
-  practice-totem-practice: true
-  armor-trimmer: true
-  enchant-table: true
-  shield-customizer: true
-  kit-editor-armor-trimmer: true
-  kit-room-shulker-editor: true</code></pre>
-<p>See <a href="practice-features.html">Practice Features</a>
-    <a href="country.html">Country Flags</a> for practice module details.</p>
+<h3 id="modules">Modules</h3>
+<p><code>modules</code> turns whole features on or off: <code>queue</code>, <code>ffa</code>, <code>party</code>, <code>spectate</code>, <code>friends</code>, <code>duels</code>, <code>custom-kits</code>, <code>killstreaks</code>, <code>auto-gg</code>, <code>action-bar</code>, <code>tab-list</code>, <code>scoreboard</code>, the practice tools (kit editor, golden head, totem practice and more), <code>armor-trimmer</code>, <code>enchant-table</code> and <code>shield-customizer</code>. Set <code>friends: false</code> if you use a proxy friends plugin.</p>
 
-<h3>World and Arena Configurations</h3>
-<pre><span class="lang-badge">yaml</span><code>arenas:
-  world: Arenas               # Base void world; clone worlds become Arenas1, Arenas2, …
-  difficulty: HARD              # Applied to base + clone worlds (HARD for crystal/anchor damage)
-  cloning: 0                  # Extra world copies for duel capacity (0 = off; FFA never cloned)
-  reset-clones-on-startup: true # Delete and re-clone Arenas1/2/… from base world each boot
-  reset-on-startup: true    # Sanitize the base arena world and FAWE-reset template arenas on boot
-  build-height-limit-offset: 2 # Blocks/liquids at or above maxY minus this offset are blocked
-  reset-queue:
-    max-concurrent: 3         # Max simultaneous FAWE arena restorations
-    ffa-one-at-a-time: true   # Only one FFA reset at a time (duel resets unaffected)
-  clear-entities-on-startup: true # Remove dropped items/non-player entities in loaded worlds
-  sanitize-clone-worlds: true # Strip entity data from copied world folders
-  gamerules:                  # Applied to base + clone worlds on startup/load (all optional)
-    daylight-cycle: false     # freeze the time of day
-    weather-cycle: false      # freeze the weather
-    mob-spawning: false       # doMobSpawning (passive)
-    monster-spawning: false   # hostile monsters
-    mob-griefing: true        # Arena explosion handling filters damage; required for supported mob explosions
-    show-advancement-messages: false
-    locator-bar: false        # player locator HUD
-    show-death-messages: false
-    natural-regeneration: true
-    spawn-phantoms: false
-    spawn-patrols: false
-    spawn-wandering-traders: false
-    spawn-wardens: false
-    raids: false              # false = raids disabled
-    random-tick-speed: 0      # stop block/crop ticking
-    fire-spread: 0            # no fire spread</code></pre>
-<p>See the <a href="arena-setup.html#arena-cloning">Arena Setup: Arena Cloning</a> guide for how cloning works. <strong>Build template arenas only in the base <code>Arenas</code> world</strong>, not in <code>Arenas1</code>, <code>Arenas2</code>, or other auto-generated clone worlds.</p>
-
-<h3 id="arena-instances">Arena Instances and Automatic Capacity</h3>
-<p>Optional individual copies of selected original DUEL arenas in a separate owned void world. Both switches are disabled by default; an update alone does not replace existing cloning or enable expansion. Add this subsection inside your existing <code>arenas:</code> section:</p>
-<pre><span class="lang-badge">yaml</span><code>arenas:
-  instances:
-    enabled: false
-    world: ShyamDuelsInstances
-    templates: []              # Original arena names, NOT kit names; empty means none
-    initial-copies: 2
-    max-copies-per-template: 8
-    max-total-copies: 128       # Generated reservations only; failed/retired slots also count
-    spacing-blocks: 64
-    max-concurrent-preparations: 1
-    auto-expand:
-      enabled: false
-      minimum-ready: 1
-    overrides: {}</code></pre>
-<p>Enabling/disabling, destination world, template membership, and spacing changes require a restart. Capacity/reserve/concurrency changes can use <code>/sd reload-config confirm</code>; lower caps do not delete copies. Read <a href="arena-instances.html">Arena Instances &amp; Automatic Capacity</a> for activation, per-template overrides, commands, backup/recovery rules, and sizing limits.</p>
-
-<h3>Lobby World Protection</h3>
-<p>The lobby location and optional world protection are configured under <code>lobby:</code>. When
-<code>protect-world</code> is enabled, the plugin disables PvP, mob spawning, mob griefing, and
-freezes time/weather in the lobby world via gamerules, applied on startup and whenever the
-lobby world loads. <code>adventure-mode</code> puts players into Adventure mode whenever they are
-sent to spawn (admins with <code>shyamduels.admin.bypass</code> and Creative/Spectator players are
-left untouched).</p>
-<pre><span class="lang-badge">yaml</span><code>lobby:
-  world: spawn
-  x: 0.0
-  # ... y, z, yaw, pitch ...
-  adventure-mode: true        # Force Adventure mode in the lobby
-  protect-world: true         # Apply the protective gamerules below to the lobby world
-  gamerules:                  # Each value is optional and falls back to the shown default
-    mob-spawning: false       # doMobSpawning (passive)
-    monster-spawning: false   # hostile monsters
-    mob-griefing: false       # mobGriefing
-    daylight-cycle: false     # freeze the time of day
-    weather-cycle: false      # freeze the weather
-    show-death-messages: false
-    random-tick-speed: 0      # stop block/crop ticking</code></pre>
-
-<h3 id="portals">Portals</h3>
-<p>Vanilla settings such as <code>allow-nether=false</code> or the portal gamerule apply per world and do not cover every setup
-(for example lobby or arena worlds made by a world manager). ShyamDuels blocks portals itself for players in its lobby
-worlds, arena worlds, duels, FFA or spectating. Players in other worlds (survival and so on) are not affected, and
-<code>shyamduels.admin.bypass</code> ignores the block. The message is <code>general.portal-blocked</code> in
-<code>lang/messages.yml</code> (empty for none); it is sent at most once every 3 seconds.</p>
-<pre><span class="lang-badge">yaml</span><code>portals:
-  block-nether: true
-  block-end: true
-  block-end-gateway: true</code></pre>
-
-<h3 id="world-isolation">Optional Practice-World Isolation</h3>
-<p>For mixed-gamemode servers only. Default-off; dedicated practice servers do not need to enable it.</p>
-<pre><span class="lang-badge">yaml</span><code>world-isolation:
+<h3 id="world-isolation">World isolation</h3>
+<pre><code>world-isolation:
   enabled: false
   additional-worlds: []
   blocked-message: '&lt;red&gt;ShyamDuels is only available in practice worlds.&lt;/red&gt;'</code></pre>
-<p>Configured lobby/base arena/numbered clone worlds and ownership-verified instance worlds are included automatically. List other manual practice worlds by exact name in <code>additional-worlds</code>. Changing the enabled mode requires a restart. This is <strong>not a per-world inventory store</strong>; use and test a separate inventory/game-mode solution before combining survival and practice. See <a href="world-isolation.html">World Isolation</a> for command scope, activity-exit rules, and limitations.</p>
+<p>Keeps ShyamDuels to its own worlds on a server with other game modes. Restart after changing it. See <a href="world-isolation.html">World Isolation</a>.</p>
 
-<h3>Per-Feature Enabled Worlds</h3>
-<p>Restrict certain features to specific lobby/world names:</p>
-<pre><span class="lang-badge">yaml</span><code>enabled-worlds:
-  kit-editor:
-    - spawn                   # Worlds where /kiteditor is allowed
-  right-click-duel:
-    - spawn                   # Worlds where right-click player interaction is active</code></pre>
+<h3 id="arenas">Arenas</h3>
+<pre><code>arenas:
+  world: Arenas
+  build-height-limit-offset: 2
+  difficulty: HARD
+  cloning: 0
+  reset-clones-on-startup: true
+  reset-messages: {enabled: true, notify-players: true, notify-admins: true}
+  allow-infinite-height: false
+  instances: {...}
+  reset-queue: {max-concurrent: 3, ffa-one-at-a-time: true}
+  clear-entities-on-startup: true
+  sanitize-clone-worlds: true
+  gamerules: {...}</code></pre>
+<p>See <a href="arena-setup.html">Arena Setup</a>. Instances are on their own page: <a id="arena-instances" href="arena-instances.html">Arena Instances</a>.</p>
 
-<h3>Command Restrictions</h3>
-<p>Configure command rules inside matches to block cheating or bypass attempts:</p>
-<pre><span class="lang-badge">yaml</span><code>command-restrictions:
-  allowed:                    # Always permitted (plus admin bypass)
-    - leave
-    - leavefight
-    - spawn
-    - spectate
-  in-party:                   # Blocked while in a party lobby
-    - kiteditor
-    - duel
-    - ffa
-    - spectate
-  in-match-global:            # Blocked during any active match
-    - kiteditor
-    - duel
-    - queue
-    - play
-    - ffa
-    - party
+<h3 id="lobby">Lobby</h3>
+<pre><code>lobby:
+  world: spawn
+  worlds: [spawn]          # every lobby world
+  x: 0.0                   # set with /sd setlobby
+  teleport-on-join: true
+  give-items-on-join: true
+  per-world-items:
+    enabled: true          # lobby items only in lobby worlds
+  exp-bar-elo: true        # Elo on the XP bar
+  adventure-mode: true
+  protect-world: true      # lobby game rules: no PvP, no mobs, fixed time and weather
+  gamerules: {...}</code></pre>
+<p>Lobby flight, double jump and elytra are permissions. See <a href="permissions.html#lobby">Permissions</a>.</p>
+
+<h3 id="portals">Portals</h3>
+<pre><code>portals:
+  block-nether: true
+  block-end: true
+  block-end-gateway: true</code></pre>
+<p>Stops players in lobby and arena worlds, matches and spectating from using portals. Players in other worlds are not affected. The message is <code>general.portal-blocked</code>.</p>
+
+<h3 id="enabled-worlds">Enabled worlds</h3>
+<pre><code>enabled-worlds:
+  lobby: [spawn]
+  kit-editor: [spawn]
+  right-click-duel: [spawn]</code></pre>
+
+<h3 id="command-restrictions">Command restrictions</h3>
+<pre><code>command-restrictions:
+  allowed: [leave, leavefight, surrender, forfeit, ff, spawn, spectate, spectatorleave, spectateleave]
+  in-party: [kiteditor, duel, ffa, spectate]
+  in-match-global: [kiteditor, duel, queue, play, ffa, party]
   in-duel:
-    mode: block-all
+    mode: block-all     # block every command except "allowed"
     commands: []
-  in-ffa:
-    mode: block-all
-    commands: []
-  in-spectate:
-    mode: block-all
-    commands: []</code></pre>
+  in-ffa: {mode: block-all, commands: []}
+  in-spectate: {mode: block-all, commands: []}</code></pre>
+<p>Admins are never blocked.</p>
 
-<h3>Queue and Duels</h3>
-<pre><span class="lang-badge">yaml</span><code>queue:
-  multiple-kits: true         # Allow queuing multiple kits at once
-  max-multiple-kits: 3        # Max kits queued at once (minimum 1; values &lt;1 clamp to 1; needs multiple-kits)
-  random-queue-enabled: true  # Random kit queue option
-  override-conflicting-commands: true # Reroute /queue to ShyamDuels over other plugins
-  modes:                      # Disable individual queue sizes
-    1v1: true
-    2v2: true
-    3v3: true
-    4v4: true
-  types:                      # Queue types players may join
-    ranked: true
-    unranked: true
-  match-found-animation:
-    enabled: true
-    blindness: true           # Apply blindness for the duration of the match-found animation
-    blindness-duration-ticks: 200 # Safety cap (removed early by animation callback; should exceed animation length)
-    totem-pop: true           # Client totem-pop on match start (bundles item overlay + particles + sound)
-    totem-sound: false        # false suppresses the local vanilla pop sound; custom sound below can replace it
-    sound: ""                 # Optional extra sound key; empty = no sound
-    sound-volume: 1.0
-    sound-pitch: 1.2
-    fallback-item: DIAMOND_SWORD  # Item model shown in the pop when a kit has no icon (totem-pop only)
+<h3 id="party">Party</h3>
+<p><code>party</code> sets the default size, size permissions, invite time, member limit input and external commands. <code>party-chat.format</code> is the party chat line. <code>party-ffa.spawn-circle-radius</code> sets how far apart party FFA players start. See <a href="party-system.html">Party System</a>.</p>
 
-  indicator:
-    enabled: true
-    height-offset: 1.15       # Vertical offset above nametag passenger mount
-    scale: 0.60               # ItemDisplay scale (0.60 balanced with nametag)
-    rotation-speed-ticks: 5   # Ticks per 45° step (5 = 2s per full rotation)
-    billboard: FIXED          # FIXED (world-space), VERTICAL, or CENTER
-    show-to-self: false       # Show indicator to the queued player in F5
-
-duels:
-  invite-expiration: 60       # Seconds before duel invites expire
-  invite-resend-cooldown: 10  # Seconds before the same sender can re-invite the same player (0 disables)
-  start-countdown: 5          # Countdown before round starts
-  round-system: BEST_OF       # BEST_OF (majority of rounds) or FIRST_TO (exact win count)
-  end-commands: []            # Console commands run when a duel ends
-  xp-animation:
-    enabled: false           # Client-only XP score/skull effect; server AND client 1.21.11+
-  round:
-    next-round-delay: 5s      # 0s is supported; shorter pauses stop the cosmetic effect early
-    score-chat: true
-  match:
-    end-delay: 5s             # Final celebration pause, independent of the next-round delay
-
-leavefight:
-  delay: 1                      # Teleport delay in seconds after /leavefight (0 disables the delay)
-
+<h3 id="waits">Waits</h3>
+<pre><code>leavefight:
+  delay: 1   # seconds before /leavefight teleports
 spawn:
-  delay: 1                      # Teleport delay for /spawn (falls back to leavefight.delay)</code></pre>
-<p>The optional XP animation lasts up to 3.8 seconds and never extends these pauses. It shows the round score, then a skull on the final win; transitions/teleports clean it up early. See <a href="practice-features.html#xp-round-animation">XP Round-Win Animation</a>.</p>
-<p id="queue-types"><code>queue.types</code> turns ranked or unranked queues off for the whole server, for example a
-ranked-only server. The turned-off type disappears from the queue menu (the Ranked/Unranked switch only shows when both
-are on), and <code>/ranked</code> or <code>/unranked</code> with a kit tell the player it is off
-(<code>queue.type-disabled</code>). Party queues follow the same rule. Direct <code>/duel</code> requests are not queues and
-are not affected. If both are set to false, unranked stays on and a warning is logged.</p>
+  delay: 1   # seconds before /spawn teleports</code></pre>
 
-<h3>Arena World Borders</h3>
-<p>Per-player, client-side red borders drawn around arenas during duels, FFA, and spectating. They
-are sent as packets and never modify the real server world border. See
-<a href="arena-setup.html#fake-world-borders">Arena Setup: Fake World Borders</a> for the full
-explanation.</p>
-<pre><span class="lang-badge">yaml</span><code>world-border:
-  enabled: true               # Master switch; false sends no arena borders at all
-  padding: 0.0                # Extra blocks on every side (0.0 hugs the corner blocks exactly)
-  warning-blocks: 0           # Red "approaching border" overlay distance in blocks (0 = off)
-  warning-time: 0             # Red warning overlay duration in seconds (0 = off)
-
-world-border-shrink:
-  enabled: false              # Timed per-duel border shrink (PacketWorldBorderManager + MatchBorderShrinkSession)
-  kits: ["*"]                 # Kit filter ("*" = all kits)
-  interval: 1m                # Shrink step interval (ms/s/m/h/d/t units, bare number = seconds)
-  shrink:
-    blocks-per-interval: 10.0
-    duration: null             # Optional lerp duration (same units); null = instant step
-  minimum-distance-from-center: 5.0  # Minimum radius; minimum diameter = 2x this value
-  sound:
-    enabled: false            # One warning per actual shrink step, active fighters only
-    sound: minecraft:block.note_block.pling
-    volume: 1.0               # 0-4
-    pitch: 1.0                # 0.5-2
-  damage:
-    enabled: true
-    amount: 2.0
-    interval: 1s
-    buffer-blocks: 0.0</code></pre>
-<p>Both border switches and the kit filter must allow shrinking; enabling audio alone does not start it. Use namespaced sound keys, not Bukkit enum names. Each actual size reduction warns active fighters once, including the final clamped step, but not spectators/lobby players. Invalid sound settings disable only audio. Reload with <code>/sd reload-config confirm</code>; existing shrink sessions are not restarted. See <a href="arena-setup.html#border-shrinking">Border Shrinking</a>.</p>
-
-<h3>Advancements</h3>
-<p>Challenge/achievement subsystem (<code>AdvancementManager</code>, 36 trigger types). Full key reference lives in <code>advancement.yml</code> - settings, defaults, per-category tabs, per-advancement triggers/conditions/rewards. See the <a href="advancements.html">Advancements</a> guide for every key, all trigger and condition types, and a step-by-step example. Key commands: <code>/advancements</code> (aliases <code>/adv</code>, <code>/achievements</code>, <code>/sdadv</code>), admin <code>grant</code>/<code>revoke</code>/<code>reset</code>/<code>resetall</code>/<code>reload</code> (<code>shyamduels.advancements.admin</code>). Event: <code>AdvancementGrantEvent</code> (see <a href="../api/events.html">Events Reference</a>). Persistence: <code>player_advancements</code> table.</p>
-
-<h3>GUI Mode (Normal vs Dialog)</h3>
-<p>Menu routing is controlled by <code>gui.mode</code> in <code>config.yml</code> (<code>NORMAL</code> = FastInv inventories, <code>DIALOG</code> = Paper 1.21.7+ dialogs from <code>dialog-menus/*.yml</code>, 63 files). Dialog clicks are debounced (150ms) with single-use 5-minute callbacks. Every dialog menu, the Back button and the kit descriptions are described on <a href="menus.html">Dialog Menus</a>. Small texts of the older dialogs (titles, tooltips, shared buttons) are in <code>dialog-menus/menu-texts.yml</code>, see <a href="menus.html#menu-texts">Texts of the other menus</a>.</p>
-<p>The dialog queue menu (<code>dialog-menus/queue.yml</code>) opens on Unranked for players who have never switched, then remembers their last choice. Ranked is 1v1 only, so the 1v1-4v4 row shows under Unranked only. Custom kits stay out of Ranked unless <code>dialog-queue-menu.custom-kits-in-ranked: true</code>.</p>
-<p>Hover texts in the queue and tier dialogs: kit and category descriptions come from <code>dialog-menus/kit-info.yml</code>. A kit or category left out there uses the lore already set on its icon item, so most servers need no setup. The kit icon shows the player's tier, points and queue size; the progress bar under a ranked kit tells the player the next step towards a tier test.</p>
-
-<h3 id="pause-links">Pause Menu Links</h3>
-<p><code>pause-links</code> adds buttons to the client's pause menu under Server Links. Each entry has a MiniMessage <code>name</code> and an <code>http</code>/<code>https</code> <code>url</code>. New installs and upgraded servers get the ShyamStudio Discord and BuiltByBit links enabled; set <code>enabled: false</code> to hide them. Changes apply on <code>/shyamduels reload-config confirm</code>, and links added by the server or other plugins are left alone.</p>
-<pre><code>pause-links:
+<h3 id="inventory-resync">Inventory resync</h3>
+<pre><code>inventory-resync:
   enabled: true
-  links:
-    - name: "&lt;#5865F2&gt;Discord"
-      url: "https://discord.gg/r6XJyfzhdT"
-    - name: "&lt;#FFAA00&gt;BuiltByBit"
-      url: "https://builtbybit.com/shyamstudio"</code></pre>
+  delay-ticks: 5</code></pre>
+<p>Sends the player's real inventory again a few ticks after a kit is given and after a menu closes. This removes items the client shows by mistake. It costs one packet.</p>
 
-<h3 id="match-history">Match History</h3>
-<p>Every finished duel is saved with each player's result, Elo and tier rating change, combat counters, final health and final inventory, and can be browsed with <code>/matchhistory [player]</code>. Full guide: <a href="match-history.html">Match History</a>.</p>
-<pre><code>match-history:
+<h3 id="small-caps">Small caps</h3>
+<pre><code>small-caps:
+  kit-names: false      # kit names in small capital letters
+  player-names: false   # player names in plugin messages</code></pre>
+<p>You can always write <code>&lt;smallcaps&gt;text&lt;/smallcaps&gt;</code> in any message, menu or kit name. Only letters change.</p>
+
+<h3 id="duel-settings">Duel settings</h3>
+<pre><code>duel-settings:
   enabled: true
-  keep-days: 30          # 0 keeps matches forever
-  save-inventories: true # about 1-4 KB per player per match</code></pre>
-<p>Texts: <code>dialog-menus/match-history.yml</code> (dialog mode) and <code>menus/match-history.yml</code> (inventory mode).</p>
+  options: {fall-damage: true, double-jump: true, infinite-blocks: true, bed-bombing: true}</code></pre>
+<p>Rule switches on the dialog duel send page. See <a href="match-rules.html#duel-settings">/duel Match Settings</a>.</p>
 
-<h3>Friends</h3>
-<pre><span class="lang-badge">yaml</span><code>friends:
-  # How long a pending friend request stays valid before it is auto-removed, in seconds.
-  # Set to 0 (or negative) to disable expiry and keep requests forever.
-  request-expiry-seconds: 300</code></pre>
-<p>Expired requests are cleaned up by a background task and also pruned whenever a player's
-requests are read, so a request disappears once <code>request-expiry-seconds</code> has passed.</p>
-
-<h3>Party, FFA, and Match Start</h3>
-<pre><span class="lang-badge">yaml</span><code>party:
-  default-max-size: 8
-  create-permission: shyamduels.party.create   # Permission required to run /party create
-  public-permission: shyamduels.party.public   # Permission required to switch a party to public
-  min-member-limit: 2
-  broadcast-cooldown:
-    enabled: true
-    seconds: 30
-  member-limit-input: sign    # chat, sign, or auto
-  size-permission-prefix: shyamduels.party.size.
-  size-permissions:
-    shyamduels.vip: 16
-    shyamduels.vipplus: 32
+<h3 id="duels">Duels</h3>
+<pre><code>duels:
+  elimination:
+    fly-mode: true            # dead players fly invisible instead of spectator mode
+  win-flight:
+    enabled: false            # everyone flies after a round or match is won
+  death-animation: {...}
+  round-launch: {...}
+  health-indicator: {...}
+  start-elevator: {...}
+  round-system: BEST_OF       # BEST_OF or FIRST_TO
   invite-expiration: 60
-  transfer-ownership-on-leave: true   # Present but currently unused; ownership always transfers
-  announce-format: "<#FF780C>[Party Announcement]</#FF780C> <white>{owner}</white><gray>:</gray> <#FFFA45>{message}</#FFFA45>"
-  external-commands:          # Route /party queue|ffa to other commands
-    enabled: true
-    subcommands:
-      queue:
-        require-in-party: true
-        require-owner: true
-        commands:
-          - "player:queue"
-      ffa:
-        require-in-party: false
-        commands:
-          - "player:ffa"
-
-party-chat:
-  format: "&#55FFFF[Party] &#FFFFFF{player}: &#AAAAAA{message}"
-
-party-ffa:
-  spawn-circle-radius: 4.0
-
-ffa:
-  reset-interval-seconds: 1800
-  use-match-start-options: true
-  skip-countdown: false
-  countdown-seconds: [5, 4, 3, 2, 1]
-  random-spawn:
+  invite-resend-cooldown: 10
+  start-countdown: 5
+  round-countdown: 3          # countdown for round 2 and later (0 = use start-countdown)
+  end-commands: []
+  xp-animation:
     enabled: false
-    max-attempts: 40          # Columns to test before falling back to configured spawn
+  round:
+    next-round-delay: 5s
+    score-chat: true
+    match-point: {enabled: true, fade-in: 4, stay: 40, fade-out: 10}
+    fight-title-on-early-start: true
+  match:
+    end-delay: 5s
+  action-bar: {...}</code></pre>
+<p>The effects are explained in <a href="match-effects.html">Match Effects</a>. With <code>BEST_OF</code> and 3 rounds a player needs 2 wins. With <code>FIRST_TO</code> and 3 rounds a player needs 3 wins.</p>
+<p>The match action bar (<code>duels.action-bar.format</code>) can use <code>&lt;head:self&gt;</code>, <code>&lt;head:enemy&gt;</code>, <code>{wins}</code>, <code>{opponent_wins}</code>, <code>{rounds}</code>, <code>{round}</code>, <code>{player}</code> and <code>{opponent}</code>.</p>
 
-match-chat:
-  default-enabled: true       # Default state of the Global Chat in Matches player setting
-  isolate-match-chat: false   # Force match chat to duel/FFA participants and spectators
+<h3 id="spectate">Spectate</h3>
+<pre><code>spectate:
+  camera: {enabled: true, distance: 4.0, height: 1.5, smoothing: 0.25, idle-resume-seconds: 5}
+  follow: {enabled: true, unfollow-sneak-seconds: 3}</code></pre>
+<p>See <a href="spectating.html">Spectating</a>.</p>
 
-kill-regen:
-  enabled: true               # Global master toggle
-  duels: true                 # 1v1 duels
-  team-battle: true           # Team queue duels
-  party-vs-party: true
-  party-split: true
-  party-ffa: true
-  ffa: true                   # Global FFA arenas
+<h3 id="world-border">World border</h3>
+<pre><code>world-border:
+  enabled: true
+  padding: 0.0
+  warning-blocks: 0
+  warning-time: 0
+world-border-shrink:
+  enabled: false
+  ...</code></pre>
+<p>See <a href="arena-setup.html#fake-world-borders">Arena World Border</a>.</p>
 
-match-start:
+<h3 id="queue-types">Queue</h3>
+<pre><code>queue:
+  default-type: "RANKED"            # type used by /queue without a type
+  only-allow-ranked: false
+  multiple-kits: true               # queue for more than one kit at once
+  max-multiple-kits: 3              # 0 = no limit
+  random-queue-enabled: true
+  override-conflicting-commands: true   # our /queue wins over other plugins' /queue
+  modes: {1v1: true, 2v2: true, 3v3: true, 4v4: true}
+  types:
+    ranked: true                    # false = no ranked queue
+    unranked: true                  # false = no unranked queue
+  rounds: {ranked: 0, unranked: 0}  # 0 = use the kit's rounds
+  match-found-animation: {...}
+  indicator: {...}                  # spinning item above queued players</code></pre>
+<p>Turn one of <code>queue.types</code> off for a ranked only or unranked only server. Its tab leaves the queue menu and <code>/ranked</code> or <code>/unranked</code> says it is off.</p>
+
+<h3 id="bans">Bans and matchmaking filters</h3>
+<p><code>bans</code> and <code>matchmaking-filters</code> are explained in <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>.</p>
+
+<h3 id="match-start">Match start</h3>
+<pre><code>match-start:
   countdown-seconds: [5, 4, 3, 2, 1]
-
 match-start-potions:
   enabled: true
   delay_seconds: 1
-  take-from-inventory: false
-  blocked-effects: [poison, slowness, weakness, ...]</code></pre>
-<p>Configure match-start potion scanning per kit with <code>/kit matchstartpots</code>. When <code>take-from-inventory</code> is false, buffs are splashed without consuming items from player inventories (MMC/MCPVP style). See <a href="kit-setup.html">Kit Setup</a>.</p>
+  take-from-inventory: true
+  blocked-effects: [...]</code></pre>
+<p>See <a href="kit-setup.html#match-start-potions">Kit Setup</a>.</p>
 
-<h3>Killstreaks, Messages, and Practice Items</h3>
-<pre><span class="lang-badge">yaml</span><code>killstreaks:
+<h3 id="ffa">FFA</h3>
+<p><code>ffa</code> sets the reset time, countdown, respawn and random spawns. See <a href="ffa.html">FFA Mode</a>.</p>
+
+<h3 id="chat">Chat and right click</h3>
+<pre><code>match-chat:
+  default-enabled: true
+  isolate-match-chat: false   # true = chat in a match only goes to that match
+right-click:
+  enabled: true
+  action: profile             # profile or command
+  commands: ["duel %clicked_player%"]</code></pre>
+
+<h3 id="kit-sharing">Kit sharing and custom kits</h3>
+<p><code>kit-sharing</code>: see <a href="kit-sharing.html">Kit Sharing</a>. <code>custom-kits</code>: see <a href="kit-setup.html#custom-kits">Custom Kits</a> and <a href="match-rules.html#custom-kit-rules">Custom Kit Rules</a>.</p>
+
+<h3 id="messages-features">Killstreaks, death messages and Auto GG</h3>
+<pre><code>killstreaks:
   enabled: true
   broadcast: true
   tiers:
-    - kills: 5
-      name: "Killing Spree"
-    - kills: 10
-      name: "Rampage"
-    - kills: 15
-      name: "Dominating"
-    - kills: 20
-      name: "Unstoppable"
-    - kills: 25
-      name: "Godlike"
-
+    - {kills: 5, name: "Killing Spree"}
 death-messages:
   enabled: true
   customizable: true
-  kill-commands:              # Run commands on kills (rank-based rewards)
+  kill-commands:
     enabled: false
     attacker: []
     victim: []
-    ranks: {}
-
+    anti-farm: {enabled: true, use-elo-settings: true, cooldown-hours: 2, max-wins-per-opponent: 5, block-same-ip: true}
 auto-gg:
   enabled: true
   delay-seconds: 2
-  default-enabled: true       # Default Auto GG state before a player changes it
+  default-enabled: true</code></pre>
 
-combat:
-  anti-death-drops: true      # Legacy fallback; use the explicit mode switches below
-  death-drops:
-    ffa: false
-    duels: false             # Includes team/party, BedFight, and Bridge deaths
-    lifetime-seconds: 30     # 1-300; only ShyamDuels-owned death loot
-
-cosmetics:
+<h3 id="cosmetics">Cosmetics</h3>
+<pre><code>cosmetics:
   strip-without-permission:
     enabled: true
     permission: "shyamduels.cosmetics"
     armor-trims: true
-    banner-patterns: true
+    banner-patterns: true</code></pre>
+<p>Players without the permission lose armor trims and banner patterns on kit items in fights.</p>
 
-action-bar:
+<h3 id="combat-death-drops">Combat: death drops and kill refill</h3>
+<pre><code>combat:
+  death-drops:
+    ffa: false
+    duels: false
+    lifetime-seconds: 30
+kill-regen:
+  enabled: true
+  duels: true
+  team-battle: true
+  party-vs-party: true
+  party-split: true
+  party-ffa: true
+  ffa: true</code></pre>
+<ul>
+  <li><code>death-drops</code>: dead players drop their items. Only these items vanish after <code>lifetime-seconds</code> (1 to 300). XP is never dropped.</li>
+  <li><code>kill-regen</code>: the killer gets health and kit back after a kill. Turn it off per match type.</li>
+  <li>The old <code>anti-death-drops</code> setting is only read when the new switches are missing.</li>
+</ul>
+
+<h3 id="block-decay">Block decay</h3>
+<pre><code>block-decay:
+  timer: 5   # seconds before placed blocks vanish in block decay kits</code></pre>
+
+<h3 id="gui">GUI</h3>
+<pre><code>gui:
+  mode: NORMAL            # NORMAL = chest menus, DIALOG = dialogs
+  settings-mode: NORMAL   # the settings menu can use its own mode
+  kit-sprite:
+    enabled: true         # kit item icon in front of kit names
+    auto-prefix: true
+    white-sprite: true
+    white-names: false</code></pre>
+<p>See <a href="menus.html">Menus &amp; Dialogs</a>.</p>
+
+<h3 id="shulker-lore">Shulker preview</h3>
+<pre><code>shulker-lore:
+  enabled: false
+  default-enabled: false
+  line-format: "&lt;sprites&gt;"
+  max-sprites-per-line: 9
+  lore-position: "BOTTOM"</code></pre>
+<p>Shows the items inside a shulker box in its lore, as small icons. Java 1.21.9 or newer. Players turn it on in <code>/settings</code> or with <code>/shulkerlore</code>.</p>
+
+<h3 id="action-bars">Action bars</h3>
+<pre><code>action-bar:
   enabled: true
   interval-ticks: 20
-  message: ""                 # MiniMessage; empty = use built-in state message
+  message: ""
+saturation-action-bar:
+  enabled: true
+  show-in: fights          # fights or everywhere
+  format: "&lt;#FFAA00&gt;Saturation: &lt;#FFFFFF&gt;{saturation}"
+  separator: " &lt;#555555&gt;|&lt;/#555555&gt; "
+  update-ticks: 10</code></pre>
+<p>The saturation bar is off for each player until they turn it on in <code>/settings</code>. See <a href="match-effects.html">Match Effects</a>.</p>
 
+<h3 id="join">Join settings</h3>
+<pre><code>join-message-filter:
+  enabled: true
+  default: everyone        # everyone, friends or none
 first-join-commands:
   enabled: false
-  commands: []                # Run once on a player's first join
-
+  commands: []
 every-join-commands:
   enabled: false
-  commands: []                # Run on every join
+  commands: []</code></pre>
 
-item-names:
-  kit-selector: "&#55FFFFSelect a Kit"
-  arena-selector: "&#55FFFFSelect an Arena"
+<h3 id="practice-items">Practice items</h3>
+<p><code>golden-head</code> (item, effects, cooldown), <code>totem-practice</code>, <code>door-animation</code> (see <a href="gate-setup.html">Gate Setup</a>), <code>bedfight</code> and <code>bridge</code> (see <a href="kit-setup.html#bedfight">Kit Setup</a>). Each has comments in the file.</p>
 
-golden-head:
-  cooldown: 3
-  item:
-    id: "minecraft:honey_bottle"
-    texture-url: "https://textures.minecraft.net/texture/..."
-    texture-value: "&lt;base64 texture value&gt;"
-    display-name: "..."
-    lore: [...]
-  effects:
-    - "ABSORPTION:120:1:true:false"
-    - "REGENERATION:8:2:true:false"
-    - "SPEED:15:1:true:false"
-  particles:
-    enabled: true
-    consume-particles: [...]
-  advanced:
-    drop-if-full: true
-    remove-existing-effects: true
-    action-bar-countdown: true
-    consume-duration: 1.6
-    max-stack-size: 16
-    prevent-stacking: false
+<h3 id="heads">Player heads</h3>
+<pre><code>heads:
+  mojang-enabled: true
+  mojang-interval-ms: 1400
+  max-entries: 20000</code></pre>
+<p>Skins for player heads in tab, menus and brackets are cached here.</p>
 
-totem-practice:
-  command: "totempractice"    # Root command name registered by practice module
-  gui: { title, size }
-  practice: { score_reset_duration, max_misses }
-  titles: { exit: { fadeIn, stay, fadeOut } }
+<h3 id="friends">Friends</h3>
+<pre><code>friends:
+  request-expiry-seconds: 300   # 0 or less = requests never end</code></pre>
 
-door-animation:
+<h3 id="pause-links">Pause menu links</h3>
+<pre><code>pause-links:
   enabled: true
-  animation_ticks: 20
-  fence_material: "OAK_FENCE"
-  kits: []                    # Empty = all duel kits use gates when they have them
-  gate:
-    close_delay_seconds: 3
-    eject_check_radius: 10
-    open_speed_ticks: 20
-    close_speed_ticks: 20
-    debug: false
-    ready_up:
-      enabled: true
-      prompt: "&#FF780C&l⚡ &#FFFA45Hit the gate to ready up!"
-      player_ready: "&#37F699✔ &#37F699{player} is ready!"
-      all_ready: "&#55FFFF&l⚡ &#55FFFFAll players ready! Opening gates!"
-      large_party_threshold: 10
-      large_party_actionbar: "&#37F699✔ &f{player} &7is ready &8({ready}/{total})"
-      large_party_bar: "&#37F699✔ Ready: &f{ready}&7/&f{total}"
+  links:
+    - name: "&lt;#5865F2&gt;Discord"
+      url: "https://discord.gg/your-invite"</code></pre>
+<p>Adds buttons under Server Links in the game's pause menu.</p>
 
-bedfight:
+<h3 id="match-history">Match history</h3>
+<pre><code>match-history:
   enabled: true
-  kits: [bedfight, bedwars]   # On enable these kits get their kits.db bedwars_enabled flag set
-  bed-break-commands: []      # Console commands run on bed break (%player%, %team%, %enemyTeam%)
-  void-buffer: 5.0
-  void-fallback-offset: 10
-  void-fallback-y: 0
-  respawn-countdown-time: 3
-  fireball:
-    velocity: 1.0
-    lifetime-seconds: 5
-    cooldown-seconds: 2
-    knockback: { radius: {x: 6, y: 4, z: 6}, multiplier: 2.09, y-force: 0.805 }
-  tnt:
-    auto-ignite: true
-    fuse-ticks: 80
-    knockback: { radius: {x: 7, y: 4, z: 7}, multiplier: 1.87, y-force: 0.69 }
+  keep-days: 30
+  save-inventories: true</code></pre>
+<p>See <a href="match-history.html">Match History</a>.</p>
 
-bridge:
-  enabled: true
-  void-buffer: 2.0
-  respawn-countdown-time: 3
-  lock-to-spawn-during-countdown: true
-  spawn-cage: true
-  instant-golden-apples: false  # Reserved flag (no reader outside BridgeConfig; verify wiring before relying on it)
-  bow-cooldown-seconds: 4.0
-  # Note: unlike bedfight, Bridge has no bridge.kits list. A duel becomes a Bridge
-  # duel only when the kit has Bridge mode enabled (Kit.bridgeEnabled).
-</code></pre>
+<h3 id="compatibility">Compatibility</h3>
+<pre><code>compatibility:
+  fire-fake-death-event: true</code></pre>
+<p>Sends a normal death event when a player dies in a duel, so kill effect plugins work.</p>
 
-<h3 id="combat-death-drops">Combat Death Drops and Kill Refill</h3>
-<p><code>combat.death-drops.ffa</code> and <code>combat.death-drops.duels</code> are independent. Enable only the mode where you want loot. Real deaths honour <code>keepInventory</code>; virtual practice deaths transfer the practice loadout. XP drops remain disabled. Bridge portal returns are not loot-producing deaths.</p>
-<p>Death loot expires after its configured lifetime, or earlier on round/reset cleanup or normal despawn. This does not clear unrelated ground items or run a full-world scan every tick. Picked-up items become normal inventory items. There is a 10,000 active/pending death-drop safety cap; excess is discarded with a warning. Real item entities still cost resources, so test representative load before enabling broadly.</p>
-<p>Older configurations migrate missing mode switches from the inverse of <code>combat.anti-death-drops</code>, preserving an existing loot choice. Once mode switches exist, edit those instead of the legacy key. Reload affects new loot only; existing deadlines remain.</p>
-<p><code>kill-regen</code> is separate from loot: use <code>kill-regen.ffa: false</code> to disable FFA kill refill/regeneration without changing duel settings, or the master <code>enabled: false</code> to disable it globally. This is the existing combined refill/regeneration option, not separate health-only and inventory-only controls. See <a href="ffa.html#death-drops">FFA Death Drops and Kill Refill</a>.</p>
+<h3 id="placeholders">Placeholders</h3>
+<p><code>placeholders</code> sets leaderboard size, empty texts, recent form letters, result words and heart formats. See <a href="placeholders.html">Placeholders</a>.</p>
 
-<h3>Shulker Lore Previews</h3>
-<p>Packet-based shulker-box content previews (sprite lore on hover). Requires PacketEvents, Minecraft 1.21.9+ (protocol 773+), and non-Bedrock clients. Players toggle it with <code>/shulkerlore</code> or the <code>SHULKER_LORE</code> setting in <code>/settings</code> (see <a href="settings.html">Player Settings</a>).</p>
-<pre><span class="lang-badge">yaml</span><code>shulker-lore:
-  enabled: true              # Master switch for the preview system
-  default-enabled: true      # Default per-player toggle state
-  line-format: "&lt;sprites&gt;"  # Line template (&lt;sprites&gt; is replaced by the item row)
-  separator: " "             # Separator between sprites on one line
-  max-sprites-per-line: 9    # Sprites per lore line (1-9, 27 slots total over 3 rows)
-  lore-position: BOTTOM      # BOTTOM or TOP (where preview lines are inserted)
-  header: ""                 # Optional line above the preview
-  footer: ""                 # Optional line below the preview
-  white-sprite: true         # Use white sprite variant
-  empty-slot: "&lt;dark_gray&gt;?&lt;/dark_gray&gt;"  # Placeholder for empty slots
-  sprite-overrides: {}       # Per-material sprite replacements
-  potion-colors: {}          # Per-potion color overrides (default water: #385DC6)</code></pre>
+<h3 id="kiteditor">Kit editor</h3>
+<pre><code>kiteditor:
+  invisibility: true
+  collision: false
+  vanish: true
+  lobby:
+    enabled: false      # set with /sd setkiteditor
+    effects: {blindness: true, slowness: true}
+    movement-lock: true</code></pre>
 
-<pre><span class="lang-badge">yaml</span><code>custom-kits:
-  enabled: true
-  base-kit-name: custom
-  default-unlocked-kits: 3
-  hide-from-public-menus: false
-  play-others-gui:
-    enabled: true
-    show-when-hosted-at-least: 1
-    auto-join-when-single: false
-
-right-click:
-  enabled: true
-  # What right-clicking another player does:
-  #   profile  -> open the player profile GUI (stats, public kits, send duel)  [default]
-  #   command  -> run the commands listed below (legacy behaviour)
-  action: profile
-  commands:
-    - "duel %clicked_player%"
-
-# Kit sharing &amp; player profiles
-kit-sharing:
-  # Default value of each player's "Share Edited Kits" setting before they change it
-  default-enabled: false
-  # Strip rank-gated cosmetics (trims, banners) from imported kits when the importer lacks the
-  # cosmetics.strip-without-permission.permission, so sharing can't hand out paid cosmetics
-  strip-cosmetics-on-import: true
-  # Cooldown (seconds) between successful kit imports per player (0 = off; anti shift-click spam)
-  import-cooldown-seconds: 30</code></pre>
-<p>When <code>action: profile</code>, right-clicking opens the configurable Player Profile GUI
-(<code>menus/profile.yml</code>) instead of running a command. Worlds are controlled by
-<code>enabled-worlds.right-click-duel</code>. See
-<a href="kit-sharing.html">Kit Sharing &amp; Profiles</a> for the full system.</p>
-<div class="alert alert-note">
-  <div class="alert-title">Golden Head Item Identity</div>
-  Keep <code>golden-head.item.id</code> set to <code>minecraft:honey_bottle</code> to retain the intended consumable behaviour. The Golden Head appearance is supplied by <code>item.texture-value</code>; <code>item.texture-url</code> is optional reference data.
-</div>
-<p>Golden head, totem practice, and door animation are toggled via <code>modules.*</code>, not separate <code>enabled</code> keys on those sections.</p>
-
-<h3>Tab List and Scoreboard</h3>
-<p>Tab headers/footers and scoreboard layouts are configured in separate files:</p>
-<ul>
-  <li><code>plugins/ShyamDuels/tab/display.yml</code> - tab list header, footer, and name formats</li>
-  <li><code>plugins/ShyamDuels/tab/scoreboard.yml</code> - in-match and lobby scoreboards</li>
-  <li><code>plugins/ShyamDuels/tab/animations.yml</code> - scrolling tab animations</li>
-</ul>
-<p>Reload tab config with <code>/tab reload</code>. Players toggle tab/scoreboard visibility in <code>/settings</code>.</p>
-<p>In <code>tab/scoreboard.yml</code>, <code>scoreboard.async-placeholders: true</code> (default) resolves PlaceholderAPI off the main thread for performance. Set it to <code>false</code> only if a PlaceholderAPI expansion you use is not thread-safe and errors on the scoreboard.</p>
-<p>Other <code>tab/scoreboard.yml</code> keys: <code>scoreboard.update-time</code>, <code>scoreboard.lobby-update-time</code>, <code>scoreboard.max-updates-per-tick</code>, <code>scoreboard.title</code>, <code>scoreboard.disabled-worlds</code>, <code>scoreboard.teleport-update</code>, <code>scoreboard.party-addition</code>, <code>scoreboard.enderpearl-cooldown-*</code>. Add a <code>&lt;mode&gt;</code> section in <code>tab/scoreboard.yml</code> for custom scoreboard modes. Tab keys: <code>tablist.ping-source</code>, <code>tablist.player-sorting</code>, <code>sort-ranks.*</code>, <code>default-player-format</code>, <code>golden-head.item.id</code>, <code>titles.*</code> (title animations), <code>heads.*</code> (head cache).</p>
-<p><strong>Tab sort ranks</strong> in <code>tab/display.yml</code> use LuckPerms permissions for prefix priority: <code>group.owner</code>, <code>shyamduels.tab.admin</code>, <code>shyamduels.tab.staff</code>, <code>shyamduels.tab.vip</code>.</p>
-
-<h3>Nametags and Below-Name Health System</h3>
-<p>Nametags and above-head health displays are configured in <code>tab/display.yml</code> under <code>nametags:</code> and <code>belowname-objective:</code>.</p>
-<p>ShyamDuels v2.0+ supports both modern background-free <code>TextDisplay</code> entities (1.19.4+) and legacy vanilla scoreboard teams:</p>
-<pre><span class="lang-badge">yaml</span><code># tab/display.yml
-nametags:
-  enabled: true
-  # Display mode:
-  #   text-display -> Modern (1.19.4+), background-free nametags with crisp text drop shadows (Recommended)
-  #   scoreboard   -> Classic vanilla scoreboard teams (has client-side dark translucent background)
-  mode: text-display
-
-  # Settings for text-display mode:
-  # background-color: 'transparent' (no background box), or hex '#RRGGBB' / '#AARRGGBB', or 'default'
-  background-color: transparent
-  # Enables crisp text drop shadows for contrast against all blocks and skies
-  text-shadow: true
-  # Vertical offset above player's head (default: 0.25)
-  height-offset: 0.25
-  # Whether nametag is visible through solid blocks
-  see-through: false
-  # Show players their own nametag (third-person view). Off by default.
-  self-visible: false
-
-  # Text before player name above head
-  tagprefix: '%luckperms_prefix%'
-  tagsuffix: ''
-  collision: never
-  respect-npcs: true
-
-belowname-objective:
-  enabled: true
-  # In text-display mode, this is automatically merged as Line 2 of the background-free display
-  fancy-value: '<#FFFA45>%shyamduels_rank% &r<gray>» <#FF780C>%shyamduels_elo% ELO'
-  per-world:
-    Arenas:
-      fancy-value: '<#FF1D54>❤ %player_health_rounded% | <#FFFA45>❤ %player_golden_health%'
-      value: '%player_health_rounded%'</code></pre>
-<p>In arena worlds the red heart is real HP. After a golden apple or golden head, absorption is shown as a gold heart (for example <code>❤ 18.0 | ❤ 4.0</code>). Both values are shown to one decimal place. The gold half is omitted when absorption is 0. <code>%player_health_rounded%</code> is HP only; <code>%player_golden_health%</code> is the absorption number.</p>
-<p><strong>Highlights of TextDisplay Mode:</strong></p>
-<ul>
-  <li><strong>Background-Free:</strong> Removes the dark rectangular background box rendered by vanilla Minecraft clients.</li>
-  <li><strong>Multi-line Integration:</strong> Combines player rank/prefix/name and below-name health (<code>❤ 21.8</code>) in a single unified display.</li>
-  <li><strong>Client-Side Interpolation:</strong> Passenger mounting ensures 0-jitter, 100% smooth positioning matching client FPS.</li>
-  <li><strong>First-Person Protection:</strong> Automatically hidden from the player themselves to keep the 1st-person screen clear during combat.</li>
-</ul>
-
-<h3>GUI Menus and Item Configs</h3>
-<p>All player-facing menus live under <code>plugins/ShyamDuels/menus/</code>:</p>
-<ul>
-  <li><code>duel.yml</code>, <code>queue-kit.yml</code>, <code>ffa.yml</code>, <code>spectate.yml</code> (note: there is no <code>menus/queue.yml</code> - the <code>/queue</code> picker runs on <code>GuiConfigLoader</code> fallbacks; <code>queue.yml</code> only exists under <code>dialog-menus/</code>)</li>
-  <li><code>profile.yml</code>, <code>public-kits.yml</code>, <code>kit-preview.yml</code> (player profile &amp; kit sharing; note: there is no <code>menus/profile-stats.yml</code> - that file only exists under <code>dialog-menus/</code>)</li>
-  <li><code>kiteditor.yml</code>, <code>kitroom.yml</code>, <code>kitroom_items.yml</code></li>
-  <li><code>party-gui.yml</code>, <code>party-manage.yml</code>, <code>party-settings.yml</code>, <code>party-signgui.yml</code></li>
-  <li><code>player-settings.yml</code></li>
-  <li><code>armor_trimmer.yml</code>, <code>shield_customizer.yml</code>, <code>shulker_editor.yml</code>, <code>enchant_table.yml</code></li>
-  <li><code>customkits-*.yml</code> (selector, editor, category, settings, armor selection, enchantment, signgui)</li>
-</ul>
-<p>Lobby hotbar items and the post-duel rematch button: <code>items/spawn-items.yml</code>. Party and queue hotbar items: <code>items/party-items.yml</code>, <code>items/queue-items.yml</code>.</p>
-<pre><span class="lang-badge">yaml</span><code># items/spawn-items.yml
-rematch:
-  enabled: true               # Allow rematch after duels
-  duration-seconds: 5         # How long the rematch item stays in hotbar
-  slot: 5                     # Hotbar slot (0-8)
-  material: EMERALD
-  name: "&a&lREMATCH"
-  lore:
-    - " &fQuick rematch vs &e{opponent}"
-    - " &7Kit: &b{kit}"
-
-items:
-  queue:
-    slot: 0
-    material: DIAMOND_SWORD
-    name: "&b&lRANKED QUEUE"
-    commands: ["player:queue"]</code></pre>
-<p>Rematch lore supports <code>{opponent}</code> and <code>{kit}</code> placeholders. Reload item configs with <code>/shyamduels reload-items</code>.</p>
-<p>Kit and FFA GUI order/icons: <code>data/order.yml</code>. Kit categories: <code>categories/&lt;id&gt;.yml</code> (per-category files, legacy <code>categories.yml</code> supported). Custom kit editor categories: <code>data/customkits/categories.json</code> (runtime, managed by <code>CategoryDataManager</code>).</p>
-
-<h3>Custom Item Icons (Custom Model Data &amp; Nexo)</h3>
-<p>Every item entry in a menu or item config supports two optional fields for swapping the vanilla
-icon for a resource-pack model or a Nexo custom item. Both sit alongside the normal
-<code>material</code>, <code>name</code> and <code>lore</code> keys:</p>
-<pre><span class="lang-badge">yaml</span><code>some-item:
-  slot: 11
-  material: DIAMOND_SWORD
-  # Optional custom icon (pick one):
-  custom-model-data: 1001     # Applies a CustomModelData value to the vanilla material
-  # nexo: my_custom_icon      # OR pull the icon (and its model) from a Nexo item id
-  name: "&b&lRANKED QUEUE"
-  lore:
-    - "&7Click to queue"</code></pre>
-
-<h4>Custom Model Data</h4>
-<p><code>custom-model-data: &lt;int&gt;</code> stamps a CustomModelData value onto the configured
-<code>material</code>, so a resource pack can render a custom texture/model for that slot. It is only
-applied when the value is greater than <code>0</code>; leave it out (or set <code>0</code>) to keep
-the default look. The material must still be a valid Minecraft item.</p>
-
-<h4>Item Model</h4>
-<p>On modern Paper versions, <code>item-model: &lt;namespace:key&gt;</code> applies Minecraft's Item Model component to a vanilla material. This is useful when a resource pack supplies a model without relying on CustomModelData:</p>
-<pre><span class="lang-badge">yaml</span><code>some-item:
-  material: HONEY_BOTTLE
-  item-model: "minecraft:player_head"</code></pre>
-<p>The item remains the configured material; the model changes only its appearance.</p>
-
-<h4>Nexo Items</h4>
-<p><a href="https://docs.nexomc.com/" target="_blank" rel="noopener">Nexo</a> is an optional
-soft-dependency. When it is installed, you can render any Nexo custom item as a menu icon using
-either form:</p>
-<pre><span class="lang-badge">yaml</span><code># Explicit field:
-nexo: my_custom_icon
-
-# Or as a material shorthand:
-material: "nexo:my_custom_icon"</code></pre>
-<p>The Nexo item id (with its own model) takes priority. If Nexo is <strong>not</strong> installed, or
-the id does not exist, ShyamDuels falls back to the vanilla <code>material</code> plus any
-<code>custom-model-data</code>, so menus never break on servers without Nexo. On startup the console
-logs <code>Nexo hook: enabled</code> when the integration is active.</p>
-<div class="alert alert-note">
-  <div class="alert-title">Precedence</div>
-  A Nexo id (from the <code>nexo:</code> field or a <code>nexo:</code> material) is resolved first.
-  Only when no Nexo item is found does the vanilla <code>material</code> + <code>custom-model-data</code>
-  apply. You don't need Nexo installed to use <code>custom-model-data</code>.
-</div>
-
-
-<h3>Runtime Data Files</h3>
-<ul>
-  <li><code>data/arenas.db</code>, <code>data/kits.db</code>, <code>data/stats.db</code> - SQLite databases (paths configurable in <code>database.yml</code>)</li>
-  <li><code>data/complex-door-data/&lt;arena&gt;.yml</code> - Gate definitions per arena</li>
-  <li><code>data/customkits/</code> - Saved player custom kit profiles</li>
-  <li><code>data/playerdata/</code> - Per-player custom kit slot unlock data</li>
-  <li><code>schematics/&lt;ArenaName&gt;.schem</code> - FAWE arena snapshots</li>
-  <li>Owned instance-world storage - stable slot manifest, ownership marker, and private schematic revisions. Back up the world and its hidden files together; see <a href="arena-instances.html#storage-and-recovery">Instance Storage and Recovery</a>.</li>
-</ul>
-
-<h3>Messages (lang/messages.yml)</h3>
-<p>All in-game chat strings, GUI titles, duel titles, party messages, and help text live in <code>plugins/ShyamDuels/lang/messages.yml</code>. Reload with <code>/shyamduels reload-messages</code>.</p>
-
-<h2>Database Connection Settings (database.yml)</h2>
-<p>Database settings are stored in <code>plugins/ShyamDuels/database.yml</code> as a separate editable file. On startup and when you run <code>/shyamduels reload-config</code>, the plugin merges this file into the runtime config under the <code>database.*</code> prefix (e.g. <code>database.type</code>, <code>database.performance.io-threads</code>). Edit <code>database.yml</code> on disk; you do not need a <code>database:</code> block inside <code>config.yml</code>.</p>
-<pre><span class="lang-badge">yaml</span><code># ==============================================================================
-# Database Configuration (plugins/ShyamDuels/database.yml)
-# ==============================================================================
-
-type: "SQLITE"                  # SQLITE or MYSQL
-
-# Performance settings (tuned for big servers: 300+ players)
-
+<h2 id="database">database.yml</h2>
+<pre><code>type: "SQLITE"                 # SQLITE or MYSQL
 sqlite:
   directory: data
-  arenas-file: arenas.db      # Local SQLite database files
+  arenas-file: arenas.db
   kits-file: kits.db
   stats-file: stats.db
-
 mysql:
   host: localhost
   port: 3306
@@ -805,254 +453,51 @@ mysql:
   username: root
   password: ""
   use-ssl: false
-  maximum-pool-size: 30       # HikariCP max connections (30 with 10 idle recommended for 400-500 CCU)
-  minimum-idle: 10            # Minimum idle connections kept ready
-  connection-timeout-ms: 5000 # Max wait for a connection from the pool
-  max-lifetime-ms: 1800000    # Max lifetime of a pooled connection (30m)
-  idle-timeout-ms: 600000     # Time an idle connection stays in pool (10m)
-
-# Performance settings (tuned for high CCU servers: 400-500+ players)
+  maximum-pool-size: 30
+  minimum-idle: 10
 performance:
-  compute-threads: 4          # Scoreboard/Tab diffing & MiniMessage parsing workers (auto: clamp(2,16,cores/2))
-  io-threads: 8               # DB queries, GeoIP & file I/O workers (auto: clamp(4,32,cores))
-  auto-detect-threads: true   # Auto-detect CPU cores (Pterodactyl/Docker aware) and adjust both pools
-  autosave-minutes: 5         # Batch-save all online players' stats every N minutes (0 = off).
-                              # Saves everyone in one transaction; limits crash loss to a few minutes.</code></pre>
-
+  auto-detect-threads: true
+  compute-threads: 4
+  io-threads: 8
+  autosave-minutes: 5          # save all online players every 5 minutes</code></pre>
 <div class="alert alert-note">
-  <div class="alert-title">Scaling to 300+ players</div>
-  For high player counts, use <strong>MySQL</strong> (SQLite serializes all writes through a single
-  connection by design). Raise <code>maximum-pool-size</code> / <code>minimum-idle</code> and
-  <code>performance.io-threads</code> together so concurrent queries have both connections and worker
-  threads available. The <code>performance</code> block lives in <code>database.yml</code> and is read under the
-  <code>database.</code> prefix internally. When <code>auto-detect-threads</code> is true, thread counts are derived from detected cores.
+  <div class="alert-title">Big servers</div>
+  For many players, use MySQL. SQLite writes one thing at a time.
 </div>
+<p>Tables for tiers (<code>tier_profiles</code>), match history (<code>match_history</code>, <code>match_history_players</code>), bans and player choices (<code>player_preferences</code>) are made by themselves.</p>
 
-<h3>Tier, match history and preference tables</h3>
-<p>Created automatically on SQLite and MySQL in the stats database:</p>
+<h2 id="tab">tab/ Files</h2>
 <ul>
-  <li><code>tier_profiles</code>: one row per player and kit with tier rating, bars, tier and test history (<a href="tiers.html">Tiers</a>).</li>
-  <li><code>match_history</code> and <code>match_history_players</code>: saved matches and each player's side, including the inventory (<a href="match-history.html">Match History</a>).</li>
-  <li><code>player_preferences</code>: per-player menu choices such as queue favourites and Keep Queuing (<a href="menus.html#player-preferences">Dialog Menus</a>).</li>
+  <li><code>tab/display.yml</code>: tab header, footer, player format, sort ranks, nametags and the line under the name.</li>
+  <li><code>tab/scoreboard.yml</code>: lobby and match scoreboards.</li>
+  <li><code>tab/animations.yml</code>: tab animations.</li>
+</ul>
+<p>Nametags use text displays by default (<code>nametags.mode: text-display</code>), which have no dark background. Set <code>mode: scoreboard</code> for normal Minecraft nametags. In <code>tab/scoreboard.yml</code>, <code>async-placeholders: true</code> reads PlaceholderAPI off the main thread. Set it to <code>false</code> if an expansion gives errors.</p>
+
+<h2 id="items">items/ Files</h2>
+<ul>
+  <li><code>items/spawn-items.yml</code>: lobby hotbar items and the rematch item.</li>
+  <li><code>items/queue-items.yml</code>: items while in a queue.</li>
+  <li><code>items/party-items.yml</code>: party hotbar items.</li>
 </ul>
 
-<h2 id="tiers-yml">Tiers (tiers.yml)</h2>
-<p>The per-kit tier system: ladder, rating, readiness bars, tier tests, ranked match chat, drops, matchmaking and leaderboards. Off by default (<code>enabled: false</code>); reload with <code>/shyamduels reload-tiers</code>. Every setting and a McPvP-style setup are on the <a href="tiers.html">Tiers</a> page.</p>
+<h2 id="icons">Custom Icons</h2>
+<p>Every item in a menu or item file can use a custom icon:</p>
+<pre><code>some-item:
+  material: DIAMOND_SWORD
+  custom-model-data: 1001        # resource pack model
+  # item-model: "minecraft:custom_sword"
+  # nexo: my_custom_icon         # or material: "nexo:my_custom_icon"</code></pre>
+<p>A Nexo item is used first. Without Nexo, or if the item is not found, the normal material is used.</p>
 
-<h2>ELO and Ranks Database (ranks.yml)</h2>
-<p>Manages matchmaking ranges and calculations:</p>
-<pre><span class="lang-badge">yaml</span><code>elo:
-  rank-system: true           # Enable rank progressions
-  enabled: true
-  custom-kits: false          # Award Win/Loss (and ELO) for custom-kit-system fights.
-                              # Official kits (Crystal Sea, Anchor Sea, ...) always count.
-  match-types:                # When false, that match type records neither ELO nor Win/Loss.
-    duel: true                # Kill/Death still update for every finished match.
-    queue: true
-    party: false
-    party-vs-party: false
-    party-split: false
-    team-battle: false
-    party-ffa: false
-    ffa: false
-    rematch: false
-  starting-elo: 1000          # Base ELO rating for new players
-  min-elo: 0                  # Floor a player's ELO can drop to
-  base-gain: 25               # ELO added on an even-matchup win (default 25 in EloSettings.java)
-  base-loss: 20               # ELO deducted on an even-matchup loss
-  kill-gain: 5                # Bonus ELO added per kill
-
-  # Opponent-relative (true Elo) scaling. Beating a much weaker opponent gives almost nothing;
-  # beating a stronger one gives more. Set false for flat base-gain / base-loss.
-  opponent-based: true
-  min-gain: 1                 # Floor for a win (token amount vs far-weaker players)
-  max-gain: 40                # Cap for a win (vs far-stronger players)
-  min-loss: 1                 # Floor for a loss
-  max-loss: 40                # Cap for a loss (vs far-weaker players / prevents extreme swings)
-
-  anti-farm:
-    enabled: true             # Block ELO farming exploits
-    cooldown-hours: 2         # Cooldown before the same opponent yields ELO again
-    max-wins-per-opponent: 5  # Max wins against the same player in cooldown period
-    block-same-ip: true       # Block ELO gains between matching IP addresses
-
-  progress-bar:               # %shyamduels_elo_bar% / %shyamduels_elo_progressbar%
-    length: 10
-    completed-symbol: "|"
-    uncompleted-symbol: "|"
-    completed-color: "&lt;#00FF88&gt;"
-    uncompleted-color: "&lt;#555555&gt;"</code></pre>
-<p>Each rank under <code>elo.ranks.*</code> defines <code>name</code>, a <code>colored</code> display
-tag, an ELO range (<code>min-elo</code>/<code>max-elo</code>) and a <code>loss-multiplier</code>.
-See <a href="elo-ranks.html">ELO &amp; Ranks</a> for the full ladder.</p>
-
-<h3>Country Flags &amp; Player Heads Cache</h3>
-<p>Country display powers <code>/countryflags</code>, tab/nametag flag prefixes, and the
-<code>%shyamduels_country*</code> placeholders (see the <a href="country.html">Country Flags</a> guide for
-the full list of supported countries). It resolves player countries from a MaxMind
-GeoLite2-Country database:</p>
-<pre><span class="lang-badge">yaml</span><code>country:
-  enabled: true               # Master toggle for the country feature
-  update-on-join: true        # Re-check MaxMind on join; persists only when the ISO code changed.
-                              # Manual /country flag selections are never overwritten.
-  maxmind:
-    database: "GeoLite2-Country.mmdb"  # Local file (plugin data folder unless absolute)
-    auto-download: true       # Download the database automatically when missing/expired
-    download-url: "https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-Country.mmdb"</code></pre>
-<p>The player's real client IP is taken from Paper's connection address (works behind Velocity/Bungee
-when Velocity modern forwarding is configured correctly); otherwise it falls back to
-<code>Player#getAddress()</code>. Without correct proxy forwarding, MaxMind may resolve the proxy
-host's country instead of the player's.</p>
-<p>Player head textures (used by tab lists, scoreboards, and bracket GUIs) are cached with optional
-Mojang refresh:</p>
-<pre><span class="lang-badge">yaml</span><code>heads:
-  mojang-enabled: true        # Query Mojang for skin textures
-  mojang-interval-ms: 1400    # Rate limit between Mojang requests
-  http-timeout-ms: 1500
-  positive-ttl-ms: 2592000000 # Successful lookups cached for ~30 days
-  failure-ttl-ms: 900000      # Failed lookups retried after ~15 minutes
-  max-entries: 20000          # In-memory cache ceiling
-  disk-save-debounce-ms: 15000 # Debounce for flushing the disk cache</code></pre>
-
-<h2>External Plugin Compatibility</h2>
-<p>Settings for compatibility with third-party external plugins (such as cosmetic or kill effects plugins):</p>
-<pre><span class="lang-badge">yaml</span><code>compatibility:
-  # If enabled, ShyamDuels will fire a fake PlayerDeathEvent during virtual deaths.
-  # This allows third-party cosmetic/kill-effects plugins that only listen to the
-  # vanilla death event to work seamlessly during virtual duel eliminations.
-  fire-fake-death-event: true</code></pre>
-
-<h2>Sound Effects Library (sounds.yml)</h2>
-<p>Maps custom sounds to events, grouped by category (e.g. <code>match-start</code>, <code>duel</code>,
-<code>queue</code>, <code>party</code>, <code>gui</code>, <code>kiteditor</code>, <code>custom-kits</code>).
-Each entry has an <code>enabled</code> toggle plus a <code>sound</code>, <code>volume</code> and
-<code>pitch</code>. Supports standard Minecraft sound keys (e.g. <code>BLOCK_NOTE_BLOCK_PLING</code>):</p>
-<pre><span class="lang-badge">yaml</span><code>match-start:
+<h2 id="sounds">sounds.yml</h2>
+<pre><code>match-start:
   countdown:
     enabled: true
     sound: "BLOCK_NOTE_BLOCK_PLING"
     volume: 1.0
-    pitch: 1.0
-  fight:
-    enabled: true
-    sound: "ENTITY_ENDER_DRAGON_GROWL"
-    volume: 1.0
-    pitch: 1.5
-
-duel:
-  invite:
-    enabled: true
-    sound: "ENTITY_EXPERIENCE_ORB_PICKUP"
-    volume: 0.8
-    pitch: 1.2
-
-match-result:
-  match-win:
-    enabled: true
-    sound: "UI_TOAST_CHALLENGE_COMPLETE"
-    volume: 1.0
     pitch: 1.0</code></pre>
-<p>Set <code>enabled: false</code> on any entry to mute just that event.</p>
-
-<h2>Kit Categories Configuration (categories/*.yml)</h2>
-<p>Categories are organized in dedicated files inside <code>plugins/ShyamDuels/categories/&lt;id&gt;.yml</code> (e.g. <code>potpvp.yml</code>, <code>sword.yml</code>). Starts empty by default:</p>
-<pre><span class="lang-badge">yaml</span><code># ==============================================================================
-# Category Configuration: potpvp.yml (plugins/ShyamDuels/categories/potpvp.yml)
-# ==============================================================================
-
-id: "potpvp"
-display-name: "&lt;gradient:#FF1D54:#FF7B00&gt;&lt;b&gt;PotPvP Modes&lt;/b&gt;&lt;/gradient&gt;"
-slot: 11 # Slot in parent selection GUI (-1 for auto)
-
-icon:
-  material: SPLASH_POTION
-  custom-model-data: 1001
-  # nexo: "potpvp_icon"
-  # item-model: "minecraft:custom_potion"
-
-lore:
-  - "&7Competitive potion fighting modes."
-  - ""
-  - "&fKits Included: &e&lt;kits_count&gt;"
-  - "&fQueued: &a&lt;queued&gt; &7| &fPlaying: &b&lt;playing&gt;"
-  - ""
-  - "&eClick to browse category kits!"
-
-kits:
-  - "NoDebuff"
-  - "Debuff"
-  - "Gapple"
-
-# Optional Sub-Menu Layout Overrides:
-sub-menu:
-  title: "&lt;gradient:#FF1D54:#FF7B00&gt;PotPvP Queue&lt;/gradient&gt; &8| &7&lt;mode&gt;"
-  size: 54
-  border: RED_STAINED_GLASS_PANE
-  kit-slots:
-    - 10
-    - 11
-    - 12
-    - 13
-    - 14
-    - 15
-    - 16
-</code></pre>
-
-<h2>Tournament Configuration (<code>tournament.yml</code>)</h2>
-<p>Located at <code>plugins/ShyamDuels/tournament.yml</code>. Controls automated bracket tournaments, match timers, scheduler persistence across restarts, non-strict wave arena scheduling, custom spectator rules, and prize distributions.</p>
-
-<pre><span class="lang-badge">yaml</span><code># Master toggle (shipped default: false)
-enabled: false
-
-schedule:
-  enabled: true
-  interval: "24h"
-  initial-delay: "30m"
-  persist-schedule-across-restarts: true
-
-players:
-  minimum: 4
-  maximum: 16
-  require-even: true
-  odd-player-handling: "BYE" # "BYE", "WAIT", or "CANCEL"
-
-kit:
-  default-kit: "Nethpot"
-  random-kit: false
-  kit-pool:
-    - "axe"
-    - "crystal"
-    - "BuildUHC"
-
-match:
-  time-limit: "5m"
-  timeout-behavior: "DISQUALIFY_BOTH" # "DISQUALIFY_BOTH", "HIGHEST_HEALTH", "RANDOM_WINNER"
-  rounds: 1
-  round-system: "BEST_OF"
-  affect-elo: false
-  record-stats: false
-
-arenas:
-  reserve-before: "5m"
-  strict-mode: false
-  force-reserve: true
-  minimum-required: 1
-
-spectator:
-  enabled: true
-  auto-spectate-on-elimination: false
-  auto-spectate-waiting-players: false
-  notify-waiting-players: true
-
-rewards:
-  first-place:
-    enabled: true
-    title: "&lt;gradient:#37F699:#55FFFF&gt;&lt;bold&gt;CHAMPION!&lt;/bold&gt;&lt;/gradient&gt;"
-    subtitle: "&lt;gray&gt;You won the &lt;aqua&gt;%kit%&lt;/aqua&gt; tournament!&lt;/gray&gt;"
-    commands:
-      - "eco give %player% 10000"
-      - "give %player% diamond 10"
-</code></pre>
+<p>Set <code>enabled: false</code> to mute one sound.</p>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="advancements.html">

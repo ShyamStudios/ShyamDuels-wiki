@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
-    <a href="advancements.html" class="active">Advancements</a>
+    <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,7 +74,7 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Advancements</div>
 <h1>Advancements</h1>
-<p class="page-lead">Challenge and achievement system with 9 tabbed categories, 36 trigger types, tree-positioned GUIs, toasts, sounds, points, console rewards, and per-player progress stored in the database. Everything is defined in <code>advancement.yml</code>.</p>
+<p class="page-lead">Goals for players to complete, shown in tabs like vanilla advancements. Each one can give points, a toast, a sound and rewards. Everything is set in <code>advancement.yml</code>.</p>
 
 <h2>How Players Use It</h2>
 <ol class="steps">
@@ -81,7 +85,7 @@
 </ol>
 
 <h2>How To Make An Advancement</h2>
-<p>Work in <code>plugins/ShyamDuels/advancement.yml</code>. The file is versioned (<code>config-version: 2</code>) and missing keys are merged from the built-in defaults on load, so editing never wipes your entries.</p>
+<p>Edit <code>plugins/ShyamDuels/advancement.yml</code>. Updates add new keys and keep your own entries.</p>
 <ol class="steps">
   <li><strong>Decide the category.</strong> Use one of the 9 shipped categories or add your own block under <code>categories:</code> (see the category table below). Note its key, for example <code>DUELS</code>.</li>
   <li><strong>Add an entry</strong> under <code>advancements:</code> with a unique id, for example <code>my_first_win:</code>.</li>
@@ -94,7 +98,7 @@
   <li><strong>Reload and test:</strong> run <code>/advancements reload</code> (or <code>/shyamduels reload-advancements</code>), then <code>/advancements list</code> to confirm your id appears. Grant it to yourself with <code>/advancements grant &lt;player&gt; &lt;id&gt;</code> to preview the toast and rewards. Turn on <code>settings.debug: true</code> and reload if an entry does not show up; unknown trigger types log a warning and never complete.</li>
 </ol>
 
-<h2>Minimal Example (Copy And Edit)</h2>
+<h2>Example</h2>
 <pre><span class="lang-badge">yaml</span><code>advancements:
   my_bridge_debut:
     category: BRIDGE
@@ -116,7 +120,7 @@
         - "give %player% diamond 3"</code></pre>
 <p>Placeholders usable in messages, commands, and lore: <code>%player%</code>, <code>%uuid%</code>, <code>%advancement%</code>, <code>%advancement_id%</code>, <code>%category%</code>, <code>%difficulty%</code>, <code>%progress%</code>, <code>%required%</code>, <code>%percentage%</code>, <code>%rewards%</code>.</p>
 
-<h2>settings: (7 Keys)</h2>
+<h2>settings</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Key</th><th>Default</th><th>What It Does</th></tr></thead>
@@ -132,7 +136,7 @@
 </table>
 </div>
 
-<h2>defaults: (Global Fallbacks)</h2>
+<h2>defaults</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Key</th><th>Default</th><th>What It Does</th></tr></thead>
@@ -150,7 +154,7 @@
 </table>
 </div>
 
-<h2>categories: (9 Shipped Tabs)</h2>
+<h2>categories</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Key</th><th>What It Does</th></tr></thead>
@@ -166,7 +170,7 @@
 </div>
 <p>Shipped tabs and roots: <code>DUELS</code> (<code>duels_root</code>), <code>RANKED</code> (<code>ranked_root</code>), <code>BEDFIGHT</code> (<code>bedfight_root</code>), <code>BRIDGE</code> (<code>bridge_root</code>), <code>FFA</code> (<code>ffa_root</code>), <code>KITS</code> (<code>kits_root</code>), <code>PARTY</code> (<code>party_root</code>), <code>CHALLENGES</code> (<code>challenges_root</code>), <code>SECRETS</code> (<code>secrets_root</code>). Category keys are uppercased on load. An advancement whose category does not exist falls back to the first loaded category.</p>
 
-<h2>advancements: (Per-Entry Keys)</h2>
+<h2>Advancement Keys</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Key</th><th>What It Does</th></tr></thead>
@@ -189,14 +193,14 @@
     <tr><td><code>trigger.amount</code> (aliases <code>required_amount</code>, <code>amount</code>)</td><td>How many matching events are needed (minimum 1). Progress accumulates across matches.</td></tr>
     <tr><td><code>trigger.conditions</code> (alias <code>conditions</code>)</td><td>Map of extra requirements. See the condition table below. Supports <code>all:</code> / <code>any:</code> / <code>not:</code> groups and typed <code>type:</code> / <code>field:</code> / <code>value:</code> rules.</td></tr>
     <tr><td><code>progress.enabled</code></td><td>Default from <code>defaults.progress.enabled</code>. Shows the counter on multi-step advancements.</td></tr>
-    <tr><td><code>coords.x</code> / <code>coords.y</code> (aliases <code>x</code>, <code>y</code>)</td><td>Optional fixed tree position. When omitted, the layout generator places the node (leaf-span with parent centering, normalized at zero or above).</td></tr>
+    <tr><td><code>coords.x</code> / <code>coords.y</code> (aliases <code>x</code>, <code>y</code>)</td><td>Fixed place in the tree. Leave it out to place the node by itself.</td></tr>
     <tr><td><code>display.how_to_get</code> / <code>how_to_get.lines</code> / <code>how_to_get</code></td><td>Hint lines. <code>how_to_get.enabled: false</code> hides them for that entry.</td></tr>
     <tr><td><code>rewards.*</code> / <code>announcements.*</code></td><td>See the rewards table below. Per-entry <code>announcements.chat/toast/sound/broadcast</code> blocks override the global defaults.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Difficulty Tiers And Default Points</h2>
+<h2>Difficulty and Points</h2>
 <p>When <code>rewards.points</code> is omitted, the tier value is used.</p>
 <div class="table-wrap">
 <table>
@@ -213,7 +217,7 @@
 </table>
 </div>
 
-<h2>Trigger Types (All 36)</h2>
+<h2>Triggers</h2>
 <p><code>amount</code> counts matching events. Pair a counter trigger with a condition to scope it (for example <code>DUEL_WIN</code> plus <code>ranked: true</code>).</p>
 <div class="table-wrap">
 <table>
@@ -258,7 +262,7 @@
 </table>
 </div>
 
-<h2>Conditions (Every Key)</h2>
+<h2>Conditions</h2>
 <p>Conditions live under <code>trigger.conditions:</code> (or <code>conditions:</code>). Flat keys combine with AND. Use <code>all:</code>, <code>any:</code>, and <code>not:</code> lists for logic, and typed rules (<code>type:</code> plus <code>field:</code> plus <code>value:</code>) for full control. Any other key falls back to generic payload matching: booleans must equal, numbers must be greater than or equal, text must equal ignoring case.</p>
 <div class="table-wrap">
 <table>
@@ -309,7 +313,7 @@
 </table>
 </div>
 
-<h3>Logic Groups And Typed Rules</h3>
+<h3>Groups and Typed Rules</h3>
 <pre><span class="lang-badge">yaml</span><code>trigger:
   type: BOXING_COMBO
   amount: 20
@@ -329,7 +333,7 @@
       - kit: "bridge"</code></pre>
 <p>Typed rules use <code>type:</code> plus <code>field:</code> plus <code>value:</code>: <code>KIT_EQUALS</code> (kit name equals), <code>NUMERIC_GTE</code> (payload number greater than or equal), <code>NUMERIC_LTE</code> (payload number less than or equal), <code>BOOLEAN_IS</code> (payload flag equals), <code>STRING_EQUALS</code> (payload text equals ignoring case). Example: <code>{type: NUMERIC_GTE, field: elo, value: 2000}</code>.</p>
 
-<h2>rewards: (Every Key)</h2>
+<h2>Rewards</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Key</th><th>Default</th><th>What It Does</th></tr></thead>
@@ -347,7 +351,7 @@
 </table>
 </div>
 
-<h2>Admin Commands And Permissions</h2>
+<h2>Commands</h2>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Command</th><th>Permission</th><th>What It Does</th></tr></thead>
@@ -363,18 +367,17 @@
 </table>
 </div>
 
-<h2>Behind The Scenes</h2>
+<h2>Good to Know</h2>
 <ul>
-  <li><strong>Storage:</strong> progress lives in the <code>player_advancements</code> table (progression, completed flag, timestamp) with a 60-second completed-count cache. Join loads are async; gameplay triggers run on the main thread; saves go through a per-player ordered write queue.</li>
-  <li><strong>Events:</strong> completion fires <code>AdvancementGrantEvent</code> (player plus advancement, informational, not cancellable). See <a href="../api/events.html">Events Reference</a>.</li>
-  <li><strong>High-frequency guard:</strong> rapid triggers such as boxing combos are checked on a throttled path (every 5th event) to protect performance.</li>
-  <li><strong>Vanilla:</strong> the embedded advancement library renders tabs, nodes, progress bars, and toasts from its own SQLite file (<code>data/advancements.db</code>). <code>disable-vanilla-advancements</code> and <code>suppress-vanilla-in-arena</code> control vanilla behavior.</li>
-  <li><strong>Placeholders:</strong> <code>%shyamduels_advancements_completed%</code> and related <code>advancements_*</code> variables expose totals. See <a href="placeholders.html">PlaceholderAPI</a>.</li>
+  <li>Progress is saved in the database, in the <code>player_advancements</code> table.</li>
+  <li>When a player completes one, <code>AdvancementGrantEvent</code> fires. See <a href="../api/events.html">Events</a>.</li>
+  <li>Fast triggers like boxing combos are checked every 5th hit to save performance.</li>
+  <li><code>%shyamduels_advancements_completed%</code> shows how many a player has. See <a href="placeholders.html">Placeholders</a>.</li>
 </ul>
 
 <div class="alert alert-note">
   <div class="alert-title">Troubleshooting new advancements</div>
-  <p>Entry missing from the GUI: check <code>enabled: true</code>, a valid <code>category</code>, and run <code>/advancements reload</code> with <code>settings.debug: true</code>. Advancement never completes: the trigger name is probably misspelled (it becomes <code>CUSTOM</code> and logs a warning). Progress not counting: the condition is too strict (for example a wrong kit name). Tree looks wrong: set explicit <code>coords.x</code> / <code>coords.y</code> or fix the <code>parent</code> chain and the category <code>root</code>.</p>
+  <p><strong>Not in the menu:</strong> check <code>enabled: true</code> and the <code>category</code>, then run <code>/advancements reload</code> with <code>settings.debug: true</code>. <strong>Never completes:</strong> the trigger name is likely wrong. It becomes <code>CUSTOM</code> and the console warns. <strong>Progress does not count:</strong> a condition is too strict, for example a wrong kit name. <strong>Tree looks wrong:</strong> fix the <code>parent</code> chain or set <code>coords.x</code> and <code>coords.y</code>.</p>
 </div>
 
 <div class="page-navigation">

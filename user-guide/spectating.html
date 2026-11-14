@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Spectating: ShyamDuels</title>
+<link rel="stylesheet" href="../assets/style.css"/>
+</head>
+<body>
+<nav class="topnav">
+  <a class="logo-container" href="../index.html">
+    <img src="../shyam.webp" alt="ShyamDuels Logo" class="logo-img"/>
+    <span class="logo-text">ShyamDuels</span>
+  </a>
+  <span class="divider">/</span>
+  <div class="nav-links">
+    <a href="../index.html">Home</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
+    <a href="../api/overview.html">Developer API</a>
+  </div>
+  <span class="spacer"></span>
+  <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037 12.9 12.9 0 0 0-.608 1.25 18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+    Discord
+  </a>
+  <button class="hamburger" id="hamburger" aria-label="Toggle sidebar">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+  </button>
+</nav>
+<div id="overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">User Guide</span>
+    <a href="getting-started.html">Getting Started</a>
+    <a href="commands.html">Commands</a>
+    <a href="permissions.html">Permissions</a>
+    <a href="arena-setup.html">Arena Setup</a>
+    <a href="arena-instances.html">Arena Instances</a>
+    <a href="gate-setup.html">Gate Setup</a>
+    <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
+    <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
+    <a href="party-system.html">Party System</a>
+    <a href="ffa.html">FFA Mode</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
+    <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
+    <a href="match-history.html">Match History</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
+    <a href="settings.html">Player Settings</a>
+    <a href="practice-features.html">Practice Features</a>
+    <a href="country.html">Country Flags</a>
+    <a href="advancements.html">Advancements</a>
+    <a href="configuration.html">Configuration Files</a>
+    <a href="world-isolation.html">World Isolation</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
+    <a href="troubleshooting.html">Troubleshooting</a>
+  </div>
+  <div class="sidebar-group">
+    <span class="sidebar-group-label">Developer API</span>
+    <a href="../api/overview.html">Overview &amp; Setup</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
+    <a href="../api/models.html">Data Models</a>
+    <a href="../api/examples.html">Code Examples</a>
+  </div>
+</aside>
+<main class="content">
+
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Spectating</div>
+<h1>Spectating</h1>
+<p class="page-lead">Watch live duels and FFA fights. Spectators get an automatic camera that follows the fight, and they can follow a player so they join every match that player starts.</p>
+
+<h2 id="commands">Commands</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td><code>/spectate</code></td><td>Opens the live matches menu. Aliases: <code>/spec</code>, <code>/watch</code>.</td></tr>
+    <tr><td><code>/spectate &lt;player&gt;</code></td><td>Follows the player. If they are in a match, you start watching it now. If not, you join their next match when it starts. Run it again to stop following.</td></tr>
+    <tr><td><code>/spectate leave</code></td><td>Stops spectating and following, and sends you back to the lobby. Alias: <code>/spectate exit</code>.</td></tr>
+    <tr><td><code>/spectatorleave</code></td><td>Same as <code>/spectate leave</code>. Alias: <code>/spectateleave</code>.</td></tr>
+    <tr><td><code>/spawn</code></td><td>Also stops spectating and following.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Spectating can be turned off for the whole server with <code>modules.spectate: false</code> in <code>config.yml</code>. While spectating, players can only use the commands in <code>command-restrictions.allowed</code>.</p>
+
+<h2 id="menu">Live Matches Menu</h2>
+<p><code>/spectate</code> without a name opens a menu with every running match. The filter button switches between all matches and matches of your friends. The layout, icons and text are in <code>menus/spectate.yml</code>.</p>
+
+<h2 id="camera">Automatic Camera</h2>
+<p>When you watch a match, your view is attached to a camera that follows the player you watch and turns to keep their opponent in view. The camera moves smoothly and goes over walls when a wall would block the view.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Double jump (press jump twice)</td><td>Switches to the next player in the match.</td></tr>
+    <tr><td>Sneak</td><td>Leaves the camera so you can fly around freely.</td></tr>
+    <tr><td>Stay still for a few seconds</td><td>The automatic camera comes back (<code>idle-resume-seconds</code>).</td></tr>
+  </tbody>
+</table>
+</div>
+<p>When the player you watch is eliminated, the camera moves to another player who is still alive. Bedrock players keep the normal spectator view.</p>
+<pre><code>spectate:
+  camera:
+    enabled: true
+    distance: 4.0             # blocks behind the watched player
+    height: 1.5               # blocks above the watched player
+    smoothing: 0.25           # 0.05 to 1.0, lower is smoother, higher reacts faster
+    idle-resume-seconds: 5    # seconds without moving before the free camera goes back to auto</code></pre>
+
+<h2 id="follow">Following a Player</h2>
+<p><code>/spectate &lt;player&gt;</code> follows that player. You are moved into each match they start, including FFA. This also works when the player is in the lobby: you get a message, and you join their match as soon as it starts.</p>
+<p>You stop following when you:</p>
+<ul>
+  <li>run <code>/spectate &lt;player&gt;</code> again,</li>
+  <li>run <code>/spectate leave</code>, <code>/spectatorleave</code> or <code>/spawn</code>,</li>
+  <li>hold sneak for <code>unfollow-sneak-seconds</code> while spectating.</li>
+</ul>
+<pre><code>spectate:
+  follow:
+    enabled: true
+    unfollow-sneak-seconds: 3   # 0 turns the sneak hold off</code></pre>
+
+<h2 id="messages">Messages</h2>
+<p>All spectator texts are in <code>lang/messages.yml</code> under <code>spectate:</code>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Key</th><th>When it shows</th></tr></thead>
+  <tbody>
+    <tr><td><code>spectate.joined</code></td><td>You start watching a match.</td></tr>
+    <tr><td><code>spectate.actionbar-camera</code></td><td>Action bar while the automatic camera is on.</td></tr>
+    <tr><td><code>spectate.actionbar-free</code></td><td>Action bar while you use the free camera.</td></tr>
+    <tr><td><code>spectate.actionbar</code></td><td>Action bar when the camera is turned off in the config.</td></tr>
+    <tr><td><code>spectate.following</code></td><td>You start following a player.</td></tr>
+    <tr><td><code>spectate.unfollowed</code></td><td>You stop following a player.</td></tr>
+    <tr><td><code>spectate.match-ended</code></td><td>The match you watch has ended.</td></tr>
+    <tr><td><code>spectate.boundary</code></td><td>You try to leave the arena while spectating.</td></tr>
+    <tr><td><code>spectate.left</code></td><td>You stop spectating.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="notes">Good to Know</h2>
+<ul>
+  <li>Spectators see the arena world border and the health indicator of the duel they watch.</li>
+  <li>Spectators cannot leave the arena area.</li>
+  <li>Spectators who quit are cleaned up, and they join normally next time.</li>
+</ul>
+
+<div class="page-navigation">
+  <a class="page-nav-link prev" href="ffa.html">
+    <span class="page-nav-label">Previous Page</span>
+    <span class="page-nav-title">FFA Mode</span>
+  </a>
+  <a class="page-nav-link next" href="match-effects.html">
+    <span class="page-nav-label">Next Page</span>
+    <span class="page-nav-title">Match Effects</span>
+  </a>
+</div>
+
+</main>
+</div>
+<script src="../assets/nav.js"></script>
+</body>
+</html>

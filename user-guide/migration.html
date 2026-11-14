@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Migration Guide: ShyamDuels</title>
+<title>Updating &amp; Migration: ShyamDuels</title>
 <link rel="stylesheet" href="../assets/style.css"/>
 </head>
 <body>
@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,131 +33,122 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html" class="active">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
 
-<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Migration Guide</div>
-<h1>Upgrades &amp; Migration</h1>
-<p class="page-lead">Update an existing ShyamDuels server without replacing your configuration, or import supported data from another practice setup.</p>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Updating &amp; Migration</div>
+<h1>Updating &amp; Migration</h1>
+<p class="page-lead">Update ShyamDuels without losing your settings, and see what each update adds. Also import data from StrikePractice.</p>
 
-<h2 id="existing-shyamduels">Updating an Existing ShyamDuels Server</h2>
+<h2 id="existing-shyamduels">Updating ShyamDuels</h2>
 <ol class="steps">
-  <li>Stop the server and back up <code>plugins/ShyamDuels/</code>, the configured databases, and relevant worlds. Back up external MySQL separately when used.</li>
-  <li>Replace only the plugin JAR, avoiding duplicate old JARs in <code>plugins/</code>. Keep your data and edited YAML files.</li>
-  <li>Start normally. The versioned config updater creates <code>.bak</code> copies before migrations and fills missing managed fields; existing explicit choices are preserved. An automatic config backup is not a substitute for a full server/database backup.</li>
-  <li>Read migration/startup warnings and test a duel, return, kit editor, and any enabled optional features before opening broadly.</li>
+  <li>Stop the server. Back up <code>plugins/ShyamDuels/</code>, your MySQL database (if you use one) and your arena worlds.</li>
+  <li>Replace the old jar with the new one. Make sure only one ShyamDuels jar is in <code>plugins/</code>.</li>
+  <li>Start the server. The plugin makes <code>.bak</code> copies of your files, then adds the new settings. Your own values are kept.</li>
+  <li>Read the console for warnings. Test a duel, the kit editor and the features you use.</li>
 </ol>
-<p>Do not delete configs or manually raise <code>config-version</code> to force an update. Invalid or newer-than-supported versions need investigation, not a forced rewrite. Do not use the server-wide <code>/reload</code> to install a JAR.</p>
+<div class="alert alert-warning">
+  <div class="alert-title">Do not</div>
+  Do not change <code>config-version</code> by hand, do not delete your config to "update" it, and do not use <code>/reload</code>.
+</div>
+
+<h2 id="what-changes">What Updates Turn On or Off</h2>
+<p>New features are often <strong>off</strong> on servers that update, so your server looks the same as before. New installs get the bundled values. Turn a feature on in <code>config.yml</code> when you want it.</p>
 <div class="table-wrap"><table>
-  <thead><tr><th>Recent feature</th><th>Upgrade behaviour</th></tr></thead>
+  <thead><tr><th>Config version</th><th>Added</th><th>Updated servers get</th></tr></thead>
   <tbody>
-    <tr><td><a href="arena-instances.html">Arena instances / auto-expansion</a></td><td>Main config 22, messages 15: both new switches off, template list empty. Existing world/cloning settings stay unchanged. Explicit activation and restart required.</td></tr>
-    <tr><td><a href="world-isolation.html">World isolation</a></td><td>Off by default. Restart when changing enabled mode; not an inventory migration or survival inventory store.</td></tr>
-    <tr><td><a href="configuration.html#combat-death-drops">Combat loot</a></td><td>Missing FFA/duel switches inherit the inverse of the legacy <code>anti-death-drops</code> choice. Existing explicit switches are preserved. New default lifetime is 30 seconds for owned death loot.</td></tr>
-    <tr><td><a href="arena-setup.html#border-shrinking">Shrink warning sounds</a></td><td>Off by default; existing border timing, damage, and kit choices are unchanged.</td></tr>
-    <tr><td><a href="practice-features.html#xp-round-animation">XP round animation</a></td><td>Off by default; never extends a configured round/match pause.</td></tr>
-    <tr><td><a href="tiers.html">Tiers</a></td><td>New <code>tiers.yml</code> with <code>enabled: false</code>. Nothing changes for players until you enable it; Elo, divisions and stats are never touched. Tier data goes into the new <code>tier_profiles</code> table.</td></tr>
-    <tr><td><a href="match-history.html">Match history</a></td><td>Main config 23 adds <code>match-history</code> (on, 30 days, inventories saved). Matches are recorded from the first duel after the update; older matches are not available.</td></tr>
-    <tr><td><a href="configuration.html#pause-links">Pause menu links</a></td><td>Main config 23 adds <code>pause-links</code>, enabled for new and upgraded servers. Set <code>enabled: false</code> to hide them.</td></tr>
-    <tr><td><a href="menus.html#menu-texts">Menu texts</a></td><td>New <code>dialog-menus/menu-texts.yml</code> is created on start with today's wording for the older dialogs. Messages 16 adds the advancement, kit info and set-Elo command texts; config 23 adds <code>duels.round.match-point</code>.</td></tr>
-    <tr><td><a href="configuration.html#portals">Portals</a></td><td>Main config 23 adds <code>portals</code> with all three blocks on: portal use stops for players in ShyamDuels lobby and arena worlds. Other worlds are unchanged. Set a value to false to allow that portal again.</td></tr>
-    <tr><td><a href="configuration.html#queue-types">Queue types</a></td><td>Main config 23 adds <code>queue.types</code> with ranked and unranked both on, so queues work as before.</td></tr>
-    <tr><td><a href="placeholders.html#leaderboards">Placeholders</a></td><td>Main config 23 adds the new keys to the existing <code>placeholders</code> section (leaderboard size and refresh, empty and none texts, form letters). <code>health-merged</code> is kept as it is.</td></tr>
-    <tr><td><a href="configuration.html">Own nametag</a></td><td><code>tab/display.yml</code> version 3 adds <code>nametags.self-visible: false</code>. Nothing changes until you turn it on.</td></tr>
-    <tr><td><a href="menus.html">Dialog menus</a></td><td>Messages 16 adds tier, queue and match history texts without replacing your edits. New <code>dialog-menus/*.yml</code> files are created; missing keys in older files use the built-in defaults.</td></tr>
-    <tr><td><a href="practice-features.html#queue-win-streaks">Queue streak lore</a></td><td>Menu version 9 adds default-off lore fields without replacing existing names/slots/lore. Separate counters start at zero; existing combined stats remain.</td></tr>
+    <tr><td>22</td><td><a href="arena-instances.html">Arena instances</a></td><td>Off, no templates</td></tr>
+    <tr><td>23</td><td><a href="match-history.html">Match history</a>, <a href="configuration.html#pause-links">pause links</a>, <a href="configuration.html#portals">portal blocking</a>, <a href="configuration.html#queue-types">queue types</a>, match point title</td><td>On</td></tr>
+    <tr><td>24</td><td>Queue rounds, progress tier placeholder format</td><td>Kit rounds used</td></tr>
+    <tr><td>25</td><td>FFA reset messages, ranked only queue, <code>round-countdown</code>, <code>allow-infinite-height</code>, border damage per step</td><td>Reset messages on, damage per step 0</td></tr>
+    <tr><td>26</td><td>Elimination fly mode</td><td>On</td></tr>
+    <tr><td>27</td><td><a href="bans-matchmaking.html">Duel bans</a>, <a href="bans-matchmaking.html#matchmaking-filters">matchmaking filters</a></td><td>Bans on, filters off</td></tr>
+    <tr><td>28</td><td>Death animation, round launch</td><td>Off</td></tr>
+    <tr><td>29</td><td>Health indicator, start elevator</td><td>Off</td></tr>
+    <tr><td>30</td><td><a href="country.html#hiding">Flag hiding</a></td><td><code>everyone</code> (new installs: <code>small-countries</code>)</td></tr>
+    <tr><td>31</td><td>Saturation action bar</td><td>Off</td></tr>
+    <tr><td>32</td><td>Join message filter</td><td>Off</td></tr>
+    <tr><td>33</td><td><a href="match-rules.html#custom-kit-rules">Custom kit rules</a></td><td>All rules off</td></tr>
+    <tr><td>34</td><td><a href="match-rules.html#duel-settings">/duel match settings</a></td><td>Off</td></tr>
+    <tr><td>35</td><td>Small caps switches</td><td>Off</td></tr>
+    <tr><td>36</td><td>Inventory resync</td><td>On</td></tr>
+    <tr><td>37</td><td>FIGHT title on early start</td><td>On</td></tr>
+    <tr><td>38</td><td>Win flight</td><td>Off</td></tr>
+    <tr><td>39</td><td><a href="spectating.html">Spectator camera and follow</a></td><td>On</td></tr>
   </tbody>
 </table></div>
+<p>The match effects (death animation, round launch, health indicator, start elevator, saturation bar, win flight) are explained on <a href="match-effects.html">Match Effects</a>. <code>lang/messages.yml</code> is updated the same way (now version 28): new messages are added and your edits are kept.</p>
+
+<h3 id="menus-after-update">Menus after an update</h3>
+<p>Menu files get new buttons, but new buttons may have no slot in your old layout. For example the Effects, Matchmaking and Join Messages buttons in <code>menus/player-settings.yml</code>, and the custom kit rule buttons in <code>menus/customkits-settings.yml</code>. Give them a free <code>slot</code> to show them. Dialog menus show them without changes.</p>
 
 <h2 id="strikepractice-import">Importing from StrikePractice</h2>
-
-<h2>Before You Migrate</h2>
 <ol class="steps">
-  <li>Back up your StrikePractice plugin folder and ShyamDuels <code>plugins/ShyamDuels/</code> folder.</li>
-  <li>Install ShyamDuels on a test server first if possible.</li>
-  <li>Ensure FAWE is installed and arena worlds are accessible.</li>
-  <li>Stop the server or ensure no players are in active matches during import.</li>
+  <li>Back up both plugin folders. Try it on a test server first.</li>
+  <li>Put your StrikePractice <code>kits.yml</code>, <code>arenas.yml</code> and <code>config.yml</code> in <code>plugins/ShyamDuels/migrator/StrikePractice/</code>. If StrikePractice is still installed, its folder is used.</li>
+  <li>For ShyamStrikeCore gates, put <code>door-animation.yml</code> in <code>plugins/ShyamDuels/migrator/ShyamStrikeCore/</code>.</li>
+  <li>Make sure no matches are running, then run <code>/sd migrate strikepractice</code>.</li>
 </ol>
 
-<h2>Migration Command</h2>
-<pre><code>/shyamduels migrate strikepractice</code></pre>
-<p>Permission: <code>shyamduels.admin</code>. The migrator reads its source from
-<code>plugins/ShyamDuels/migrator/StrikePractice/</code> (drop your StrikePractice <code>kits.yml</code>,
-<code>arenas.yml</code>, and <code>config.yml</code> there), or falls back to an installed
-StrikePractice plugin's own data folder. ShyamStrikeCore's <code>door-animation.yml</code> is read from
-<code>plugins/ShyamDuels/migrator/ShyamStrikeCore/</code>.</p>
-
-<h2>What Gets Imported</h2>
+<h3 id="imported">What is imported</h3>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Data</th><th>Details</th></tr></thead>
   <tbody>
-    <tr><td><strong>Kits</strong></td><td>Inventory, armor, effects, icons, build whitelists, match-start potion flags.</td></tr>
-    <tr><td><strong>Arenas</strong></td><td>Corners, spawns, center, build mode, FFA flag, linked kits, world name.</td></tr>
-    <tr><td><strong>Gates</strong></td><td>Complex door gate regions copied into <code>data/complex-door-data/</code>.</td></tr>
-    <tr><td><strong>Schematics</strong></td><td>Re-saved per arena via FAWE (<code>FaweUtils.saveSchematic(arena)</code>) - not a raw file copy.</td></tr>
-    <tr><td><strong>FFA config</strong></td><td><code>ffa-reset-delay</code> (minutes) × 60 → <code>ffa.reset-interval-seconds</code>; <code>ffa-countdown</code> 0 → <code>ffa.skip-countdown: true</code>, else <code>ffa.countdown-seconds: [n..1]</code>; FFA kit names inferred by stripping a trailing <code>ffa</code>; <code>build=true</code> with empty whitelist → <code>OAK_PLANKS</code>.</td></tr>
-    <tr><td><strong>Gate sources</strong></td><td>Tri-path: bundled <code>complex-door-data</code> → live folder → <code>data/</code>; worlds must contain <code>level.dat</code> (Multiverse <code>worlds</code> searched). Gate/door keys: <code>door-animation.enabled/animation_ticks/fence_material/delay_seconds/gate.*</code>.</td></tr>
-    <tr><td><strong>GUI order</strong></td><td>Kit/arena menu order written to <code>data/order.yml</code>.</td></tr>
+    <tr><td>Kits</td><td>Items, armor, effects, icons, block lists, match start potions.</td></tr>
+    <tr><td>Arenas</td><td>Corners, spawns, center, build mode, FFA, kits, world.</td></tr>
+    <tr><td>Gates</td><td>Gate areas, saved to <code>data/complex-door-data/</code>.</td></tr>
+    <tr><td>Schematics</td><td>Saved again for each arena with FAWE.</td></tr>
+    <tr><td>FFA settings</td><td>Reset time and countdown.</td></tr>
+    <tr><td>Menu order</td><td>Saved to <code>data/order.yml</code>.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>After Migration</h2>
+<h3 id="after-import">After importing</h3>
 <ol class="steps">
-  <li>Run <code>/arena list</code> and <code>/kit list</code> to verify imports.</li>
-  <li>Run <code>/shyamduels gate list</code> if you used StrikePractice gates.</li>
-  <li>Check build mode pairs: set matching <code>/arena build</code> and <code>/kit build</code> values (<a href="arena-setup.html#build-mode">Build Mode</a>).</li>
-  <li>Teleport to each arena and confirm corners/spawns align with the physical build.</li>
-  <li>Run a test queue match and FFA join on imported maps.</li>
-  <li>Reload configs if you edited YAML manually: use the matching <code>/shyamduels reload-*</code> command (e.g. <code>reload-config</code>, <code>reload-gui</code>, <code>reload-messages</code>).</li>
+  <li>Check <code>/arena list</code>, <code>/kit list</code> and <code>/sd gate list</code>.</li>
+  <li>Make sure build kits and build arenas match (<a href="arena-setup.html#build-mode">Build Arenas</a>).</li>
+  <li>Teleport to each arena and check the corners and spawns.</li>
+  <li>Play a test queue match and an FFA.</li>
+  <li>Read the console for skipped items and fix them by hand.</li>
 </ol>
-
-<div class="alert alert-warning">
-  <div class="alert-title">Arena cloning</div>
-  If you enable <code>arenas.cloning</code> after migration, build templates only in the base <code>Arenas</code> world, not in clone worlds. See <a href="arena-setup.html#arena-cloning">Arena Cloning</a>.
-</div>
-
-<h2>Manual Cleanup</h2>
-<p>The migrator logs warnings for skipped or partial imports. Common follow-up tasks:</p>
-<ul>
-  <li>Re-save arena corners if schematic paths differ between plugins.</li>
-  <li>Re-link kits with <code>/arena addkit</code> if a kit name changed during import.</li>
-  <li>Reconfigure FFA display names/icons with <code>/arena setdisplayname</code> and <code>/arena seticon</code>.</li>
-  <li>Verify gate eject points with a test duel (<a href="gate-setup.html">Gate Setup</a>).</li>
-</ul>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="world-isolation.html">
@@ -166,7 +157,7 @@ StrikePractice plugin's own data folder. ShyamStrikeCore's <code>door-animation.
   </a>
   <a class="page-nav-link next" href="placeholders.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">PlaceholderAPI</span>
+    <span class="page-nav-title">Placeholders</span>
   </a>
 </div>
 

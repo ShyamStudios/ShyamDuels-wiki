@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>API Overview: ShyamDuels</title>
+<title>Developer API Overview: ShyamDuels</title>
 <link rel="stylesheet" href="../assets/style.css"/>
 </head>
 <body>
@@ -16,7 +16,7 @@
   <div class="nav-links">
     <a href="../index.html">Home</a>
     <a href="../user-guide/getting-started.html">User Guide</a>
-    <a href="overview.html" class="active">Developer API</a>
+    <a href="../api/overview.html" class="active">Developer API</a>
   </div>
   <span class="spacer"></span>
   <a class="discord-btn" href="https://discord.gg/sMdsvZFqnX" target="_blank" rel="noopener">
@@ -33,44 +33,48 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="../user-guide/getting-started.html">Getting Started</a>
-    <a href="../user-guide/commands.html">Commands Reference</a>
+    <a href="../user-guide/commands.html">Commands</a>
     <a href="../user-guide/permissions.html">Permissions</a>
     <a href="../user-guide/arena-setup.html">Arena Setup</a>
     <a href="../user-guide/arena-instances.html">Arena Instances</a>
     <a href="../user-guide/gate-setup.html">Gate Setup</a>
     <a href="../user-guide/kit-setup.html">Kit Setup</a>
+    <a href="../user-guide/match-rules.html">Match Rules &amp; Limits</a>
     <a href="../user-guide/kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="../user-guide/tournaments.html">Tournament System</a>
     <a href="../user-guide/party-system.html">Party System</a>
     <a href="../user-guide/ffa.html">FFA Mode</a>
-    <a href="../user-guide/elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="../user-guide/spectating.html">Spectating</a>
+    <a href="../user-guide/match-effects.html">Match Effects</a>
+    <a href="../user-guide/tournaments.html">Tournaments</a>
+    <a href="../user-guide/elo-ranks.html">Elo &amp; Ranks</a>
     <a href="../user-guide/tiers.html">Tiers</a>
+    <a href="../user-guide/bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="../user-guide/match-history.html">Match History</a>
-    <a href="../user-guide/menus.html">Dialog Menus</a>
+    <a href="../user-guide/menus.html">Menus &amp; Dialogs</a>
     <a href="../user-guide/settings.html">Player Settings</a>
     <a href="../user-guide/practice-features.html">Practice Features</a>
     <a href="../user-guide/country.html">Country Flags</a>
     <a href="../user-guide/advancements.html">Advancements</a>
     <a href="../user-guide/configuration.html">Configuration Files</a>
     <a href="../user-guide/world-isolation.html">World Isolation</a>
-    <a href="../user-guide/migration.html">Migration Guide</a>
-    <a href="../user-guide/placeholders.html">PlaceholderAPI</a>
+    <a href="../user-guide/migration.html">Updating &amp; Migration</a>
+    <a href="../user-guide/placeholders.html">Placeholders</a>
     <a href="../user-guide/troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
-    <a href="overview.html" class="active">Overview &amp; Setup</a>
-    <a href="services.html">Services Reference</a>
-    <a href="events.html">Events Reference</a>
+    <a href="overview.html">Overview &amp; Setup</a>
+    <a href="services.html">Services</a>
+    <a href="events.html">Events</a>
     <a href="models.html">Data Models</a>
     <a href="examples.html">Code Examples</a>
   </div>
 </aside>
 <main class="content">
 
-<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span>Developer API<span>›</span>Overview &amp; Setup</div>
+<div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="overview.html">Developer API</a><span>›</span>Developer API Overview</div>
 <h1>Developer API Overview</h1>
-<p class="page-lead">Hook into the ShyamDuels API to fetch stats, listen to match events, manage queues, and start custom duels.</p>
+<p class="page-lead">Use the ShyamDuels API from your own plugin: read stats, listen to match events, manage queues and start duels.</p>
 
 <h2>Maven Integration</h2>
 <p>Build <code>shyamduels-2.0-api.jar</code> with <code>./gradlew apiJar</code> and compile against that small public artifact. Never shade or bundle it inside an add-on; ShyamDuels supplies the API classes at runtime.</p>
@@ -89,8 +93,8 @@
     &lt;scope&gt;provided&lt;/scope&gt;
 &lt;/dependency&gt;</code></pre>
 
-<h2>Declaring Soft-Dependencies</h2>
-<p>To ensure that your plugin enables after ShyamDuels on server startup, declare it in your <code>plugin.yml</code> configuration:</p>
+<h2>plugin.yml</h2>
+<p>Add ShyamDuels to <code>depend</code> so your plugin starts after it:</p>
 <pre><span class="lang-badge">yaml</span><code>name: MyIntegrationPlugin
 version: 1.0
 main: com.myname.integration.IntegrationPlugin
@@ -150,7 +154,7 @@ public class IntegrationPlugin extends JavaPlugin {
     <tr><td><code>ffa()</code></td><td>FFAService</td><td>Free-for-all arenas</td></tr>
     <tr><td><code>spectators()</code></td><td>SpectatorService</td><td>Match spectating</td></tr>
     <tr><td><code>rematch()</code></td><td>RematchService</td><td>Post-duel rematch offers</td></tr>
-    <tr><td><code>stats()</code></td><td>StatsService</td><td>Player statistics and ELO</td></tr>
+    <tr><td><code>stats()</code></td><td>StatsService</td><td>Player statistics and Elo</td></tr>
     <tr><td><code>settings()</code></td><td>SettingsService</td><td>Per-player preferences</td></tr>
     <tr><td><code>tab()</code></td><td>TabService</td><td>Tab list management</td></tr>
     <tr><td><code>scoreboard()</code></td><td>ScoreboardService</td><td>Scoreboard display</td></tr>
@@ -171,13 +175,9 @@ public class IntegrationPlugin extends JavaPlugin {
 <p>Services marked <strong>Optional</strong> return <code>Optional.empty()</code> when their module is disabled in <code>config.yml</code>.</p>
 
 <div class="page-navigation">
-  <a class="page-nav-link prev" href="../user-guide/troubleshooting.html">
-    <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Troubleshooting Guide</span>
-  </a>
   <a class="page-nav-link next" href="services.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Services Reference</span>
+    <span class="page-nav-title">Services</span>
   </a>
 </div>
 

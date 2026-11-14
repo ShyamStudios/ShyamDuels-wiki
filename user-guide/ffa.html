@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
-    <a href="ffa.html" class="active">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="ffa.html">FFA Mode</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,186 +74,85 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>FFA Mode</div>
 <h1>FFA Mode</h1>
-<p class="page-lead">Non-stop Free-For-All PvP arenas where any number of players fight simultaneously and maps automatically reset on active timers.</p>
+<p class="page-lead">Free for all arenas where any number of players fight at the same time. Players join and leave when they want.</p>
 
-<h2>Setup Steps</h2>
+<h2 id="setup">Set Up an FFA Arena</h2>
 <ol class="steps">
-  <li>Register a normal arena, outline its boundaries, specify spawn points, and link a kit template (see <a href="arena-setup.html">Arena Setup</a>
-    <a href="gate-setup.html">Gate Setup</a>).</li>
-  <li>Toggle FFA mode: <code>/arena ffa MyFFA true</code>.</li>
-  <li>Set the GUI display attributes:
-    <pre><code>/arena setdisplayname MyFFA &lt;yellow&gt;NoDebuff FFA Arena&lt;/yellow&gt;
-/arena seticon MyFFA # Hold the icon item in your hand first</code></pre>
+  <li>Make a normal arena with corners, <code>spawn1</code> and at least one kit. See <a href="arena-setup.html">Arena Setup</a>.</li>
+  <li>Make it FFA: <code>/arena ffa MyFFA true</code></li>
+  <li>Optional: add more spawn points with <code>/arena addffaspawn MyFFA</code>. Players get a random one.</li>
+  <li>Set the name and icon for the menu:
+<pre><code>/arena setdisplayname MyFFA &lt;yellow&gt;NoDebuff FFA
+/arena seticon MyFFA    # hold the icon item first</code></pre>
   </li>
 </ol>
-<p>The arena now displays in the <code>/ffa</code> GUI and will auto-reset at the configured interval.</p>
+<p>The arena now shows in <code>/ffa</code>.</p>
 
-<h2>Player Walk-Through</h2>
+<h2 id="kits">One Arena, Many Kits</h2>
+<p>Link more than one kit to an FFA arena with <code>/arena addkit</code>. When a player clicks that arena in <code>/ffa</code>, a kit menu opens first. Players can also pick the kit in the command:</p>
+<pre><code>/ffa join MyFFA Sword</code></pre>
+<p>The player keeps the chosen kit until they leave, also after a respawn. In dialog mode the texts are <code>multiple-kits</code> and <code>kit-select-*</code> in <code>dialog-menus/ffa.yml</code>.</p>
+
+<h2 id="play">How Players Play</h2>
 <ol class="steps">
-  <li>Player executes the <code>/ffa</code> command, opening a list of active arenas showing real-time player counts. In dialog mode each arena row shows its icon, kit and reset timer, and hovering lists the players inside.</li>
-  <li>Clicking an arena selects a spawn location (randomly selects from defined spawns, falling back to <code>spawn1</code>).</li>
-  <li>The player is teleported to the arena.</li>
-  <li>A countdown runs, restricting movement and damage. By default <code>ffa.use-match-start-options: true</code>, so the countdown uses <code>match-start.countdown-seconds</code>; set <code>ffa.use-match-start-options: false</code> to use <code>ffa.countdown-seconds</code> instead. Set <code>ffa.skip-countdown: true</code> to skip it entirely.</li>
-  <li>The countdown concludes, applying the kit items and enabling combat.</li>
-  <li>On death: the player returns to the lobby and can rejoin the FFA using <code>/ffa</code>, unless <code>ffa.dead-rejoin</code> is enabled.</li>
-  <li>To leave voluntarily: execute <code>/leavefight</code>.</li>
+  <li>Run <code>/ffa</code> and pick an arena. The menu shows how many players are fighting. In dialog mode, hover an arena to see the players, the kit and the reset timer.</li>
+  <li>The player is teleported to a spawn point.</li>
+  <li>A short countdown runs. Then the kit is given and the fight starts.</li>
+  <li>After a death, the player goes back to the lobby, or stays in the arena when <code>dead-rejoin</code> is on.</li>
+  <li>To leave, use <code>/ffa leave</code> or <code>/leavefight</code>.</li>
 </ol>
+<p>The kit's <a href="kit-setup.html#match-start-potions">match start potions</a> also work in FFA.</p>
 
-<h2>FFA Player States</h2>
-<p>Internally, players in the FFA manager transition through these state flows:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>State Value</th>
-      <th>Meaning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>NONE</code></td>
-      <td>The player is not in an FFA arena (free to queue or join duels).</td>
-    </tr>
-    <tr>
-      <td><code>FFA_STARTING</code></td>
-      <td>The player is teleported into the arena, waiting for the countdown timer to finish.</td>
-    </tr>
-    <tr>
-      <td><code>IN_FFA</code></td>
-      <td>Active state: the player can receive damage and fight.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h2>Auto-Reset System</h2>
-<p>To clear building debris, water/lava placements, and restore chests, <strong>build-enabled</strong> FFA arenas run an auto-reset cycle. Non-build FFA arenas only reset on server startup (no block changes to undo). When the reset timer fires:</p>
-<ol>
-  <li>Staff with <code>shyamduels.admin</code> receive the <code>ffa.arena-resetting</code> warning broadcast (not all players in the arena).</li>
-  <li>Players are temporarily teleported to safe positions and their kits are refreshed.</li>
-  <li>FAWE pastes the schematic back to restore the arena.</li>
-  <li>The reset timer is restarted.</li>
-</ol>
-<p>Customize the reset cycle inside <code>config.yml</code>:</p>
-<pre><span class="lang-badge">yaml</span><code>ffa:
-  reset-interval-seconds: 1800  # 30 Minutes (default)
-  dead-rejoin: false            # Respawn in the same FFA after death
-  skip-countdown: false         # Skip the join countdown entirely
-  use-match-start-options: true # true = use match-start.countdown-seconds; false = use ffa.countdown-seconds
+<h2 id="config">Settings</h2>
+<pre><code>ffa:
+  reset-interval-seconds: 1800   # reset build FFA arenas every 30 minutes
+  use-match-start-options: true  # true = countdown from match-start.countdown-seconds
+  skip-countdown: false          # true = no countdown
   countdown-seconds: [5, 4, 3, 2, 1]
+  dead-rejoin: false             # true = come back in the arena after a death
   random-spawn:
-    enabled: false
+    enabled: false               # random safe spot in the arena
     max-attempts: 40</code></pre>
-<p>When <code>dead-rejoin</code> is enabled, a player who dies is restored at a valid FFA spawn with their kit instead of being sent to the lobby. Random spawn checks are used first when enabled, then the arena's configured FFA spawns, and finally <code>spawn1</code>.</p>
-<p>Admins can trigger a manual reset at any time using:</p>
-<pre><code>/arena reset MyFFA</code></pre>
+<p>With <code>dead-rejoin</code> on, the player comes back with their kit at a random spot (if <code>random-spawn</code> is on), else an FFA spawn, else <code>spawn1</code>.</p>
+
+<h2 id="reset">Arena Reset</h2>
+<p>Arenas where players can build are reset every <code>reset-interval-seconds</code>. Arenas without building only reset on server start. When a reset starts:</p>
+<ol>
+  <li>Admins get the <code>ffa.arena-resetting</code> message.</li>
+  <li>Players in the arena are moved to the spawn, get the <code>ffa.arena-reset-tp</code> message, and get their kit again.</li>
+  <li>The blocks are put back.</li>
+</ol>
+<p>Turn the messages off with <code>arenas.reset-messages</code> (see <a href="arena-setup.html#ffa">Arena Setup</a>). Reset an arena by hand with <code>/arena reset MyFFA</code>.</p>
 
 <h2 id="death-drops">Death Drops and Kill Refill</h2>
-<p>Configure loot and kill refill independently in <code>config.yml</code>. This example enables FFA loot and disables FFA kill refill/regeneration, without enabling duel loot:</p>
-<pre><span class="lang-badge">yaml</span><code>combat:
+<p>You choose if dead players drop their items, and if killers get their health and kit back.</p>
+<pre><code>combat:
   death-drops:
-    ffa: true
+    ffa: true            # drop items on death in FFA
     duels: false
-    lifetime-seconds: 30
+    lifetime-seconds: 30 # dropped items vanish after this (1 to 300)
 
 kill-regen:
   enabled: true
-  ffa: false</code></pre>
-<p>Both death-drop switches ship as <code>false</code>. Missing switches on older configurations migrate from the old <code>anti-death-drops</code> choice; once explicit mode switches exist, change those instead. Merge these fields into existing sections rather than replacing other kill-regen mode choices.</p>
-<p>Only ShyamDuels-owned death loot gets this 1–300 second lifetime. Arena/reset cleanup or normal despawn can remove it sooner; unrelated dropped items are not swept. Picked-up items become ordinary inventory items. XP remains disabled. Real deaths respect <code>keepInventory</code>, while virtual practice deaths transfer the practice loadout.</p>
-<p>Reload using <code>/sd reload-config confirm</code>; old loot keeps its original expiry. Item entities still have a cost. See <a href="configuration.html#combat-death-drops">Combat Death Drops and Kill Refill</a> for limits and migration details.</p>
+  ffa: false             # no health and kit refill on a kill in FFA</code></pre>
+<p>Both death drop switches are off by default. Only items dropped by ShyamDuels vanish after the lifetime. XP is never dropped. See <a href="configuration.html#combat-death-drops">Configuration</a>.</p>
 
-<h2>Running Multiple Arenas</h2>
-<p>You can run multiple FFA arenas concurrently, each with independent player counts, map schemas, and kits. Players pick their arena from the <code>/ffa</code> GUI.</p>
-<p>The optional <a href="arena-instances.html">instance-capacity system</a> selects DUEL templates only; it does not automatically clone or expand FFA maps.</p>
-
-<div class="alert alert-warning">
-  <div class="alert-title">Performance Recommendation</div>
-  Schematic resets use FAWE, which can be resource-heavy for extremely large regions. Keep FFA arena regions moderately sized. 2 to 3 active FFA arenas are recommended.
-</div>
-
-<h2>FFA and ELO</h2>
-<p>FFA actions increase <code>kills</code> and <code>deaths</code> stats in the database, but they <strong>do not affect ELO rankings</strong>. ELO modifications are restricted to ranked duels and team matchmaking.</p>
-
-<h2>Exhaustive FFA Command Reference</h2>
-<p>Below is a complete command list relating to FFA mode setup and gameplay:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Syntax / Parameters</th>
-      <th>Permissions</th>
-      <th>Functional Behavior</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>/ffa</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Opens the GUI layout of active FFA arenas with real-time player counts.</td>
-    </tr>
-    <tr>
-      <td><code>/ffa join &lt;arena&gt;</code></td>
-      <td><code>&lt;arena&gt;</code></td>
-      <td><code>shyamduels.use</code></td>
-      <td>Joins the specified FFA arena directly without opening the GUI.</td>
-    </tr>
-    <tr>
-      <td><code>/ffa list</code></td>
-      <td>-</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Lists all FFA arenas with live player counts (same counters as <code>/arena list</code>).</td>
-    </tr>
-    <tr>
-      <td><code>/ffa leave</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Leaves the current FFA arena (same as <code>/leavefight</code>).</td>
-    </tr>
-    <tr>
-      <td><code>/leavefight</code></td>
-      <td>-</td>
-      <td><code>shyamduels.use</code></td>
-      <td>Leaves the current active FFA match and returns you to the lobby spawn. Alias: <code>/leave</code>. (<code>/spawn</code>/<code>/lobby</code> is a separate command that also exits spectator mode.)</td>
-    </tr>
-    <tr>
-      <td><code>/arena ffa</code></td>
-      <td><code>/arena ffa &lt;name&gt; &lt;true/false&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Toggles FFA mode on the specified arena configuration profile.</td>
-    </tr>
-    <tr>
-      <td><code>/arena addffaspawn</code></td>
-      <td><code>/arena addffaspawn &lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Adds your current location as a random FFA spawn point in the arena.</td>
-    </tr>
-    <tr>
-      <td><code>/arena clearffaspawns</code></td>
-      <td><code>/arena clearffaspawns &lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Clears all registered custom FFA spawn coordinates.</td>
-    </tr>
-    <tr>
-      <td><code>/arena reset</code></td>
-      <td><code>/arena reset &lt;name&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>Forces an immediate schematic restoration of the FFA arena.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2 id="notes">Good to Know</h2>
+<ul>
+  <li>You can run many FFA arenas at once. Keep them small, because resets of big arenas take time.</li>
+  <li>FFA counts kills and deaths, but does not change Elo.</li>
+  <li>FFA arenas are never cloned or copied by <a href="arena-instances.html">instances</a>.</li>
+  <li><code>/ffa list</code> (admin) shows every FFA arena and its players.</li>
+</ul>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="party-system.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Party System Guide</span>
+    <span class="page-nav-title">Party System</span>
   </a>
-  <a class="page-nav-link next" href="elo-ranks.html">
+  <a class="page-nav-link next" href="spectating.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">ELO &amp; Ranks Guide</span>
+    <span class="page-nav-title">Spectating</span>
   </a>
 </div>
 

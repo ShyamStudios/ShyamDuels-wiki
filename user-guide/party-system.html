@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
-    <a href="party-system.html" class="active">Party System</a>
+    <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,361 +74,103 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Party System</div>
 <h1>Party System</h1>
-<p class="page-lead">How to establish parties, coordinate teammates, and use the four match modes: Queue, vs Party, Split, and FFA.</p>
+<p class="page-lead">Play with friends in a party. Queue as a team, fight other parties, split into two teams, or fight everyone against everyone.</p>
 
-<h2>Creating a Party</h2>
+<h2 id="create">Make a Party</h2>
 <pre><code>/party create</code></pre>
-<p>This command designates you as the party leader, updates your hotbar inventory with quick party hotkeys, and configures the privacy setting to <strong>PRIVATE</strong> (invite-only) by default.</p>
+<p>You become the leader and get party items in your hotbar. New parties are private, so players need an invite.</p>
 
-<h2>Inviting Players</h2>
-<pre><code>/party invite Steve</code></pre>
-<p>Invited players receive a chat prompt with click-to-accept choices. Party invites remain active for <code>party.invite-expiration</code> seconds (default 60s) before timing out. Only the active leader can dispatch invites.</p>
+<h2 id="invite">Invite and Join</h2>
+<pre><code>/party invite Steve    # send an invite
+/party accept          # accept an invite (or click the chat button)
+/party join Steve      # join a public or friends party; any member's name works</code></pre>
+<p>Invites end after <code>party.invite-expiration</code> seconds (60 by default). <code>/party inviteall</code> invites all your online friends.</p>
 
-<h2>Joining a Party</h2>
-<p><strong>Joining via invitation:</strong> Execute <code>/party accept</code> or click the accepting chat button prompt.</p>
-<p><strong>Joining open parties:</strong> If a party is set to PUBLIC or FRIENDS_ONLY, qualified players can join immediately using:</p>
-<pre><code>/party join &lt;player&gt;</code></pre>
-<p>Replace <code>&lt;player&gt;</code> with <strong>any online member</strong> of that party (not just the leader) - the plugin resolves their party and joins you into it.</p>
-
-<h2>Party Privacy Modes</h2>
+<h3 id="privacy">Who can join</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Privacy Level</th>
-      <th>Setting Command</th>
-      <th>Join Behavior Rules</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Mode</th><th>Command</th><th>Who can join</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>PRIVATE</code></td>
-      <td><code>/party private</code></td>
-      <td>Default. Players must be manually invited by the leader.</td>
-    </tr>
-    <tr>
-      <td><code>PUBLIC</code></td>
-      <td><code>/party public</code></td>
-      <td>Allows any server player to join immediately. Broadcasts a join notification link in chat.</td>
-    </tr>
-    <tr>
-      <td><code>FRIENDS_ONLY</code></td>
-      <td><code>/party friends</code></td>
-      <td>Only players present on the leader's friend list are authorized to join directly.</td>
-    </tr>
+    <tr><td>Private</td><td><code>/party private</code></td><td>Only invited players. This is the default.</td></tr>
+    <tr><td>Public</td><td><code>/party public</code></td><td>Everyone. A join link is sent in chat.</td></tr>
+    <tr><td>Friends</td><td><code>/party friends</code></td><td>The leader's friends.</td></tr>
   </tbody>
 </table>
 </div>
+<p>Making a party needs <code>shyamduels.party.create</code> and making it public needs <code>shyamduels.party.public</code>. Everyone has both by default. Change this in <code>party.create-permission</code>, <code>create-default</code>, <code>public-permission</code> and <code>public-default</code>.</p>
 
-<h2>Party Member Sizes &amp; Limits</h2>
-<p>By default, party size is controlled by the config value <code>party.default-max-size</code> (default 8 members) and requires no special permissions. Server administrators can configure limits dynamically, assign higher limits to specific users or ranks, or allow leaders to manage their own party size.</p>
-
-<h3>Party Capacity Tiers</h3>
+<h2 id="size">Party Size</h2>
+<p>A party can have <code>party.default-max-size</code> members (8 by default). Leaders with more permission get bigger parties. See <a href="permissions.html#party-size">Permissions</a>.</p>
 <ul>
-  <li><strong>Default Base Limit:</strong> 8 members (from <code>party.default-max-size</code>, no permission required). Can be updated in-game via <code>/party defaultlimit &lt;limit&gt;</code> or <code>/sd setpartylimit &lt;limit&gt;</code>.</li>
-  <li><strong>Rank Aliases:</strong> Default aliases mapped in <code>party.size-permissions</code> (e.g., <code>shyamduels.vip</code> &rarr; 16 members, <code>shyamduels.vipplus</code> &rarr; 32 members).</li>
-  <li><strong>Custom Numeric Permissions:</strong> Any custom node in the format <code>shyamduels.party.size.&lt;number&gt;</code> (e.g., <code>shyamduels.party.size.50</code>, <code>shyamduels.party.size.100</code>).</li>
-  <li><strong>Unlimited Capacity:</strong> The permission <code>shyamduels.party.size.unlimited</code> removes all party capacity caps entirely for the player.</li>
+  <li><code>shyamduels.vip</code> gives 16 and <code>shyamduels.vipplus</code> gives 32 (set in <code>party.size-permissions</code>).</li>
+  <li><code>shyamduels.party.size.&lt;number&gt;</code> gives any number.</li>
+  <li><code>shyamduels.party.size.unlimited</code> removes the limit.</li>
 </ul>
-<p>The highest applicable limit evaluated from permissions and custom overrides always wins.</p>
+<p>The leader can set a lower limit: <code>/party limit 12</code>. Without a number, a sign or chat box opens (<code>party.member-limit-input</code>: <code>sign</code>, <code>chat</code> or <code>auto</code>). <code>/party resetlimit</code> goes back to the leader's highest limit.</p>
+<p>Admins can set a limit for one player:</p>
+<pre><code>/party forcelimit Notch 50      # any number
+/party forceresetlimit Notch    # back to normal
+/party defaultlimit 10          # change the default for everyone</code></pre>
 
-<h3>How to Set Limit for a Specific User</h3>
-<p>There are two primary ways to set or raise the party limit for a specific user:</p>
-
-<div class="alert alert-note">
-  <div class="alert-title">Method 1: In-Game Admin Command (Immediate &amp; Dynamic)</div>
-  <p>Admins with <code>shyamduels.admin</code> or <code>shyamduels.party.admin</code> can directly force-set the party limit for any player to <strong>any number</strong> (with no upper ceiling) right from in-game chat or console:</p>
-  <pre><code>/party forcelimit &lt;player&gt; &lt;limit&gt;
-# Alias:
-/party setlimit &lt;player&gt; &lt;limit&gt;
-
-# Example (setting Notch's party limit to 50):
-/party forcelimit Notch 50
-
-# To reset back to the player's normal default limit:
-/party forceresetlimit Notch</code></pre>
-  <p>If the target player already has an active party, its limit is updated instantly in real time.</p>
-</div>
-
-<div class="alert alert-note">
-  <div class="alert-title">Method 2: Permission Nodes via LuckPerms (Permanent / Rank-Based)</div>
-  <p>You can grant arbitrary size permissions to a specific player or group using your permissions manager (e.g., LuckPerms):</p>
-  <pre><code># Grant a specific limit (e.g., 50 or 100 members) to a user:
-/lp user &lt;player&gt; permission set shyamduels.party.size.50 true
-
-# Grant completely unlimited party size to a user:
-/lp user &lt;player&gt; permission set shyamduels.party.size.unlimited true
-
-# Grant to a permission group (e.g., MVP):
-/lp group mvp permission set shyamduels.party.size.64 true</code></pre>
-</div>
-
-<h3>Party Leader Controls</h3>
-<p>Party leaders who have a higher maximum capacity can set a lower or custom member limit for their party using:</p>
-<pre><code># Specify the limit directly:
-/party limit 12
-
-# Or run without arguments to open the interactive sign text editor:
-/party limit
-
-# Revert back to the leader's maximum allowed limit:
-/party resetlimit</code></pre>
-
-<h2>Play Modes</h2>
-<p>Leaders configure the active mode via <code>/party mode &lt;mode&gt;</code>. These modes dictate matchmaking behaviors:</p>
+<h2 id="modes">Party Matches</h2>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Mode Style</th>
-      <th>Command Options</th>
-      <th>Matchmaking &amp; Spawn Rules</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Match</th><th>How to start</th><th>What happens</th></tr></thead>
   <tbody>
-    <tr>
-      <td><strong>Matchmaking Queue</strong></td>
-      <td><code>queue</code>, <code>q</code></td>
-      <td>Queue the party into ranked/unranked team matchmaking. Party member counts must align with the target queue size.</td>
-    </tr>
-    <tr>
-      <td><strong>vs Party Duels</strong></td>
-      <td><code>duel</code>, <code>vparty</code>, <code>vsparty</code>, <code>vs</code>, <code>pvp</code></td>
-      <td>Directly challenge another active party to a team duel. Challenged leaders accept via <code>/party duel accept</code>.</td>
-    </tr>
-    <tr>
-      <td><strong>Team Splitting</strong></td>
-      <td><code>split</code>, <code>team</code>, <code>teams</code></td>
-      <td>Splits the party into two teams (uneven allowed, minimum 1 per team for battle-ready; equal-teams check is a separate validity gate). Requires at least 2 members. Cycle with <code>/party mode</code> with no args.</td>
-    </tr>
-    <tr>
-      <td><strong>Free For All (FFA)</strong></td>
-      <td><code>ffa</code>, <code>freeforall</code></td>
-      <td>Launches a chaotic match where all party members fight each other. Spawns members in a circle pattern.</td>
-    </tr>
+    <tr><td>Team queue</td><td>Queue item or <code>/party mode queue</code></td><td>The party queues for 2v2, 3v3 or 4v4. The party size must match the queue.</td></tr>
+    <tr><td>Party vs party</td><td><code>/party duel</code></td><td>Challenges another party. Their leader accepts with <code>/party duel accept</code>.</td></tr>
+    <tr><td>Split</td><td><code>/party split</code></td><td>The party is split into two teams that fight each other. Needs 2 or more members.</td></tr>
+    <tr><td>Party FFA</td><td><code>/party ffa</code></td><td>Everyone fights everyone. Players start in a circle (<code>party-ffa.spawn-circle-radius</code>).</td></tr>
   </tbody>
 </table>
 </div>
-<div class="alert alert-note">
-  <div class="alert-title">Team Split Controls</div>
-  In the party split screen, the party owner can pick up a member head and drop it on either team, or right-click/shift-click a member head to move that player directly to the other team. Members who are offline still remain manageable in the split layout.
-</div>
+<p>In the split menu, the leader can drag a member's head to a team, or right click a head to move that player to the other team.</p>
+<p>Party matches show a "Party Match Started" title at the start. Change it in <code>lang/messages.yml</code> under <code>party-match-started-animation</code>. Players who die before the round ends wait as described in <a href="match-effects.html">Match Effects</a>.</p>
 
-<h2>Party Chat Channels</h2>
-<p>Activate party-only chat redirects using:</p>
-<pre><code>/partychat
-# or:
-/party chat</code></pre>
-<p>While toggled on, your message inputs are only displayed to party members. Leaders can mute and unmute specific members from the chat channel:</p>
-<pre><code>/party mute Steve
-/party unmute Steve</code></pre>
+<h2 id="chat">Party Chat</h2>
+<pre><code>/partychat          # or /party chat: your messages only go to the party
+/party mute Steve
+/party unmute Steve
+/party announce Get ready!</code></pre>
+<pre><code>party-chat:
+  format: "&amp;#55FFFF[Party] &amp;#FFFFFF{player}: &amp;#AAAAAA{message}"
+party:
+  announce-format: "..."
+  broadcast-cooldown:
+    enabled: true
+    seconds: 30</code></pre>
 
-<h2>Leadership Promotions</h2>
-<p>Leaders can hand over ownership permissions to another member using <code>/party promote &lt;player&gt;</code>. If the leader disconnects or leaves, leadership is automatically passed to the next eligible member (this transfer always happens; the <code>party.transfer-ownership-on-leave</code> config key exists but is not currently read by the plugin).</p>
+<h2 id="leader">Leader and Leaving</h2>
+<ul>
+  <li><code>/party promote &lt;player&gt;</code> makes another member the leader.</li>
+  <li>If the leader leaves or goes offline, the next member becomes leader.</li>
+  <li><code>/party disband</code> ends the party. Members get their lobby items back.</li>
+  <li>A party ends by itself when every member goes offline.</li>
+</ul>
 
-<h2>Disbanding Parties</h2>
-<pre><code>/party disband</code></pre>
-<p>Disbanding kicks all members and restores their lobby hotbar items and game mode (members are not teleported). Parties also auto-disband if all players disconnect.</p>
+<h2 id="external">Commands from Other Plugins</h2>
+<p><code>party.external-commands</code> lets party items and menus run commands. Each entry can need the player to be in a party or be the leader.</p>
+<pre><code>party:
+  external-commands:
+    enabled: true
+    subcommands:
+      queue:
+        require-in-party: true
+        require-owner: true
+        commands:
+          - "player:queue"</code></pre>
 
-<h2>Exhaustive Party System Command Reference</h2>
-<p>Below is a complete command reference list for the party system:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Syntax / Parameters</th>
-      <th>Functional Behavior</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>/party create</code></td>
-      <td>-</td>
-      <td>Creates a new private party with you as the leader.</td>
-    </tr>
-    <tr>
-      <td><code>/party invite</code></td>
-      <td><code>/party invite &lt;player&gt;</code></td>
-      <td>Dispatches a party invitation challenge to the target player.</td>
-    </tr>
-    <tr>
-      <td><code>/party accept</code></td>
-      <td>-</td>
-      <td>Accepts a pending party invitation.</td>
-    </tr>
-    <tr>
-      <td><code>/party deny</code></td>
-      <td>-</td>
-      <td>Declines a pending party invitation.</td>
-    </tr>
-    <tr>
-      <td><code>/party join</code></td>
-      <td><code>/party join &lt;player&gt;</code></td>
-      <td>Joins the public or friends-only party that the named player belongs to (any member works, not just the leader).</td>
-    </tr>
-    <tr>
-      <td><code>/party leave</code></td>
-      <td>-</td>
-      <td>Leaves your current party. If you are the leader, triggers leadership transfer.</td>
-    </tr>
-    <tr>
-      <td><code>/party disband</code></td>
-      <td>-</td>
-      <td>Disbands the party, returning all members to the lobby (requires leader confirmation).</td>
-    </tr>
-    <tr>
-      <td><code>/party mode</code></td>
-      <td><code>/party mode &lt;queue/duel/split/ffa&gt;</code></td>
-      <td>Sets the matchmaking mode style for the party matches.</td>
-    </tr>
-    <tr>
-      <td><code>/party limit</code></td>
-      <td><code>/party limit [limit]</code></td>
-      <td>Sets a custom maximum capacity limit for the party members (opens sign prompt if limit argument is omitted).</td>
-    </tr>
-    <tr>
-      <td><code>/party resetlimit</code></td>
-      <td>-</td>
-      <td>Resets custom party limits back to your default permissions maximum.</td>
-    </tr>
-    <tr>
-      <td><code>/party forcelimit</code></td>
-      <td><code>/party forcelimit &lt;player&gt; &lt;limit&gt;</code></td>
-      <td>Admin command to force-set any party limit for a specific player (no upper cap). Alias: <code>/party setlimit</code>. Requires <code>shyamduels.party.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/party forceresetlimit</code></td>
-      <td><code>/party forceresetlimit &lt;player&gt;</code></td>
-      <td>Admin command to reset a player's party limit back to default/permissions. Alias: <code>/party resetlimit &lt;player&gt;</code>. Requires <code>shyamduels.party.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/party defaultlimit</code></td>
-      <td><code>/party defaultlimit &lt;limit&gt;</code></td>
-      <td>Admin command to set the global base party limit in <code>config.yml</code> (<code>party.default-max-size</code>). Requires <code>shyamduels.party.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/party promote</code></td>
-      <td><code>/party promote &lt;player&gt;</code></td>
-      <td>Promotes a party member to be the new party leader.</td>
-    </tr>
-    <tr>
-      <td><code>/party mute</code></td>
-      <td><code>/party mute &lt;player&gt;</code></td>
-      <td>Mutes a party member, blocking them from sending messages to the party channel.</td>
-    </tr>
-    <tr>
-      <td><code>/party unmute</code></td>
-      <td><code>/party unmute &lt;player&gt;</code></td>
-      <td>Unmutes a previously muted party member.</td>
-    </tr>
-    <tr>
-      <td><code>/party private</code></td>
-      <td>-</td>
-      <td>Sets party privacy mode to private (invite-only).</td>
-    </tr>
-    <tr>
-      <td><code>/party public</code></td>
-      <td>-</td>
-      <td>Sets party privacy mode to public (open to all).</td>
-    </tr>
-    <tr>
-      <td><code>/party friends</code></td>
-      <td>-</td>
-      <td>Sets party privacy mode to friends-only.</td>
-    </tr>
-    <tr>
-      <td><code>/partychat</code></td>
-      <td>-</td>
-      <td>Toggles your default chat output to party channel only. Alias: <code>/party chat</code>.</td>
-    </tr>
-    <tr>
-      <td><code>/party kick</code></td>
-      <td><code>/party kick &lt;player&gt;</code></td>
-      <td>Kicks a member from the party (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party announce</code></td>
-      <td><code>/party announce &lt;message&gt;</code></td>
-      <td>Broadcasts an announcement message to all party members (owner only, subject to the announce cooldown).</td>
-    </tr>
-    <tr>
-      <td><code>/party list</code></td>
-      <td>-</td>
-      <td>Lists all party members in chat.</td>
-    </tr>
-    <tr>
-      <td><code>/party uninvite</code></td>
-      <td><code>/party uninvite &lt;player&gt;</code></td>
-      <td>Revokes a pending invitation (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party inviteall</code></td>
-      <td>-</td>
-      <td>Invites all of your online friends to the party (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party refresh</code></td>
-      <td>-</td>
-      <td>Refreshes party hotbar items for every member (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party info</code></td>
-      <td>-</td>
-      <td>Shows party owner, member list, and current mode in chat.</td>
-    </tr>
-    <tr>
-      <td><code>/party member</code> / <code>/party play</code></td>
-      <td>-</td>
-      <td>Opens the party member/play GUI.</td>
-    </tr>
-    <tr>
-      <td><code>/party manage</code></td>
-      <td>-</td>
-      <td>Opens the party management GUI.</td>
-    </tr>
-    <tr>
-      <td><code>/party settings</code></td>
-      <td>-</td>
-      <td>Opens the party settings GUI (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party split</code></td>
-      <td>-</td>
-      <td>Opens the team split screen (owner only, requires 2+ members).</td>
-    </tr>
-    <tr>
-      <td><code>/party ffa</code></td>
-      <td>-</td>
-      <td>Opens the Party FFA arena selection GUI (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party duel</code></td>
-      <td>-</td>
-      <td>Opens the party-vs-party challenge GUI (owner only).</td>
-    </tr>
-    <tr>
-      <td><code>/party duel accept</code></td>
-      <td>-</td>
-      <td>Accepts an incoming party-vs-party duel challenge (owner only).</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h2>Admin Override Commands</h2>
-<pre><code>/party forceowner          # Overrides party leadership, making you the owner.
-/party forcejoin Steve Jim # Forces Steve into Jim's party, ignoring permissions.</code></pre>
-<p>Both commands require admin permissions (<code>shyamduels.admin</code>).</p>
+<h2 id="commands">Party Commands</h2>
+<p>See <a href="commands.html#party">Commands</a> for every <code>/party</code> command, including admin commands like <code>/party forceowner</code> and <code>/party forcejoin</code>.</p>
 
 <div class="page-navigation">
-  <a class="page-nav-link prev" href="kit-setup.html">
+  <a class="page-nav-link prev" href="kit-sharing.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Kit Setup Guide</span>
+    <span class="page-nav-title">Kit Sharing &amp; Profiles</span>
   </a>
   <a class="page-nav-link next" href="ffa.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">FFA Mode Guide</span>
+    <span class="page-nav-title">FFA Mode</span>
   </a>
 </div>
 

@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
-    <a href="permissions.html" class="active">Permissions</a>
+    <a href="commands.html">Commands</a>
+    <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
     <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,326 +74,125 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Permissions</div>
 <h1>Permissions</h1>
-<p class="page-lead">All permissions registered by ShyamDuels, categorized by administrative, base, VIP, and party configurations.</p>
+<p class="page-lead">Every permission in ShyamDuels and who has it by default. "op" means only operators have it until you give it to a group.</p>
 
-<h3>LuckPerms Command Examples</h3>
-<pre><code>/lp user Steve permission set shyamduels.vip true
+<h2 id="luckperms">Giving Permissions</h2>
+<p>Use LuckPerms to give a permission to a player or a group:</p>
+<pre><code>/lp group default permission set shyamduels.use true
 /lp group vip permission set shyamduels.vip true
-/lp group admin permission set shyamduels.admin true</code></pre>
+/lp group admin permission set shyamduels.admin true
+/lp user Steve permission set shyamduels.party.size.50 true</code></pre>
 
-<h2>Admin Permissions</h2>
+<h2 id="player">Player Permissions</h2>
+<p>Every player has these by default.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Permission Node</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Permission</th><th>Default</th><th>What it allows</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>shyamduels.admin</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Grants full access to all kit and arena configuration commands, along with system controls.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.tournament.admin</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Grants full control over tournaments (start, stop, forcestart, setkit, setmin/max, skipround, nextmatch, reload).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.admin</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Grants access to administrative party limit management commands (<code>/party forcelimit</code>, <code>/party forceresetlimit</code>, <code>/party defaultlimit</code>, and <code>/sd setpartylimit</code>).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.admin.bypass</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Bypasses block building restrictions inside match arenas (allows placing/breaking blocks).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.admin.forceleavefight</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Bypasses the <code>/leavefight</code> teleport delay (<code>leavefight.delay</code>) and is teleported immediately.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.admin.forcespawn</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Bypasses the <code>/spawn</code> teleport delay (<code>spawn.delay</code>, falling back to <code>leavefight.delay</code>). Also bypasses the <code>/leavefight</code> delay.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.tournament.use</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Declared in <code>plugin.yml</code> for tournament interaction, but not enforced by any command - tournament player commands are currently open to everyone.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.tab.admin</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Allows reloading the tab list system via <code>/tab reload</code> or <code>/shyamduels reload-tab</code>. Child of <code>shyamduels.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.tab.staff</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Staff sort rank in the tab list. Child of <code>shyamduels.admin</code>.</td>
-    </tr>
-    <tr>
-      <td><code>customkits.admin</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Allows customizing the items and categories inside the custom kits builder GUI via <code>/shyamduels customkits</code>. Note: Bukkit <code>/kitcreator</code> and <code>/customkits play</code> are open (no permission); only <code>edit-category</code>/<code>reload</code> require this node.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.advancements.use</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Opens the advancement GUI via <code>/advancements</code> (aliases <code>/adv</code>, <code>/achievements</code>, <code>/sdadv</code>).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.advancements.admin</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Advancement admin subcommands: <code>list</code>, <code>grant</code>, <code>revoke</code>, <code>reset</code>, <code>resetall</code>, <code>reload</code>.</td>
-    </tr>
+    <tr><td><code>shyamduels.use</code></td><td><span class="badge badge-green">true</span></td><td>Basic use: queues, duels, FFA, spectating, profiles and settings.</td></tr>
+    <tr><td><code>shyamduels.practice.duel</code></td><td><span class="badge badge-green">true</span></td><td>Practice duels with <code>/sd practiceduel</code> and <code>/pduel</code>.</td></tr>
+    <tr><td><code>shyamduels.practice.totempractice</code></td><td><span class="badge badge-green">true</span></td><td>Totem training.</td></tr>
+    <tr><td><code>shyamduels.country</code></td><td><span class="badge badge-green">true</span></td><td><code>/countryflags</code>.</td></tr>
+    <tr><td><code>shyamduels.party.create</code></td><td><span class="badge badge-green">true</span></td><td>Making a party.</td></tr>
+    <tr><td><code>shyamduels.party.public</code></td><td><span class="badge badge-green">true</span></td><td>Making a party public.</td></tr>
+    <tr><td><code>shyamduels.advancements.use</code></td><td><span class="badge badge-green">true</span></td><td><code>/advancements</code>.</td></tr>
+    <tr><td><code>shyamduels.tournament.use</code></td><td><span class="badge badge-green">true</span></td><td>Listed for tournaments. Player tournament commands are open to everyone, so this is not checked.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Player Permissions</h2>
+<h2 id="vip">VIP Permissions</h2>
+<p><code>shyamduels.vip</code> gives all the permissions below it. <code>shyamduels.vipplus</code> gives everything in <code>shyamduels.vip</code>.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Permission Node</th>
-      <th>Default</th>
-      <th>Description</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Permission</th><th>Default</th><th>What it allows</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>shyamduels.use</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Grants base permission to join queues, use duels, join FFA, spectate, open profiles, and customize preferences.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.duel</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Allows round-based practice duels via <code>/practiceduel</code> and <code>/shyamduels practiceduel</code> (not ranked <code>/duel</code>).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.totempractice</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Grants entry into the Totem Reaction practice game.</td>
-    </tr>
-    <tr>
-      <td><code>customkits.unlock.all</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>Unlocks all slots inside the Custom Kit builder, disregarding default slot restrictions.</td>
-    </tr>
-    <tr>
-      <td><code>customkits.unlock.&lt;kitId&gt;</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>Unlocks a specific custom kit slot by ID (configured in custom kits module configs).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.country</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Allows using <code>/countryflags</code> to select or reset your country flag.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.create</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Allows creating a party via <code>/party create</code>.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.public</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Allows switching a party to Public visibility mode.</td>
-    </tr>
+    <tr><td><code>shyamduels.vip</code></td><td><span class="badge badge-red">false</span></td><td>All VIP perks, and parties of 16 (set in <code>party.size-permissions</code>).</td></tr>
+    <tr><td><code>shyamduels.vipplus</code></td><td><span class="badge badge-red">false</span></td><td>All VIP perks, and parties of 32.</td></tr>
+    <tr><td><code>shyamduels.cosmetics</code></td><td><span class="badge badge-yellow">op</span></td><td>Keeps armor trims and banner patterns in fights. Also opens the armor trimmer and shield customizer.</td></tr>
+    <tr><td><code>shyamduels.enchant</code></td><td><span class="badge badge-yellow">op</span></td><td>Enchant table in the kit editor and kit room.</td></tr>
+    <tr><td><code>shyamduels.practice.armortrimmer.use</code></td><td><span class="badge badge-yellow">op</span></td><td>Armor trimmer.</td></tr>
+    <tr><td><code>shyamduels.practice.shieldcustomizer.use</code></td><td><span class="badge badge-yellow">op</span></td><td>Shield customizer.</td></tr>
+    <tr><td><code>shyamduels.practice.shulkereditor.use</code></td><td><span class="badge badge-yellow">op</span></td><td>Shulker box editor in the kit room.</td></tr>
+    <tr><td><code>shyamduels.practice.enchanttable.use</code></td><td><span class="badge badge-yellow">op</span></td><td>Enchant table in the kit room.</td></tr>
+    <tr><td><code>shyamduels.tab.vip</code></td><td><span class="badge badge-red">false</span></td><td>VIP sort place in the tab list.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>VIP Perks Permissions</h2>
-<p>Granting <code>shyamduels.vip</code> automatically inherits all child permissions listed under it (e.g. trimmer, shield, and shulker customizations).</p>
+<h2 id="party-size">Party Size</h2>
+<p>Every party leader gets <code>party.default-max-size</code> members (8 by default) without any permission. To allow more, give one of these to the leader. The biggest limit the leader has is used.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Permission Node</th>
-      <th>Default</th>
-      <th>Perks Unlocked</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Permission</th><th>Default</th><th>Members</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>shyamduels.vip</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>VIP Tier: Unlocks 16-player maximum capacity parties and all four sub-practice modules.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.vipplus</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>VIP+ Tier: Inherits all VIP perks and increases maximum party capacity limits to 32.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.tab.vip</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>VIP sort rank in the tab list. Child of <code>shyamduels.vip</code>.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.armortrimmer.use</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Use the Armor Trimmer GUI in the Kit Editor / Kit Room (Requires VIP).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.shieldcustomizer.use</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Use the Shield Customizer pattern editor in the Kit Editor / Kit Room (Requires VIP).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.shulkereditor.use</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Opens the Shulker Box Editor GUI workspace in the Kit Room (Requires VIP).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.enchanttable.use</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Access the virtual Enchant Table panel inside the Kit Room (Requires VIP).</td>
-    </tr>
+    <tr><td><code>shyamduels.party.size.8</code></td><td><span class="badge badge-green">true</span></td><td>8</td></tr>
+    <tr><td><code>shyamduels.party.size.16</code></td><td><span class="badge badge-red">false</span></td><td>16</td></tr>
+    <tr><td><code>shyamduels.party.size.32</code></td><td><span class="badge badge-red">false</span></td><td>32</td></tr>
+    <tr><td><code>shyamduels.party.size.&lt;number&gt;</code></td><td><span class="badge badge-red">false</span></td><td>Any number, for example <code>shyamduels.party.size.50</code>.</td></tr>
+    <tr><td><code>shyamduels.party.size.unlimited</code></td><td><span class="badge badge-red">false</span></td><td>No limit.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The start of the number permission can be changed with <code>party.size-permission-prefix</code>. <code>party.size-permissions</code> maps other permissions to a size (by default <code>shyamduels.vip</code> is 16 and <code>shyamduels.vipplus</code> is 32). You can also set a limit for one player with <code>/party forcelimit &lt;player&gt; &lt;limit&gt;</code>.</p>
+
+<h2 id="lobby">Lobby Movement</h2>
+<p>Only operators have these by default.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Permission</th><th>What it allows</th></tr></thead>
+  <tbody>
+    <tr><td><code>shyamduels.lobby.fly</code> or <code>shyamduels.lobby.flight</code></td><td>Flying in the lobby.</td></tr>
+    <tr><td><code>shyamduels.lobby.doublejump</code></td><td>Double jump in the lobby.</td></tr>
+    <tr><td><code>shyamduels.lobby.elytra</code></td><td>Gives an elytra in the lobby when the chest slot is empty.</td></tr>
   </tbody>
 </table>
 </div>
 
-<h2>Party Capacity Restrictions</h2>
-<p>The base party capacity is the config value <code>party.default-max-size</code> (default 8) and requires no permission. It can be raised for the party leader by either arbitrary numeric tier nodes (<code>&lt;prefix&gt;&lt;number&gt;</code>, prefix configurable via <code>party.size-permission-prefix</code>, e.g. <code>shyamduels.party.size.50</code>), the unlimited capacity node, or the alias nodes mapped in <code>party.size-permissions</code> (by default <code>shyamduels.vip</code> &rarr; 16 and <code>shyamduels.vipplus</code> &rarr; 32). The highest applicable limit wins.</p>
+<h2 id="admin">Admin Permissions</h2>
+<p><code>shyamduels.admin</code> gives every admin command, and also gives the permissions marked "Yes" below.</p>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Permission Node</th>
-      <th>Default</th>
-      <th>Max Party Members</th>
-      <th>Scope</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Permission</th><th>Default</th><th>In admin</th><th>What it allows</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>shyamduels.party.size.8</code></td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>8 Members</td>
-      <td>Informational node matching the default cap (the default requires no permission).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.size.16</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>16 Members</td>
-      <td>VIP tier party size constraint limit.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.size.32</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>32 Members</td>
-      <td>VIP+ tier party size constraint limit.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.size.&lt;N&gt;</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>&lt;N&gt; Members</td>
-      <td>Arbitrary numeric party capacity limit for specific users or ranks (e.g., <code>shyamduels.party.size.50</code>, <code>shyamduels.party.size.100</code>).</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.party.size.unlimited</code></td>
-      <td><span class="badge badge-red">false</span></td>
-      <td>Unlimited</td>
-      <td>Removes all party capacity limits, allowing the player to invite as many members as desired.</td>
-    </tr>
+    <tr><td><code>shyamduels.admin</code></td><td><span class="badge badge-yellow">op</span></td><td></td><td>All <code>/shyamduels</code>, <code>/arena</code> and <code>/kit</code> admin commands, and all kit categories.</td></tr>
+    <tr><td><code>shyamduels.admin.ban</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td><code>/duelban</code> and <code>/duelunban</code>.</td></tr>
+    <tr><td><code>shyamduels.tiers.admin</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td><code>/tieradmin</code>.</td></tr>
+    <tr><td><code>shyamduels.tournament.admin</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td>Tournament admin commands.</td></tr>
+    <tr><td><code>shyamduels.party.admin</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td>Party admin commands and no party size limit.</td></tr>
+    <tr><td><code>shyamduels.advancements.admin</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td>Advancement admin commands.</td></tr>
+    <tr><td><code>shyamduels.tab.admin</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td><code>/tab reload</code> and <code>/sd reload-tab</code>.</td></tr>
+    <tr><td><code>shyamduels.tab.staff</code></td><td><span class="badge badge-yellow">op</span></td><td>Yes</td><td>Staff sort place in the tab list.</td></tr>
+    <tr><td><code>shyamduels.tiers.tester</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Waits as a tester with <code>/tiers tester</code>.</td></tr>
+    <tr><td><code>shyamduels.ban.bypass</code></td><td><span class="badge badge-red">false</span></td><td>No</td><td>Ignores duel bans.</td></tr>
+    <tr><td><code>shyamduels.admin.bypass</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Places and breaks blocks in arenas and the lobby.</td></tr>
+    <tr><td><code>shyamduels.admin.forceleavefight</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Skips the <code>/leavefight</code> wait.</td></tr>
+    <tr><td><code>shyamduels.admin.forcespawn</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Skips the <code>/spawn</code> and <code>/leavefight</code> wait.</td></tr>
+    <tr><td><code>shyamduels.bypass.world-teleport</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Teleports out of practice worlds while <a href="world-isolation.html">world isolation</a> is on. <code>shyamduels.bypass.canceltp</code> also works.</td></tr>
+    <tr><td><code>shyamduels.practice.goldenhead</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Gives golden heads.</td></tr>
+    <tr><td><code>shyamduels.practice.gate.setup</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Sets up start gates.</td></tr>
+    <tr><td><code>customkits.admin</code></td><td><span class="badge badge-yellow">op</span></td><td>No</td><td>Custom kit category editor and reload.</td></tr>
   </tbody>
 </table>
 </div>
 
-<div class="alert alert-note">
-  <div class="alert-title">Setting Limits for Specific Users</div>
-  <p>To grant a custom party size limit to a specific user or group in LuckPerms:</p>
-  <pre><code># Grant a specific member limit (e.g. 50 members) to a player:
-/lp user &lt;player&gt; permission set shyamduels.party.size.50 true
+<h2 id="custom-kits">Custom Kit Slots</h2>
+<p>Each custom kit slot can need a permission: <code>customkits.unlock.&lt;slot&gt;</code>. <code>customkits.unlock.all</code> unlocks every slot. Both are false by default.</p>
 
-# Grant unlimited party members to a player:
-/lp user &lt;player&gt; permission set shyamduels.party.size.unlimited true
+<h2 id="categories">Kit Category Permissions</h2>
+<p>A kit category can need a permission to be seen. Set it with <code>/kit category setpermission &lt;id&gt; &lt;permission&gt;</code>, for example <code>shyamduels.category.potpvp</code>. Use <code>none</code> to let everyone see it. Admins see all categories.</p>
 
-# Or use in-game admin command (no permission plugin needed):
-/party forcelimit &lt;player&gt; &lt;limit&gt;</code></pre>
-</div>
+<h2 id="tab">Tab Sort Places</h2>
+<p>The tab list sorts players by the permissions in <code>tab/display.yml</code> under <code>sort-ranks</code>. By default: <code>group.owner</code>, then <code>shyamduels.tab.admin</code>, then <code>shyamduels.tab.staff</code>, then <code>shyamduels.tab.vip</code>.</p>
 
-<h2>Additional Utility Permissions</h2>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Permission Node</th>
-      <th>Default</th>
-      <th>Module Scope</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>shyamduels.practice.goldenhead</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Allows generating and giving custom Golden Head items to players.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.practice.gate.setup</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Allows configuring start block doors (Complex Gates) in arenas.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.cosmetics</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Allows keeping armor trims and banner patterns in fights, and grants access to Armor Trimmer and Shield Customizer. It is included in <code>shyamduels.vip</code>.</td>
-    </tr>
-    <tr>
-      <td><code>shyamduels.enchant</code></td>
-      <td><span class="badge badge-yellow">op</span></td>
-      <td>Allows using the Enchant Table in the Kit Editor and Kit Room. It is included in <code>shyamduels.vip</code>.</td>
-    </tr>
-    <tr>
-      <td><code>&lt;category permission&gt;</code> (for example <code>shyamduels.category.potpvp</code>)</td>
-      <td><span class="badge badge-green">true</span></td>
-      <td>Custom per-category view permission set with <code>/kit category setpermission</code> (alias <code>setperm</code>). Empty permission means everyone can see the category; <code>shyamduels.admin</code> bypasses all category permissions.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h2>Tab Sort Rank Permissions</h2>
-<p>Configured in <code>tab/display.yml</code> under <code>sort-ranks:</code>. These control tab list prefix priority when assigned via LuckPerms:</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Permission Node</th>
-      <th>Tab Prefix</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><code>group.owner</code></td><td>Owner rank prefix (dark red)</td></tr>
-    <tr><td><code>shyamduels.tab.admin</code></td><td>Admin rank prefix (red)</td></tr>
-    <tr><td><code>shyamduels.tab.staff</code></td><td>Staff rank prefix (blue)</td></tr>
-    <tr><td><code>shyamduels.tab.vip</code></td><td>VIP rank prefix (gold)</td></tr>
-  </tbody>
-</table>
-</div>
-
-<h2>Custom Kit Slot Permissions</h2>
-<p>Per-slot unlock permissions follow the pattern <code>customkits.unlock.&lt;kitId&gt;</code> where <code>&lt;kitId&gt;</code> matches the slot ID in custom kit configs. Grant all slots with <code>customkits.unlock.all</code>.</p>
-
-<h2>Tier permissions</h2>
-<p><code>shyamduels.tiers.admin</code> (default op, included in <code>shyamduels.admin</code>) and <code>shyamduels.tiers.tester</code> (default op). See <a href="tiers.html">Tiers</a>.</p>
 <div class="page-navigation">
   <a class="page-nav-link prev" href="commands.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Commands Reference</span>
+    <span class="page-nav-title">Commands</span>
   </a>
   <a class="page-nav-link next" href="arena-setup.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Arena Setup Guide</span>
+    <span class="page-nav-title">Arena Setup</span>
   </a>
 </div>
 

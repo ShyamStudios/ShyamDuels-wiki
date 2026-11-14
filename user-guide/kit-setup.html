@@ -15,7 +15,7 @@
   <span class="divider">/</span>
   <div class="nav-links">
     <a href="../index.html">Home</a>
-    <a href="getting-started.html" class="active">User Guide</a>
+    <a href="../user-guide/getting-started.html" class="active">User Guide</a>
     <a href="../api/overview.html">Developer API</a>
   </div>
   <span class="spacer"></span>
@@ -33,35 +33,39 @@
   <div class="sidebar-group">
     <span class="sidebar-group-label">User Guide</span>
     <a href="getting-started.html">Getting Started</a>
-    <a href="commands.html">Commands Reference</a>
+    <a href="commands.html">Commands</a>
     <a href="permissions.html">Permissions</a>
     <a href="arena-setup.html">Arena Setup</a>
     <a href="arena-instances.html">Arena Instances</a>
     <a href="gate-setup.html">Gate Setup</a>
-    <a href="kit-setup.html" class="active">Kit Setup</a>
+    <a href="kit-setup.html">Kit Setup</a>
+    <a href="match-rules.html">Match Rules &amp; Limits</a>
     <a href="kit-sharing.html">Kit Sharing &amp; Profiles</a>
-    <a href="tournaments.html">Tournament System</a>
     <a href="party-system.html">Party System</a>
     <a href="ffa.html">FFA Mode</a>
-    <a href="elo-ranks.html">ELO &amp; Ranks</a>
+    <a href="spectating.html">Spectating</a>
+    <a href="match-effects.html">Match Effects</a>
+    <a href="tournaments.html">Tournaments</a>
+    <a href="elo-ranks.html">Elo &amp; Ranks</a>
     <a href="tiers.html">Tiers</a>
+    <a href="bans-matchmaking.html">Bans &amp; Matchmaking</a>
     <a href="match-history.html">Match History</a>
-    <a href="menus.html">Dialog Menus</a>
+    <a href="menus.html">Menus &amp; Dialogs</a>
     <a href="settings.html">Player Settings</a>
     <a href="practice-features.html">Practice Features</a>
     <a href="country.html">Country Flags</a>
     <a href="advancements.html">Advancements</a>
     <a href="configuration.html">Configuration Files</a>
     <a href="world-isolation.html">World Isolation</a>
-    <a href="migration.html">Migration Guide</a>
-    <a href="placeholders.html">PlaceholderAPI</a>
+    <a href="migration.html">Updating &amp; Migration</a>
+    <a href="placeholders.html">Placeholders</a>
     <a href="troubleshooting.html">Troubleshooting</a>
   </div>
   <div class="sidebar-group">
     <span class="sidebar-group-label">Developer API</span>
     <a href="../api/overview.html">Overview &amp; Setup</a>
-    <a href="../api/services.html">Services Reference</a>
-    <a href="../api/events.html">Events Reference</a>
+    <a href="../api/services.html">Services</a>
+    <a href="../api/events.html">Events</a>
     <a href="../api/models.html">Data Models</a>
     <a href="../api/examples.html">Code Examples</a>
   </div>
@@ -70,781 +74,196 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Kit Setup</div>
 <h1>Kit Setup</h1>
-<p class="page-lead">How to create, update, and manage kits that players use during matches.</p>
+<p class="page-lead">Make kits, change them, give them a kit room, and sort them into categories.</p>
 
-<h2>Creating a Kit</h2>
+<h2 id="create">Make a Kit</h2>
 <ol class="steps">
-  <li>Equip your full layout: place the items in your inventory and hotbar, wear your armor, and assign offhand items.</li>
-  <li>Run the command: <code>/kit create KitName</code> to save your current inventory configuration.</li>
-  <li>(Optional) Hold the item you want to represent the kit in selection GUIs and run: <code>/kit seticon KitName</code></li>
+  <li>Put the items in your inventory and hotbar, wear the armor and put an item in your offhand.</li>
+  <li>Run <code>/kit create NoDebuff</code>. Your inventory, armor, offhand and potion effects are saved.</li>
+  <li>Hold the item that should show the kit in menus and run <code>/kit seticon NoDebuff</code>.</li>
+  <li>Optional: give it a menu name with <code>/kit setdisplayname NoDebuff &lt;red&gt;No Debuff</code>.</li>
 </ol>
-
 <div class="alert alert-note">
-  <div class="alert-title">Kit Names are Case-Sensitive</div>
-  Note that <code>NoDebuff</code> and <code>nodebuff</code> are handled as two distinct kit profiles.
+  <div class="alert-title">Names</div>
+  The kit name is used in commands and files. The display name is what players see in menus, chat and tab completion. Write <code>&lt;smallcaps&gt;</code> in a display name for small capital letters, or turn on <code>small-caps.kit-names</code>.
 </div>
 
-<h2>Updating an Existing Kit</h2>
-<p>To overwrite a kit's item slots, arrange the new layout in your inventory and execute:</p>
-<pre><code>/kit setinv KitName</code></pre>
-<p>To modify only the GUI icon representation:</p>
-<pre><code># Hold the new icon item in your main hand, then:
-/kit seticon KitName</code></pre>
-
-<h2 id="build-mode">Build Mode (Kit and Arena Must Match)</h2>
-<p>Build mode marks whether a kit is used for block-building matches. Set it with:</p>
-<pre><code>/kit build &lt;name&gt; &lt;true|false&gt;</code></pre>
-<p>This must match the linked arena's build mode (<code>/arena build</code>). If they differ, matchmaking ignores the arena and players may see <strong>No arenas available for this kit</strong>.</p>
-
-<div class="alert alert-warning">
-  <div class="alert-title">Keep arena and kit build mode in sync</div>
-  <ul>
-    <li><strong>Build kit + build arena:</strong> <code>/kit build Bridge true</code> and <code>/arena build BridgeArena true</code></li>
-    <li><strong>Non-build kit + non-build arena:</strong> <code>/kit build NoDebuff false</code> and <code>/arena build Arena1 false</code></li>
-  </ul>
-  Use <code>/kit info &lt;name&gt;</code> to check the kit's build mode. Setting <code>/kit build &lt;name&gt; false</code> also clears the block whitelist.
-</div>
-
-<h2>Build-Compatible Kits (Block Whitelist)</h2>
-<p>For build kits, you can optionally restrict which block types players may place and break:</p>
-<pre><code>/kit build Bridge true
-# Hold the whitelist block (e.g. sandstone, glass) and run:
-/kit allowblock Bridge
-# Repeat for each block type you wish to whitelist</code></pre>
-<p><code>/kit allowblock</code> also enables build mode automatically. If the whitelist is empty, any block can be placed in a build-enabled arena. If blocks are whitelisted, only those types are allowed during combat.</p>
-<div class="alert alert-note">
-  <div class="alert-title">Fire and TNT Rules</div>
-  A build whitelist that includes any of <code>FLINT_AND_STEEL</code>, <code>FIRE_CHARGE</code>, <code>FIRE</code>, <code>SOUL_FIRE</code>, or <code>TNT</code> also permits ignition. This applies to both duels and FFA build arenas.
-</div>
-
-<h3>Kit Auto-Ignition (TNT &amp; Creepers)</h3>
-<p>Enable automatic ignition for kit matches using:</p>
-<pre><code>/kit autoignite &lt;name&gt; [true|false]</code></pre>
-<p>When auto-ignite is enabled for a kit:</p>
-<ul>
-  <li><strong>TNT Blocks:</strong> Placing a TNT block instantly primes it into a live <code>TNTPrimed</code> entity (80 ticks fuse countdown, primed sound, and damage attributed directly to the placing player).</li>
-  <li><strong>Creeper Spawn Eggs:</strong> Spawning a Creeper instantly ignites it into its white-flashing explosion countdown, and awards kill credit to the spawner if the blast eliminates an opponent.</li>
-</ul>
-
-<h3>No Fall Damage &amp; Crafting Settings</h3>
-<ul>
-  <li><code>/kit nofalldamage &lt;name&gt; [true|false]</code>: Toggles whether players take fall damage during matches using this kit.</li>
-  <li><code>/kit crafttable &lt;name&gt;</code>: Toggles crafting table usability during matches with this kit.</li>
-  <li><code>/kit bedwars &lt;name&gt; [true|false]</code>: Enables BedFight mechanics (also auto-enables build) for this kit.</li>
-  <li><code>/kit nohunger &lt;name&gt; [true|false]</code>: Toggles hunger suppression.</li>
-  <li><code>/kit bridge &lt;name&gt; [true|false]</code>: Toggles Bridge scoring mechanics.</li>
-  <li><code>/kit disablenaturalregen &lt;name&gt; [true|false]</code>: Disables natural health regeneration.</li>
-  <li><code>/kit nohealthindicator &lt;name&gt; [true|false]</code>: Hides below-name health indicator and refreshes nametags.</li>
-  <li><code>/kit uhcgaps | uhcgaps &lt;name&gt; [true|false]</code>: Toggles UHC gap apple handling.</li>
-</ul>
-
-<h3>BedFight Kits (How Matches Play)</h3>
-<p>Turn any kit into a BedFight kit with <code>/kit bedwars &lt;name&gt; [true|false]</code> (this also auto-enables build mode for the kit). The master switch is <code>bedfight.enabled</code>; names listed under <code>bedfight.kits</code> get their kit flag set automatically on enable. See <a href="configuration.html">Configuration Files</a> for the full <code>bedfight.*</code> block and <a href="advancements.html">Advancements</a> for the <code>BED_*</code> triggers.</p>
-<ul>
-  <li><strong>Beds:</strong> both team beds are scanned around the spawns when the match starts. Breaking your own bed is blocked and beds are immune to explosions.</li>
-  <li><strong>Fireballs:</strong> right-click to launch (consume on use, <code>fireball.cooldown-seconds</code> cooldown). Kills from impact or knockback count as fireball kills.</li>
-  <li><strong>TNT:</strong> placed TNT auto-primes when <code>tnt.auto-ignite</code> is true (<code>fuse-ticks: 80</code> default).</li>
-  <li><strong>Deaths:</strong> dying while your bed is alive starts a respawn countdown (<code>respawn-countdown-time: 3</code>) with temporary invulnerability. Dying after your bed is destroyed eliminates you. Win by eliminating the whole enemy team; winning after losing your own bed counts as a comeback.</li>
-  <li><strong>Void:</strong> falling below the arena void level triggers the void watcher (async poll, 2-second debounce per player).</li>
-  <li><strong>Commands:</strong> <code>bedfight.bed-break-commands</code> runs console commands on every bed break (<code>%player%</code>, <code>%team%</code>, <code>%enemyTeam%</code>). Party FFA matches never run BedFight logic.</li>
-</ul>
-
-<h3>Bridge Kits (How Matches Play)</h3>
-<p>Turn any kit into a Bridge kit with <code>/kit bridge &lt;name&gt; [true|false]</code>. Unlike BedFight there is no <code>bridge.kits</code> list: a duel becomes a Bridge duel only when the kit flag is on. See <a href="configuration.html">Configuration Files</a> for the full <code>bridge.*</code> block and <a href="advancements.html">Advancements</a> for the <code>BRIDGE_*</code> triggers.</p>
-<ul>
-  <li><strong>Scoring:</strong> leap into the enemy-side portal to score (checked in an 8-block radius with a center-plane fallback). Scoring freezes the match and ends the round; the registry is reset for the next round.</li>
-  <li><strong>Respawns:</strong> deaths and void falls respawn after <code>respawn-countdown-time: 3</code> inside a spawn cage with movement locked (<code>lock-to-spawn-during-countdown</code>, <code>spawn-cage</code>) and temporary invulnerability.</li>
-  <li><strong>Bow cooldown:</strong> bridge bow shots apply <code>bow-cooldown-seconds: 4.0</code> shown on the XP bar.</li>
-  <li><strong>Void:</strong> the void watcher ignores portal blocks so goal areas never cause false void kills.</li>
-  <li><strong>Shutouts:</strong> winning 5-0 without conceding fires shutout logic (used by Flawless Defense and Clean Sweep style advancements).</li>
-</ul>
-
-<h2>Kit Editor GUI (For Players)</h2>
-<p>Players can customize and rearrange item placements within their personal copy of a kit layout. This does not alter the base kit template generated by the administrator. Open the layout editor using:</p>
-<pre><code>/kiteditor          # Opens the kit selector GUI
-/kiteditor NoDebuff # Directly launches the editor workspace for NoDebuff</code></pre>
-<p>This editor provides a drag-and-drop workspace where players can save custom layouts for matchmaking queues.</p>
-
-<h3>VIP Preferences inside the Kit Editor</h3>
-<ul>
-  <li><strong>Armor Trimmer</strong>: Customizes patterns on armor pieces (Requires <code>shyamduels.practice.armortrimmer.use</code>).</li>
-  <li><strong>Shield Customizer</strong>: Applies layers and banner pattern options to shields (Requires <code>shyamduels.practice.shieldcustomizer.use</code>).</li>
-  <li><strong>Shulker Box Editor</strong>: Edits the items inside shulker boxes (Requires <code>shyamduels.practice.shulkereditor.use</code>).</li>
-  <li><strong>Virtual Enchanting</strong>: Applies enchants to gear (Requires <code>shyamduels.practice.enchanttable.use</code>).</li>
-</ul>
-<p>All virtual practice features can be inherited by granting the parent permission node <code>shyamduels.vip</code>.</p>
-
-<h2>Custom Kits Builder</h2>
-<p>The Custom Kits builder system enables players to assemble personalized kits from category selections. It matches players using base configs defined in the configuration files.</p>
-<ul>
-  <li>Players build customized configurations via <code>/kitcreator</code>.</li>
-  <li>Players choose or modify their custom profiles using <code>/customkits</code>.</li>
-  <li>Admins configure GUI categories and items via <code>/shyamduels customkits edit-category</code>.</li>
-</ul>
-
-<h2>Exhaustive Kit Setup Command Reference</h2>
-<p>Below is a complete reference guide of commands for registering, editing, and deleting kit configurations (requires <code>shyamduels.admin</code>):</p>
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Command</th>
-      <th>Syntax / Parameters</th>
-      <th>Functional Behavior</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>/kit create</code></td>
-      <td><code>/kit create &lt;name&gt;</code></td>
-      <td>Saves your current inventory, armor slots, offhand, and active effects as a new kit profile.</td>
-    </tr>
-    <tr>
-      <td><code>/kit delete</code></td>
-      <td><code>/kit delete &lt;name&gt;</code></td>
-      <td>Deletes the kit profile, clears linked arenas, and removes player customized layouts.</td>
-    </tr>
-    <tr>
-      <td><code>/kit setinv</code></td>
-      <td><code>/kit setinv &lt;name&gt;</code></td>
-      <td>Overwrites the kit's inventory items and armor layout to match your current inventory contents.</td>
-    </tr>
-    <tr>
-      <td><code>/kit seticon</code></td>
-      <td><code>/kit seticon &lt;name&gt;</code></td>
-      <td>Configures the GUI selection icon to your held item.</td>
-    </tr>
-    <tr>
-      <td><code>/kit allowblock</code></td>
-      <td><code>/kit allowblock &lt;name&gt;</code></td>
-      <td>Whitelists your held block material and enables build mode for the kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kit removeblock</code></td>
-      <td><code>/kit removeblock &lt;name&gt;</code></td>
-      <td>Removes your held block material from the build whitelist. Disables build mode when the list is empty.</td>
-    </tr>
-    <tr>
-      <td><code>/kit build</code></td>
-      <td><code>/kit build &lt;name&gt; &lt;true/false&gt;</code></td>
-      <td>Enables or disables build mode for the kit. Must match the linked arena (<code>/arena build</code>). <code>false</code> clears the block whitelist.</td>
-    </tr>
-    <tr>
-      <td><code>/kit setdisplayname</code></td>
-      <td><code>/kit setdisplayname &lt;name&gt; &lt;displayname&gt;</code></td>
-      <td>Configures the GUI display name of the kit (supports Kyori MiniMessage formatting).</td>
-    </tr>
-    <tr>
-      <td><code>/kit setitem</code></td>
-      <td><code>/kit setitem &lt;name&gt;</code></td>
-      <td>Sets the kit icon to your held item (including its display name) - the display name syncs from the held item.</td>
-    </tr>
-    <tr>
-      <td><code>/kit list</code></td>
-      <td><code>/kit list</code></td>
-      <td>Lists all registered kit configurations.</td>
-    </tr>
-    <tr>
-      <td><code>/kit info</code></td>
-      <td><code>/kit info &lt;name&gt;</code></td>
-      <td>Displays details about the kit, including inventory slots and whitelisted block list.</td>
-    </tr>
-    <tr>
-      <td><code>/kit matchstartpots</code></td>
-      <td><code>enable|disable|scan|list &lt;name&gt;</code></td>
-      <td>Controls match-start auto-potion scanning for a kit. Automatically splashes kit buffs (Speed II, Fire Resistance, etc.) on countdown start without consuming items from player inventory (see <code>match-start-potions.take-from-inventory</code> in config.yml).</td>
-    </tr>
-    <tr>
-      <td><code>/kit queuerounds</code></td>
-      <td><code>/kit queuerounds &lt;name&gt; &lt;rounds&gt; [ranked|unranked|all]</code></td>
-      <td>Sets default round count when this kit is queued. Specify <code>ranked</code> or <code>unranked</code> to set them separately, or omit to apply to all queues.</td>
-    </tr>
-    <tr>
-      <td><code>/kit kitroom</code></td>
-      <td><code>/kit kitroom &lt;name&gt;</code></td>
-      <td>Toggles whether this kit uses the Kit Room feature (players can grab extra items from a virtual chest during practice). Prints the current list of Kit Room kits.</td>
-    </tr>
-    <tr>
-      <td><code>/kit give</code></td>
-      <td><code>/kit give &lt;name&gt; &lt;player&gt;</code></td>
-      <td>Applies a kit to a player's inventory.</td>
-    </tr>
-    <tr>
-      <td><code>/kit load</code></td>
-      <td><code>/kit load &lt;name&gt;</code></td>
-      <td>Loads the kit into your inventory for editing.</td>
-    </tr>
-    <tr>
-      <td><code>/kit deleteeditedkits</code></td>
-      <td><code>/kit deleteeditedkits &lt;name&gt;</code></td>
-      <td>Clears all player-edited layouts saved for this kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kit setsaturation</code></td>
-      <td><code>/kit setsaturation &lt;name&gt; &lt;value&gt;</code></td>
-      <td>Sets food saturation applied when the kit is given.</td>
-    </tr>
-    <tr>
-      <td><code>/kit autoignite</code></td>
-      <td><code>/kit autoignite &lt;name&gt; [true|false]</code></td>
-      <td>Toggles or sets automatic TNT priming and Creeper ignition for matches using this kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kit nofalldamage</code></td>
-      <td><code>/kit nofalldamage &lt;name&gt; [true|false]</code></td>
-      <td>Toggles or sets fall damage immunity for players fighting with this kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kit crafttable</code></td>
-      <td><code>/kit crafttable &lt;name&gt;</code></td>
-      <td>Toggles crafting table usability during matches using this kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kit bedwars</code></td>
-      <td><code>/kit bedwars &lt;name&gt; [true|false]</code></td>
-      <td>Toggles BedWars mechanics for this kit (auto-enables build when enabling). Requires kit build flag.</td>
-    </tr>
-    <tr>
-      <td><code>/kit nohunger</code></td>
-      <td><code>/kit nohunger &lt;name&gt; [true|false]</code></td>
-      <td>Toggles hunger drain suppression during matches.</td>
-    </tr>
-    <tr>
-      <td><code>/kit bridge</code></td>
-      <td><code>/kit bridge &lt;name&gt; [true|false]</code></td>
-      <td>Toggles Bridge scoring/respawn mechanics for this kit.</td>
-    </tr>
-    <tr>
-      <td><code>/kit disablenaturalregen</code></td>
-      <td><code>/kit disablenaturalregen &lt;name&gt; [true|false]</code></td>
-      <td>Toggles natural health regeneration suppression (food-based healing).</td>
-    </tr>
-    <tr>
-      <td><code>/kit nohealthindicator</code></td>
-      <td><code>/kit nohealthindicator &lt;name&gt; [true|false]</code></td>
-      <td>Hides below-name health displays for this kit; refreshes nametags.</td>
-    </tr>
-    <tr>
-      <td><code>/kit uhcGaps | uhcgaps</code></td>
-      <td><code>/kit uhcgaps &lt;name&gt; [true|false]</code></td>
-      <td>Toggles UHC golden-apple gap handling for this kit.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
+<h2 id="change">Change a Kit</h2>
+<pre><code>/kit setinv NoDebuff     # save your current inventory as the kit
+/kit seticon NoDebuff    # use the item in your hand as the icon
+/kit setitem NoDebuff    # use the item in your hand as icon and name
+/kit load NoDebuff       # put the kit in your inventory to edit it
+/kit info NoDebuff       # see the kit's settings</code></pre>
+<p>When you change a kit, players keep their own layouts. Run <code>/kit deleteeditedkits NoDebuff</code> to reset every player's layout to the new kit.</p>
 <div class="alert alert-danger">
-  <div class="alert-title">Kit Deletion Warning</div>
-  Deleting a kit clears all customized player files associated with it from the database and removes all linked arena entries.
+  <div class="alert-title">Deleting a kit</div>
+  <code>/kit delete</code> removes the kit, all player layouts of it, and its arena links.
 </div>
 
-<h2 id="kit-categories">Kit Categories System</h2>
-<p class="page-lead">An enterprise-grade hierarchical categorization and auto-pagination system designed to declutter large kit rosters, streamline matchmaking navigation, and provide a polished user experience across all kit-related menus.</p>
-
-<h3>1. Architectural Overview &amp; Design Philosophy</h3>
-<p>Modern competitive PvP servers often feature dozens of distinct game modes and loadouts (such as NoDebuff, Debuff, Gapple, Combo, Sumo, BuildUHC, Boxing, FinalUHC, BedFight, Bridge, and Bow). Presenting 30+ kits in a single unorganized menu overwhelms players and impairs navigation speed.</p>
-
-<p>The <strong>Kit Category System</strong> introduces a structured <strong>Two-Tier Hierarchy</strong>:</p>
+<h2 id="rules">Kit Rules</h2>
+<p>Kits have rules like building, no fall damage, double jump, hunger and more. Kits can also be set to only show in ranked, duels or FFA. All of this is on its own page: <a href="match-rules.html">Match Rules &amp; Limits</a>.</p>
 <ul>
-  <li><strong>Tier 1 (Root Menu):</strong> Displays top-level <strong>Category Items</strong> (e.g. <code>PotPvP</code>, <code>Sword PvP</code>, <code>UHC &amp; Rod</code>, <code>Modern Combat</code>) alongside any remaining <em>Uncategorized Kits</em>.</li>
-  <li><strong>Tier 2 (Category Sub-Menu):</strong> Clicking a category item opens a dedicated sub-menu rendering only the kits assigned to that specific category, equipped with live queue statistics, sub-menu pagination, and a context-aware <code>◀ BACK</code> navigation button.</li>
+  <li>Build kits need build arenas. See <a href="arena-setup.html#build-mode">Build Arenas</a>.</li>
+  <li>Limit items and enchants players may take: <a href="match-rules.html#kit-limits">Kit Limits</a>.</li>
+  <li>Rounds for queue matches: <code>/kit queuerounds NoDebuff 3</code>.</li>
+  <li>Starting saturation: <code>/kit setsaturation NoDebuff 20</code>.</li>
+  <li>Crafting table button in the kit editor: <code>/kit crafttable NoDebuff</code>.</li>
 </ul>
 
-<div class="alert alert-note">
-  <div class="alert-title">Zero-Breaking Change Guarantee (Empty by Default)</div>
-  By default, <code>plugins/ShyamDuels/categories.yml</code> starts completely empty (<code>categories: {}</code>). When no categories are configured, all GUIs throughout the plugin automatically render in standard 1-level mode with zero overhead or configuration changes required.
-</div>
-
-<h3>2. Comprehensive GUI Integrations</h3>
-<p>The Category System is deeply integrated across all player-facing and administrative interfaces in ShyamDuels:</p>
-
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Interface</th>
-      <th>Trigger Command</th>
-      <th>Category Behavior &amp; Features</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Matchmaking Queue GUI</strong></td>
-      <td><code>/queue</code>, <code>/duels</code></td>
-      <td>
-        <ul>
-          <li>Root category icons display dynamic real-time player tallies (sum of all players queued and playing in that category).</li>
-          <li>Clicking a category opens the dedicated Category Queue GUI.</li>
-          <li>Individual kit slots retain real-time status indicators (<code>AVAILABLE</code>, <code>QUEUED</code>, <code>PRIMARY</code>) and support 1-click queue entry/exit.</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td><strong>Direct Duel Kit Selection</strong></td>
-      <td><code>/duel &lt;player&gt;</code>, <code>/1v1</code></td>
-      <td>
-        <ul>
-          <li>Preserves the challenged opponent's name, target UUID, and selected match rounds across all category drill-downs.</li>
-          <li>Interactive Skeleton Skull round counter button (Left-Click: +1, Right-Click: -1, Shift-Click: ±5) remains interactive in both root and sub-menus.</li>
-          <li>Clicking any kit immediately dispatches the duel invitation with the active round count.</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td><strong>Kit Editor Kit Picker</strong></td>
-      <td><code>/kiteditor</code> (aliases: <code>/editkit</code>, <code>/kitedit</code>)</td>
-      <td>
-        <ul>
-          <li>Category items are registered with custom <code>PersistentDataContainer</code> (PDC) identifiers.</li>
-          <li>Clicking a category drills into that category's kit picker view.</li>
-          <li>Supports the Custom Kit Creator shortcut item and returns to the root picker upon clicking <code>◀ BACK</code>.</li>
-        </ul>
-      </td>
-    </tr>
-    <tr>
-      <td><strong>Party Duel &amp; Battle Selection</strong></td>
-      <td><code>/party duel</code>, <code>/party vs</code></td>
-      <td>
-        <ul>
-          <li>Categorizes kit selection for Party vs Party, Party FFA, and Party Split team matches.</li>
-          <li>Maintains party ownership verification and Custom Kit integration.</li>
-        </ul>
-      </td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<h3>Which Sub-GUI Opens &amp; Where to Edit Its Layout</h3>
-<p>When a player clicks a category item, a dedicated sub-menu opens displaying the kits linked to that category. You can customize the sub-menu layout either <strong>globally</strong> via the menu YAML files or <strong>per-category</strong> directly inside each category's own YAML file:</p>
-
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Menu Trigger</th>
-      <th>Sub-GUI Opened on Category Click</th>
-      <th>Global Layout File</th>
-      <th>Per-Category Customization File</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>/queue</code></td>
-      <td><strong>Category Queue Sub-Menu</strong></td>
-      <td><code>plugins/ShyamDuels/menus/queue-kit.yml</code></td>
-      <td><code>plugins/ShyamDuels/categories/&lt;category&gt;.yml</code></td>
-    </tr>
-    <tr>
-      <td><code>/duel &lt;player&gt;</code></td>
-      <td><strong>Category Duel Sub-Menu</strong></td>
-      <td><code>plugins/ShyamDuels/menus/duel.yml</code></td>
-      <td><code>plugins/ShyamDuels/categories/&lt;category&gt;.yml</code></td>
-    </tr>
-    <tr>
-      <td><code>/kiteditor</code></td>
-      <td><strong>Category Kit Picker</strong></td>
-      <td><code>plugins/ShyamDuels/menus/kiteditor.yml</code></td>
-      <td><code>plugins/ShyamDuels/categories/&lt;category&gt;.yml</code></td>
-    </tr>
-    <tr>
-      <td><code>/party duel</code></td>
-      <td><strong>Party Category Selection</strong></td>
-      <td><code>plugins/ShyamDuels/menus/public-kits.yml</code></td>
-      <td><code>plugins/ShyamDuels/categories/&lt;category&gt;.yml</code></td>
-    </tr>
-    <tr>
-      <td><em>Category Display &amp; Details</em></td>
-      <td><strong>Category Icons &amp; Details</strong></td>
-      <td>-</td>
-      <td><code>plugins/ShyamDuels/categories/&lt;category&gt;.yml</code></td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-<div class="alert alert-note">
-  <div class="alert-title">Per-Category YAML System (Maximum Flexibility)</div>
-  Every category has its own dedicated file (e.g. <code>plugins/ShyamDuels/categories/potpvp.yml</code>). You can customize the icon, title, lore, linked kits, and optionally specify unique sub-menu settings (custom title, custom GUI size, custom glass border color, and custom slots) for that specific category!
-</div>
-
-<h3>How to Toggle Between Global and Per-Category Layout</h3>
-<p>You can easily switch any category between the <strong>Global Default Layout</strong> (configured in <code>menus/queue-kit.yml</code> and <code>menus/duel.yml</code>) and a <strong>Per-Category Custom Layout</strong> in two ways:</p>
-
-<h4>Method 1: The <code>sub-menu.enabled</code> Toggle (Recommended)</h4>
-<p>Inside <code>plugins/ShyamDuels/categories/&lt;category_id&gt;.yml</code>, use the <code>enabled</code> boolean:</p>
-
-<p><strong>A. To use the Global Default Layout:</strong></p>
-<pre><span class="lang-badge">yaml</span><code># Global Mode: Inherits global theme from menus/queue-kit.yml
-sub-menu:
-  enabled: false</code></pre>
-
-<p><strong>B. To use a Custom Per-Category Layout:</strong></p>
-<pre><span class="lang-badge">yaml</span><code># Per-Category Mode: Activates unique design overrides for this category
-sub-menu:
+<h3 id="match-start-potions">Potions at match start</h3>
+<p>The kit's splash potions (like Speed or Fire Resistance) can be thrown on the player when the match starts.</p>
+<pre><code>/kit matchstartpots NoDebuff scan     # find the potions in the kit
+/kit matchstartpots NoDebuff enable
+/kit matchstartpots NoDebuff list
+/kit matchstartpots NoDebuff disable</code></pre>
+<pre><code>match-start-potions:
   enabled: true
-  title: "&lt;gradient:#FF1D54:#FF7B00&gt;PotPvP Queue&lt;/gradient&gt; &8| &7&lt;mode&gt;"
-  size: 54
-  border: RED_STAINED_GLASS_PANE
-  kit-slots: [10, 11, 12, 13, 14, 15, 16]</code></pre>
+  delay_seconds: 1
+  take-from-inventory: true   # use the potion from the inventory
+  blocked-effects: [poison, slowness, weakness, instant_damage, ...]</code></pre>
 
-<h4>Method 2: Omit or Include the <code>sub-menu:</code> Section</h4>
+<h3 id="auto-ignite">TNT and creepers</h3>
+<p><code>/kit autoignite &lt;kit&gt;</code> lights TNT right when it is placed, and makes creepers from spawn eggs explode right away. The player who placed them gets the kill. If a build kit's block list has flint and steel, fire charge, fire or TNT, players may also light fires.</p>
+
+<h3 id="bedfight">BedFight kits</h3>
+<p><code>/kit bedwars &lt;kit&gt;</code> turns a kit into BedFight. It also turns build on.</p>
 <ul>
-  <li><strong>Global Mode:</strong> Simply do not include the <code>sub-menu:</code> section in the category's YAML file. It will automatically inherit all global styles.</li>
-  <li><strong>Custom Mode:</strong> Add the <code>sub-menu:</code> section whenever you want custom borders, sizes, or slots for that category.</li>
+  <li>Each team has a bed near its spawn. You cannot break your own bed. Explosions do not break beds.</li>
+  <li>While your bed is alive, you come back after <code>bedfight.respawn-countdown-time</code> seconds. After it is broken, dying means you are out.</li>
+  <li>Right click fireballs to throw them. Placed TNT lights by itself when <code>bedfight.tnt.auto-ignite</code> is true.</li>
+  <li>Settings are under <code>bedfight:</code> in <code>config.yml</code>.</li>
 </ul>
 
-<div class="alert alert-tip">
-  <div class="alert-title">Instant Hot-Reload</div>
-  After editing any category YAML file, apply changes live with: <code>/kit category reload</code>
-</div>
-
-<h3>3. Auto-Pagination Engine</h3>
-<p>Both root menus and category sub-menus are powered by an intelligent, mathematical pagination engine (<code>GuiPagination</code>):</p>
+<h3 id="bridge">Bridge kits</h3>
+<p><code>/kit bridge &lt;kit&gt;</code> turns a kit into Bridge.</p>
 <ul>
-  <li><strong>Dynamic Page Calculation:</strong> Computes <code>totalPages = ceil(itemCount / contentSlotsPerPage)</code> on the fly based on the target menu's configured slot array.</li>
-  <li><strong>Safe Page Clamping:</strong> Automatically bounds the requested page between <code>0</code> and <code>totalPages - 1</code>, preventing out-of-bounds GUI exceptions.</li>
-  <li><strong>Adaptive Navigation Bar:</strong>
-    <ul>
-      <li>When total pages &gt; 1, renders Previous Page (<code>◀</code>), Page Information indicator (<code>Page X of Y</code>), and Next Page (<code>▶</code>) controls in their configured slots.</li>
-      <li>When inside a category sub-menu, automatically injects a <code>◀ BACK</code> button allowing players to instantly return to the root category selection.</li>
-    </ul>
-  </li>
+  <li>Jump into the other team's portal to score. The round ends and everyone goes back to their spawn.</li>
+  <li>After a death, players wait <code>bridge.respawn-countdown-time</code> seconds in a cage at their spawn.</li>
+  <li>Bows have a cooldown (<code>bridge.bow-cooldown-seconds</code>) shown on the XP bar.</li>
+  <li>Settings are under <code>bridge:</code> in <code>config.yml</code>.</li>
 </ul>
 
-<h3>4. Hierarchical Depth &amp; Sub-Category Support</h3>
-<p>A frequent question among server administrators is whether categories can contain sub-categories:</p>
+<h2 id="kit-editor">Kit Editor (for Players)</h2>
+<p>Players can move items around in their own copy of a kit. This does not change your kit.</p>
+<pre><code>/kiteditor            # pick a kit
+/kiteditor NoDebuff   # edit NoDebuff right away</code></pre>
+<p>Players save with the save button or <code>/kiteditor save</code>. You can set a separate place for the editor with <code>/sd setkiteditor</code>. Editor settings are under <code>kiteditor:</code> in <code>config.yml</code>.</p>
+<p>VIP players also get these tools in the editor and kit room:</p>
 <ul>
-  <li><strong>The 2-Level Standard:</strong> In competitive Minecraft PvP, player UX research overwhelmingly indicates that a <strong>2-Tier Hierarchy</strong> (Root Categories &rarr; Kits) provides the highest retention and lowest bounce rate. Players can navigate to any kit within exactly two clicks (Click Category &rarr; Click Kit to Queue).</li>
-  <li><strong>Sub-Category Compatibility:</strong> The underlying <code>KitCategory</code> architecture supports arbitrary hierarchical grouping. If your network requires multi-level nested folders (e.g. <code>Competitive</code> &rarr; <code>PotPvP</code> &rarr; <code>NoDebuff</code>), each category ID acts as a distinct routing node.</li>
+  <li><strong>Armor trimmer</strong>: <code>shyamduels.practice.armortrimmer.use</code></li>
+  <li><strong>Shield customizer</strong>: <code>shyamduels.practice.shieldcustomizer.use</code></li>
+  <li><strong>Shulker box editor</strong>: <code>shyamduels.practice.shulkereditor.use</code></li>
+  <li><strong>Enchant table</strong>: <code>shyamduels.practice.enchanttable.use</code></li>
 </ul>
+<p><code>shyamduels.vip</code> gives all four.</p>
 
-<h3>5. Step-by-Step: Creating &amp; Designing Category UI</h3>
-<p>Follow these steps to create, style, and populate your kit categories with custom icons, colors, and live counter lores:</p>
-
+<h2 id="kit-room">Kit Rooms</h2>
+<p>A kit room is a menu full of items. In the kit editor, players can take items from it to build their layout. You can make more than one kit room, so each kit can have its own items.</p>
 <ol class="steps">
-  <li>
-    <strong>Create the Category:</strong><br/>
-    Execute the creation command specifying a unique identifier key and initial display name:
-    <pre><code>/kit category create potpvp &#FF5555&amp;lPotPvP &amp;7Kits</code></pre>
-  </li>
-  <li>
-    <strong>Set the Category GUI Icon:</strong><br/>
-    Hold any item in your main hand (including <strong>Nexo 3D custom items</strong>, items with <strong>CustomModelData</strong>, or custom heads) and execute:
-    <pre><code>/kit category seticon potpvp</code></pre>
-  </li>
-  <li>
-    <strong>Style the Display Name (Gradients &amp; Hex Colors):</strong><br/>
-    You can update the category title at any time using MiniMessage tags or Hex codes:
-    <pre><code>/kit category setname potpvp &lt;gradient:#FF1D54:#FF7B00&gt;&lt;b&gt;PotPvP Modes&lt;/b&gt;&lt;/gradient&gt;</code></pre>
-  </li>
-  <li>
-    <strong>Link Kits to the Category:</strong><br/>
-    Add existing registered kits into this category:
-    <pre><code>/kit category addkit potpvp NoDebuff
-/kit category addkit potpvp Debuff
-/kit category addkit potpvp Gapple</code></pre>
-  </li>
-  <li>
-    <strong>Customize Lore &amp; UI Appearance in <code>categories.yml</code>:</strong><br/>
-    Open <code>plugins/ShyamDuels/categories.yml</code> to fine-tune lore lines, add live counter placeholders, and specify fixed GUI slots:
-    <pre><span class="lang-badge">yaml</span><code>categories:
-  potpvp:
-    display-name: "&lt;gradient:#FF1D54:#FF7B00&gt;&lt;b&gt;PotPvP Modes&lt;/b&gt;&lt;/gradient&gt;"
-    icon:
-      material: SPLASH_POTION
-      custom-model-data: 1001
-      # nexo: "potpvp_icon"
-    slot: 11 # Specific slot in GUI (or -1 for automatic placement)
-    lore:
-      - "&7Competitive potion combat modes."
-      - ""
-      - "&fKits Included: &e&lt;kits_count&gt;"
-      - "&fQueued: &a&lt;queued&gt; &7| &fPlaying: &b&lt;playing&gt;"
-      - ""
-      - "&eClick to browse kits!"
-    kits:
-      - "nodebuff"
-      - "debuff"
-      - "gapple"</code></pre>
-  </li>
-  <li>
-    <strong>Reload and Verify:</strong><br/>
-    Apply configuration changes instantly in-game without rebooting:
-    <pre><code>/kit category reload</code></pre>
-    Open <code>/queue</code> or <code>/duel &lt;player&gt;</code> to test your new category layout.
-  </li>
+  <li>Turn the kit room on for a kit: <code>/kit kitroom NoDebuff true</code>. It opens the <code>default</code> room.</li>
+  <li>Fill the default room: <code>/sd edit-kitroom</code>. Put items in the menu and close it.</li>
+  <li>To give a kit its own room, make one: <code>/sd kitroom create crystal</code>. Add a room name at the end to copy it: <code>/sd kitroom create crystal default</code>.</li>
+  <li>Fill it: <code>/sd kitroom edit crystal</code></li>
+  <li>Link the kit to it: <code>/kit kitroom Crystal crystal</code></li>
 </ol>
-
-<h3>5. How Kit and Category Ordering Works (Replacing data/order.yml)</h3>
-<p>You can easily control how normal kits, categories, and glass panes look in every GUI using clean YAML files:</p>
-
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>What You Want to Do</th>
-      <th>How to Configure It</th>
-      <th>Example</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Command</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr>
-      <td><strong>Set Category Slot in Main Menus</strong></td>
-      <td>Set <code>slot: &lt;number&gt;</code> in <code>categories/&lt;id&gt;.yml</code> or use <code>/kit category setslot</code>. Use <code>-1</code> for automatic order.</td>
-      <td><code>/kit category setslot potpvp 11</code></td>
-    </tr>
-    <tr>
-      <td><strong>Order Kits Inside a Category</strong></td>
-      <td>The list order under <code>kits:</code> inside <code>categories/&lt;id&gt;.yml</code> directly controls the slot order inside the sub-menu.</td>
-      <td><pre><span class="lang-badge">yaml</span><code>kits:
-  - "NoDebuff" # 1st kit
-  - "Debuff"   # 2nd kit
-  - "Gapple"   # 3rd kit</code></pre></td>
-    </tr>
-    <tr>
-      <td><strong>Normal (Uncategorized) Kits (Hybrid Mode)</strong></td>
-      <td>Kits not assigned to any category appear directly in the main menu alongside category folders. Clicking a normal kit starts the match immediately without opening a sub-menu.</td>
-      <td>Main Menu: <code>[PotPvP Category] [Sumo (Normal Kit)]</code></td>
-    </tr>
-    <tr>
-      <td><strong>Alternating Slots (Kit &rarr; Glass Pane &rarr; Kit)</strong></td>
-      <td>In <code>menus/queue-kit.yml</code> (or in category <code>sub-menu.kit-slots</code>), list only alternate slot numbers. Extra slots will stay as glass panes!</td>
-      <td><pre><span class="lang-badge">yaml</span><code>kit-slots: [10, 12, 14, 16]
-# Slots 11, 13, 15 will have glass panes!</code></pre></td>
-    </tr>
-    <tr>
-      <td><strong>1-Click Migration from <code>data/order.yml</code></strong></td>
-      <td>Run <code>/kit category importorder &lt;id&gt; [name]</code>. It reads your old order from <code>data/order.yml</code> and creates a category with that exact kit order.</td>
-      <td><code>/kit category importorder ranked Ranked Kits</code></td>
-    </tr>
+    <tr><td><code>/kit kitroom &lt;kit&gt; [true|false]</code></td><td>Turns the kit room on or off for a kit.</td></tr>
+    <tr><td><code>/kit kitroom &lt;kit&gt; &lt;room&gt;</code></td><td>Turns it on and picks which room the kit opens.</td></tr>
+    <tr><td><code>/sd edit-kitroom [room]</code></td><td>Edits a room. Without a name, the default room.</td></tr>
+    <tr><td><code>/sd kitroom create &lt;name&gt; [copy-from]</code></td><td>Makes a room, empty or copied.</td></tr>
+    <tr><td><code>/sd kitroom edit &lt;room&gt;</code></td><td>Edits a room.</td></tr>
+    <tr><td><code>/sd kitroom delete &lt;room&gt;</code></td><td>Deletes a room. Its kits go back to the default room. The default room cannot be deleted.</td></tr>
+    <tr><td><code>/sd kitroom list</code></td><td>Lists rooms and their kits.</td></tr>
   </tbody>
 </table>
 </div>
+<p>The default room is saved in <code>menus/kitroom_items.yml</code>. Other rooms are in <code>menus/kitrooms/&lt;room&gt;.yml</code>. The menu layout is <code>menus/kitroom.yml</code>. <a href="match-rules.html#kit-limits">Kit limits</a> also apply to items taken from a kit room.</p>
 
-<h3>6. In-Game Admin Command Reference</h3>
-<p>All category administration is managed under the base command <code>/kit category</code> (or aliases <code>/kits category</code>, <code>/shyamkits category</code>). All arguments feature intelligent context-aware tab completion:</p>
+<h2 id="custom-kits">Custom Kits</h2>
+<p>Players can build their own kits from items you pick.</p>
+<ul>
+  <li><code>/kitcreator</code> opens the builder.</li>
+  <li><code>/customkits</code> opens their custom kits, to play or edit.</li>
+  <li>You choose the items with <code>/sd edit-customkits</code>.</li>
+  <li>You choose which match rules players may turn on: <a href="match-rules.html#custom-kit-rules">Custom Kit Rules</a>.</li>
+</ul>
+<pre><code>custom-kits:
+  enabled: true
+  base-kit-name: custom
+  default-unlocked-kits: 3       # slots every player has
+  hide-from-public-menus: false</code></pre>
+<p>More slots need <code>customkits.unlock.&lt;slot&gt;</code> or <code>customkits.unlock.all</code>.</p>
 
-<div class="table-wrap">
-<table>
-  <thead>
-    <tr>
-      <th>Command Syntax</th>
-      <th>Permission</th>
-      <th>Description &amp; Examples</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>/kit category create &lt;id&gt; &lt;displayName&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Creates a new category. Display names support MiniMessage tags, Hex codes (<code>&#RRGGBB</code>), and legacy color codes (<code>&amp;c</code>).<br/>
-        <em>Example:</em> <code>/kit category create potpvp &amp;c&amp;lPotPvP &amp;7Kits</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category delete &lt;category&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Deletes the specified category. Any kits linked to the category are safely detached and return to uncategorized status without data loss.<br/>
-        <em>Example:</em> <code>/kit category delete potpvp</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category setname &lt;category&gt; &lt;displayName&gt;</code> (alias: <code>rename</code>)</td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Renames an existing category's formatted display title.<br/>
-        <em>Example:</em> <code>/kit category setname potpvp &lt;gradient:#FF1D54:#FF7B00&gt;&lt;b&gt;Ranked PotPvP&lt;/b&gt;&lt;/gradient&gt;</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category seticon &lt;category&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Sets the category icon to the item you are holding in your hand (supports custom 3D models).<br/>
-        <em>Example:</em> Hold a potion and type <code>/kit category seticon potpvp</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category setpermission &lt;category&gt; &lt;perm|none&gt;</code> (alias: <code>setperm</code>)</td></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Sets a permission required for players to open this category in Queue, Duel, Kit Editor, and Party menus. Use <code>none</code> to remove permission requirement.<br/>
-        <em>Example:</em> <code>/kit category setpermission potpvp shyamduels.category.potpvp</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category addkit &lt;category&gt; &lt;kit&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Adds a kit into a category.<br/>
-        <em>Example:</em> <code>/kit category addkit potpvp NoDebuff</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category removekit &lt;category&gt; &lt;kit&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Removes a kit from a category.<br/>
-        <em>Example:</em> <code>/kit category removekit potpvp NoDebuff</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category setslot &lt;category&gt; &lt;slot&gt;</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Pins a category to an exact slot in the main selection GUI (use <code>-1</code> for auto placement).<br/>
-        <em>Example:</em> <code>/kit category setslot potpvp 11</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category importorder &lt;category&gt; [display]</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Automatically migrates your existing kit order from <code>data/order.yml</code> into a new category file.<br/>
-        <em>Example:</em> <code>/kit category importorder ranked Ranked Kits</code>
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category list</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Shows all categories and their kits in chat.
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category reload</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Reloads all category files instantly without restarting server.
-      </td>
-    </tr>
-    <tr>
-      <td><code>/kit category help</code></td>
-      <td><code>shyamduels.admin</code></td>
-      <td>
-        Shows category command help in chat.
-      </td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2 id="kit-categories">Kit Categories</h2>
+<p>With many kits, you can sort them into categories, like PotPvP or Sword. The menu then shows the categories first. A click on a category opens its kits. Kits not in a category still show in the main menu.</p>
+<p>Categories work in the queue menu, the <code>/duel</code> kit menu, the kit editor and party menus. With no categories, menus look normal.</p>
 
-<h3>7. Per-Category Configuration File Structure (categories/&lt;id&gt;.yml)</h3>
-<p>Each category is saved in its own file under <code>plugins/ShyamDuels/categories/&lt;id&gt;.yml</code>. Below is an easy example configuration:</p>
+<h3 id="category-setup">Make a category</h3>
+<ol class="steps">
+  <li>Make it: <code>/kit category create potpvp &lt;red&gt;PotPvP</code></li>
+  <li>Hold an item and set the icon: <code>/kit category seticon potpvp</code></li>
+  <li>Add kits: <code>/kit category addkit potpvp NoDebuff</code></li>
+  <li>Optional: put it in a fixed slot: <code>/kit category setslot potpvp 11</code> (<code>-1</code> = automatic)</li>
+  <li>Optional: only show it to some players: <code>/kit category setpermission potpvp shyamduels.category.potpvp</code></li>
+</ol>
+<p>To move your old kit order into a category, run <code>/kit category importorder ranked Ranked Kits</code>. It reads <code>data/order.yml</code>.</p>
 
-<pre><span class="lang-badge">yaml</span><code># ==============================================================================
-# Category Configuration: potpvp.yml
-# Path: plugins/ShyamDuels/categories/potpvp.yml
-# ==============================================================================
-
-id: "potpvp"
-display-name: "&lt;gradient:#FF1D54:#FF7B00&gt;&lt;b&gt;PotPvP Modes&lt;/b&gt;&lt;/gradient&gt;"
-slot: 11 # Slot in main menu (-1 for auto placement)
-
-# Optional Permission: Players need this permission to open this category (leave blank for everyone)
-permission: "shyamduels.category.potpvp"
-
-# Category Icon (supports Nexo 3D items, CustomModelData, or regular items):
+<h3 id="category-file">Category files</h3>
+<p>Each category has its own file in <code>plugins/ShyamDuels/categories/&lt;id&gt;.yml</code>. Edit it and run <code>/kit category reload</code>.</p>
+<pre><code>id: "potpvp"
+display-name: "&lt;gradient:#FF1D54:#FF7B00&gt;&lt;b&gt;PotPvP&lt;/b&gt;&lt;/gradient&gt;"
+slot: 11
+permission: ""                # empty = everyone can see it
 icon:
   material: SPLASH_POTION
-  custom-model-data: 1001
+  # custom-model-data: 1001
   # nexo: "potpvp_icon"
-  # item-model: "minecraft:custom_potion"
-
-# Lore shown on the category item in the menu:
 lore:
-  - "&7Competitive potion fighting modes."
+  - "&amp;7Potion fighting modes."
   - ""
-  - "&fKits: &e&lt;kits_count&gt;"
-  - "&fQueued: &a&lt;queued&gt; &7| &fPlaying: &b&lt;playing&gt;"
-  - ""
-  - "&eClick to view kits!"
-
-# List of kits inside this category:
-kits:
+  - "&amp;fKits: &amp;e&lt;kits_count&gt;"
+  - "&amp;fQueued: &amp;a&lt;queued&gt; &amp;7| &amp;fPlaying: &amp;b&lt;playing&gt;"
+kits:                         # this order is the order in the menu
   - "NoDebuff"
   - "Debuff"
-  - "Gapple"
-
-# Optional Custom Sub-Menu Design (leave out to use default menus/queue-kit.yml):
+# Optional own layout for this category's menu. Leave out to use menus/queue-kit.yml.
 sub-menu:
   enabled: true
-  title: "&lt;gradient:#FF1D54:#FF7B00&gt;PotPvP Queue&lt;/gradient&gt; &8| &7&lt;mode&gt;"
+  title: "PotPvP Queue"
   size: 54
   border: RED_STAINED_GLASS_PANE
-  kit-slots:
-    - 10
-    - 11
-    - 12
-    - 13
-    - 14
-    - 15
-    - 16
-</code></pre>
+  kit-slots: [10, 12, 14, 16]   # skipped slots stay glass</code></pre>
+<p>An old single <code>categories.yml</code> file is still read.</p>
 
-<h3>8. Supported Placeholders in Category Lore</h3>
-<p>The following dynamic placeholders are evaluated at runtime when category items are rendered in menus:</p>
-
+<h3 id="category-placeholders">Category lore placeholders</h3>
 <div class="table-wrap">
 <table>
-  <thead>
-    <tr>
-      <th>Placeholder</th>
-      <th>Replacement Value</th>
-      <th>Example Output</th>
-    </tr>
-  </thead>
+  <thead><tr><th>Placeholder</th><th>Shows</th></tr></thead>
   <tbody>
-    <tr>
-      <td><code>&lt;category_name&gt;</code>, <code>&lt;name&gt;</code></td>
-      <td>The formatted display name of the category.</td>
-      <td><code>PotPvP Kits</code></td>
-    </tr>
-    <tr>
-      <td><code>&lt;category_id&gt;</code>, <code>&lt;id&gt;</code></td>
-      <td>The internal YAML identifier key of the category.</td>
-      <td><code>potpvp</code></td>
-    </tr>
-    <tr>
-      <td><code>&lt;kits_count&gt;</code>, <code>&lt;count&gt;</code></td>
-      <td>The total count of registered public kits in the category.</td>
-      <td><code>3</code></td>
-    </tr>
-    <tr>
-      <td><code>&lt;queued&gt;</code></td>
-      <td>The live sum of all players queued across all kits in this category.</td>
-      <td><code>12</code></td>
-    </tr>
-    <tr>
-      <td><code>&lt;playing&gt;</code></td>
-      <td>The live sum of all players actively in matches across all kits in this category.</td>
-      <td><code>28</code></td>
-    </tr>
-    <tr>
-      <td><code>&lt;opponent&gt;</code></td>
-      <td>The opponent player's name (active in Duel Kit Selection).</td>
-      <td><code>Player123</code></td>
-    </tr>
-    <tr>
-      <td><code>&lt;rounds&gt;</code></td>
-      <td>The currently selected duel round count (active in Duel Kit Selection).</td>
-      <td><code>3</code></td>
-    </tr>
+    <tr><td><code>&lt;category_name&gt;</code>, <code>&lt;name&gt;</code></td><td>Category name</td></tr>
+    <tr><td><code>&lt;category_id&gt;</code>, <code>&lt;id&gt;</code></td><td>Category id</td></tr>
+    <tr><td><code>&lt;kits_count&gt;</code>, <code>&lt;count&gt;</code></td><td>Number of kits</td></tr>
+    <tr><td><code>&lt;queued&gt;</code></td><td>Players queued in its kits</td></tr>
+    <tr><td><code>&lt;playing&gt;</code></td><td>Players fighting in its kits</td></tr>
+    <tr><td><code>&lt;opponent&gt;</code>, <code>&lt;rounds&gt;</code></td><td>Opponent and rounds, in the <code>/duel</code> menu</td></tr>
   </tbody>
 </table>
 </div>
+
+<h2 id="commands">Kit Commands</h2>
+<p>See <a href="commands.html#kit">Commands</a> for every <code>/kit</code> and <code>/kit category</code> command.</p>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="gate-setup.html">
     <span class="page-nav-label">Previous Page</span>
-    <span class="page-nav-title">Gate Setup Guide</span>
+    <span class="page-nav-title">Gate Setup</span>
   </a>
-  <a class="page-nav-link next" href="party-system.html">
+  <a class="page-nav-link next" href="match-rules.html">
     <span class="page-nav-label">Next Page</span>
-    <span class="page-nav-title">Party System Guide</span>
+    <span class="page-nav-title">Match Rules &amp; Limits</span>
   </a>
 </div>
 
