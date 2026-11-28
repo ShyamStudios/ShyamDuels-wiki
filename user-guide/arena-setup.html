@@ -202,7 +202,8 @@
 
 <h2 id="fake-world-borders">Arena World Border</h2>
 <p>Players in a match, and their spectators, see a world border around the arena. It is only shown to them. The real world border does not change, and lobby players see the normal border.</p>
-<p>The border is a square made from the two corners (and the center, if set). It needs both corners.</p>
+<p>The border is a square made from the two corners (and the center, if set). It needs both corners. Spawns and FFA spawns are always inside it.</p>
+<p>A player who is outside the border (for example after a teleport) does not see it until they walk back inside, so they never get stuck with a red screen. The console then shows a warning with the arena name. Check that the corners cover the whole play area.</p>
 <pre><code>world-border:
   enabled: true
   padding: 0.0        # extra blocks on each side

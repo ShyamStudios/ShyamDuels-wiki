@@ -98,6 +98,7 @@
     <tr><td><code>%shyamduels_wins%</code></td><td>Integer</td><td>Total ranked match victories.</td></tr>
     <tr><td><code>%shyamduels_losses%</code></td><td>Integer</td><td>Total ranked match defeats.</td></tr>
     <tr><td><code>%shyamduels_wl%</code></td><td>Decimal</td><td>Wins divided by losses (for example <code>1.5</code>).</td></tr>
+    <tr><td><code>%shyamduels_winrate%</code></td><td>Decimal</td><td>Win rate in percent (for example <code>66.67</code>).</td></tr>
     <tr><td><code>%shyamduels_killstreak%</code></td><td>Integer</td><td>Current consecutive kills (resets on death).</td></tr>
     <tr><td><code>%shyamduels_best_killstreak%</code></td><td>Integer</td><td>All-time highest consecutive kill record.</td></tr>
     <tr><td><code>%shyamduels_winstreak%</code></td><td>Integer</td><td>Current consecutive matchmaking victories.</td></tr>
@@ -240,7 +241,8 @@
     <tr><td><code>%shyamduels_queue_count%</code></td><td>Integer</td><td>Number of kits the player is currently queued for (multi-queue).</td></tr>
     <tr><td><code>%shyamduels_queue_players%</code></td><td>Integer</td><td>Total players currently queued inside your active kit queue.</td></tr>
     <tr><td><code>%shyamduels_queue_playing%</code></td><td>Integer</td><td>Total players currently in active matches inside your active kit queue.</td></tr>
-    <tr><td><code>%shyamduels_players%</code></td><td>Integer</td><td>Total online players on the server.</td></tr>
+    <tr><td><code>%shyamduels_players%</code></td><td>Integer</td><td>Online players shown in the tab list. With <a href="configuration.html#tab-worlds"><code>hide-other-worlds</code></a> and tab world lists or world isolation, players in other worlds are left out.</td></tr>
+    <tr><td><code>%shyamduels_players_total%</code></td><td>Integer</td><td>All online players on the server.</td></tr>
     <tr><td><code>%shyamduels_queue_elapsed%</code></td><td>Integer</td><td>Seconds the player has been in queue.</td></tr>
     <tr><td><code>%shyamduels_queue_kits%</code></td><td>String</td><td>Comma-separated list of kits the player is queued for.</td></tr>
     <tr><td><code>%shyamduels_queue_kit_colored%</code> / <code>%shyamduels_queue_kit_display%</code></td><td>String</td><td>Queued kit with colors / plain display name variants.</td></tr>
@@ -250,6 +252,9 @@
     <tr><td><code>%shyamduels_queue_extra%</code></td><td>String</td><td>Extra queue context string.</td></tr>
     <tr><td><code>%shyamduels_is_queued%</code></td><td>boolean</td><td>Alias for whether the player is queued.</td></tr>
     <tr><td><code>%shyamduels_health_merged%</code></td><td>String</td><td>Cached merged health hearts (see <code>placeholders.health-merged</code> in config; also usable in tab below-name).</td></tr>
+    <tr><td><code>%shyamduels_hearts%</code></td><td>String</td><td>Health in hearts, in half steps (20 health = <code>10</code>, 19 = <code>9.5</code>).</td></tr>
+    <tr><td><code>%shyamduels_golden_hearts%</code></td><td>String</td><td>Absorption in hearts. In the below-name line, a segment with it is hidden at 0.</td></tr>
+    <tr><td><code>%shyamduels_max_hearts%</code></td><td>String</td><td>Max health in hearts.</td></tr>
     <tr><td><code>%shyamduels_nametag%</code></td><td>String</td><td>TextDisplay nametag text for the player.</td></tr>
   </tbody>
 </table>
@@ -582,6 +587,78 @@
   </tbody>
 </table>
 </div>
+
+<h3 id="elo-position">Elo position</h3>
+<p>The player's own place by elo. Players with the same elo share a place, and only players with a ranked match are counted. The place is loaded in the background and refreshed every <code>leaderboard-refresh-seconds</code>, and right away after the player's elo changes. It shows <code>placeholders.empty</code> for a moment the first time, and when the player has no ranked match.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Placeholder</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>%shyamduels_elo_position%</code></td><td>Integer</td><td>Place by overall elo, for example <code>6</code>.</td></tr>
+    <tr><td><code>%shyamduels_&lt;kit&gt;_elo_position%</code></td><td>Integer</td><td>Place by elo in that kit.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Places after <code>position-max</code> (100000) show <code>position-over</code> (<code>100000+</code>).</p>
+
+<h3 id="ranked-aliases">Ranked aliases</h3>
+<p>Other names for the same values. Wins and losses only count ranked matches unless <code>elo.match-types</code> in <code>ranks.yml</code> turns on more match types.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Alias</th><th>Same as</th></tr></thead>
+  <tbody>
+    <tr><td><code>%shyamduels_rank_win%</code>, <code>%shyamduels_rank_lose%</code>, <code>%shyamduels_rank_winrate%</code></td><td><code>wins</code>, <code>losses</code>, <code>winrate</code></td></tr>
+    <tr><td><code>%shyamduels_rank_win_&lt;kit&gt;%</code>, <code>%shyamduels_rank_lose_&lt;kit&gt;%</code>, <code>%shyamduels_rank_winrate_&lt;kit&gt;%</code></td><td><code>&lt;kit&gt;_wins</code>, <code>&lt;kit&gt;_losses</code>, <code>&lt;kit&gt;_winrate</code></td></tr>
+    <tr><td><code>%shyamduels_elo_&lt;kit&gt;%</code>, <code>%shyamduels_rank_&lt;kit&gt;%</code></td><td><code>&lt;kit&gt;_elo</code>, <code>&lt;kit&gt;_rank</code></td></tr>
+    <tr><td><code>%shyamduels_rank_top%</code>, <code>%shyamduels_rank_overall%</code>, <code>%shyamduels_rank_top_&lt;kit&gt;%</code></td><td><code>elo_position</code>, <code>&lt;kit&gt;_elo_position</code></td></tr>
+    <tr><td><code>%shyamduels_ranktop_&lt;stat&gt;_&lt;n&gt;_name%</code>, <code>%shyamduels_ranktop_&lt;kit&gt;_&lt;stat&gt;_&lt;n&gt;_value%</code></td><td><code>top_&lt;stat&gt;_&lt;n&gt;_name</code>, <code>top_&lt;kit&gt;_&lt;stat&gt;_&lt;n&gt;_value</code> (every leaderboard placeholder)</td></tr>
+    <tr><td><code>%shyamduels_rank_kd%</code>, <code>%shyamduels_rank_elo_kd%</code>, <code>%shyamduels_rank_kd_&lt;kit&gt;%</code>, <code>%shyamduels_rank_elo_kd_&lt;kit&gt;%</code></td><td><code>kd</code>, <code>&lt;kit&gt;_kd</code></td></tr>
+    <tr><td><code>%shyamduels_rank_elo_bar%</code>, <code>%shyamduels_rank_elo_progressbar%</code>, and the same with <code>_&lt;kit&gt;</code></td><td><code>elo_bar</code>, <code>&lt;kit&gt;_elo_bar</code></td></tr>
+    <tr><td><code>%shyamduels_progress_rank%</code>, <code>%shyamduels_progress_rank_&lt;kit&gt;%</code></td><td><code>elo_percent</code>, <code>&lt;kit&gt;_elo_percent</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="ranked-extra">Rank progress, best rank and top player</h3>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Placeholder</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>%shyamduels_progress_elo_rank%</code></td><td>String</td><td>Elo and the first Elo of the next rank, for example <code>1250/1300</code>. Just the Elo at the top rank.</td></tr>
+    <tr><td><code>%shyamduels_progress_elo_rank_&lt;kit&gt;%</code></td><td>String</td><td>The same for a kit.</td></tr>
+    <tr><td><code>%shyamduels_best_rank%</code></td><td>String</td><td>The player's highest kit rank, from kits with at least one counted match. <code>Unranked</code> without one.</td></tr>
+    <tr><td><code>%shyamduels_best_rank_colored%</code></td><td>String</td><td>The same with the rank's colors.</td></tr>
+    <tr><td><code>%shyamduels_best_rank_kit%</code></td><td>String</td><td>The kit of that rank, or <code>placeholders.none</code>.</td></tr>
+    <tr><td><code>%shyamduels_best_rank_elo%</code></td><td>Integer</td><td>The Elo in that kit.</td></tr>
+    <tr><td><code>%shyamduels_rank_topoverall%</code></td><td>String</td><td>First place on the overall Elo board. Also <code>rank_topoverall_name</code>.</td></tr>
+    <tr><td><code>%shyamduels_rank_topoverall_elo%</code></td><td>Integer</td><td>Their Elo.</td></tr>
+    <tr><td><code>%shyamduels_rank_topoverall_winrate%</code></td><td>Decimal</td><td>Their win rate in percent.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="progression">Ranked progression</h3>
+<p>Used with <a href="elo-ranks.html#progression">ranked progression</a>. With it off, the status is the kit rank and the others show <code>status.done</code>.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Placeholder</th><th>Type</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>%shyamduels_rank_status_&lt;kit&gt;%</code></td><td>String</td><td>Placement, recalibration or promotion progress, else the rank. Formats from <code>ranked-progression.status</code>.</td></tr>
+    <tr><td><code>%shyamduels_rank_status%</code></td><td>String</td><td>The same for the kit the player is playing (duel or FFA) or queued for, else the overall colored rank.</td></tr>
+    <tr><td><code>%shyamduels_rank_placement_&lt;kit&gt;%</code></td><td>String</td><td>Placement matches played, for example <code>3/10</code>, or <code>Done</code>.</td></tr>
+    <tr><td><code>%shyamduels_rank_recalibrating_&lt;kit&gt;%</code></td><td>String</td><td>Recalibration matches played, for example <code>1/3</code>, or <code>Done</code>.</td></tr>
+    <tr><td><code>%shyamduels_rank_promotion_&lt;kit&gt;%</code></td><td>String</td><td>Promotion series wins, for example <code>1/3</code>, or <code>Done</code>.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="legacy">Colors for other plugins</h3>
+<p>Add <code>_legacy</code> to the end of any ShyamDuels placeholder to get the same value with classic <code>&sect;</code> colors instead of MiniMessage, for example <code>%shyamduels_rank_colored_legacy%</code> or <code>%shyamduels_rank_status_nodebuff_legacy%</code>. Use it in plugins that do not read MiniMessage, such as DeluxeMenus and older scoreboard or hologram plugins.</p>
+
+<h3 id="in-messages">Placeholders in messages and menus</h3>
+<p>Messages in <code>lang/messages.yml</code> can use any PlaceholderAPI placeholder, for example <code>%shyamduels_rank_status_nodebuff%</code> or <code>%luckperms_prefix%</code>. They are filled in for the player who gets the message. The ShyamDuels values of a message (<code>{player}</code>, <code>{kit}</code>, ...) are filled in first.</p>
+<p>The match start card (<code>duel.prematch</code>) also has the kit-style names <code>{kit}</code>, <code>{kit_sprite}</code>, <code>{kit_elo}</code>, <code>{kit_rank}</code>, <code>{kit_rank_colored}</code>, <code>{kit_wins}</code> and <code>{kit_losses}</code> for the opponent, next to <code>{opponent}</code>, <code>{elo}</code>, <code>{rank}</code>, <code>{wins}</code> and <code>{losses}</code>.</p>
+<p>In DeluxeMenus, use the placeholders in <code>display_name</code>, <code>lore</code> and <code>menu_title</code> as usual, with <code>_legacy</code> for colored values. Leaderboards load in the background, so give the item <code>update: true</code> and the menu an <code>update_interval</code> if a board can be empty the first time a menu opens.</p>
 <h2 id="recent-matches">Recent matches</h2>
 <p>Read from match history, so <code>match-history.enabled</code> must be on. Values update as soon as a match ends.</p>
 <div class="table-wrap">
@@ -615,6 +692,9 @@
     <tr><td><code>%shyamduels_opponent_max_health%</code></td><td>Decimal</td><td>Opponent max health in hearts.</td></tr>
     <tr><td><code>%shyamduels_queued_&lt;kit&gt;%</code></td><td>Integer</td><td>Players queued for a kit (all modes and types).</td></tr>
     <tr><td><code>%shyamduels_playing_&lt;kit&gt;%</code></td><td>Integer</td><td>Players in matches of a kit.</td></tr>
+    <tr><td><code>%shyamduels_rank_queue_&lt;kit&gt;%</code></td><td>Integer</td><td>Players in the ranked queue of a kit.</td></tr>
+    <tr><td><code>%shyamduels_rank_playing_&lt;kit&gt;%</code></td><td>Integer</td><td>Players in ranked matches of a kit. Also <code>rank_queue_playing_&lt;kit&gt;</code>.</td></tr>
+    <tr><td><code>%shyamduels_rank_queue_count%</code></td><td>Integer</td><td>Players in any ranked queue.</td></tr>
     <tr><td><code>%shyamduels_active_duels%</code></td><td>Integer</td><td>Duels running now.</td></tr>
     <tr><td><code>%shyamduels_free_arenas%</code></td><td>Integer</td><td>Duel arenas free now.</td></tr>
     <tr><td><code>%shyamduels_ffa_arena%</code></td><td>String</td><td>FFA arena the player is in.</td></tr>
@@ -631,6 +711,8 @@
   leaderboard-refresh-seconds: 60
   empty: "---"
   none: "None"
+  position-max: 100000      # elo positions after this show position-over
+  position-over: "{max}+"
   form-length: 5
   form-win: "&amp;aW"
   form-loss: "&amp;cL"
@@ -672,7 +754,7 @@
     <tr><td><code>%shyamduels_tier_best%</code>, <code>%shyamduels_tier_best_color%</code>, <code>%shyamduels_tier_best_tag%</code></td><td>String</td><td>Highest tier across all kits (includes icon).</td></tr>
     <tr><td><code>%shyamduels_tier_best_icon%</code></td><td>String</td><td>Display icon or MiniMessage sprite of the highest tier.</td></tr>
     <tr><td><code>%shyamduels_tier_best_name%</code></td><td>String</td><td>Raw name of highest tier (without icon).</td></tr>
-    <tr><td><code>%shyamduels_tier_current%</code>, <code>%shyamduels_tier_current_tag%</code></td><td>String</td><td>Current kit tier (in duel arena or while queued) or best tier (in lobby).</td></tr>
+    <tr><td><code>%shyamduels_tier_current%</code>, <code>%shyamduels_tier_current_tag%</code></td><td>String</td><td>Current kit tier (in duel arena or while queued; queued for several kits, they take turns) or best tier (in lobby).</td></tr>
     <tr><td><code>%shyamduels_tier_current_icon%</code></td><td>String</td><td>Display icon or sprite of current tier.</td></tr>
     <tr><td><code>%shyamduels_tier_current_name%</code></td><td>String</td><td>Raw name of current tier.</td></tr>
     <tr><td><code>%shyamduels_tier_icon_&lt;kit&gt;%</code></td><td>String</td><td>Tier icon or sprite for a specific kit.</td></tr>

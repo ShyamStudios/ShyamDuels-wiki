@@ -111,9 +111,16 @@
     <tr><td>37</td><td>FIGHT title on early start</td><td>On</td></tr>
     <tr><td>38</td><td>Win flight</td><td>Off</td></tr>
     <tr><td>39</td><td><a href="spectating.html">Spectator camera and follow</a></td><td>On</td></tr>
+    <tr><td>40</td><td><a href="spectating.html#camera">Hold sneak to look around</a></td><td>On</td></tr>
+    <tr><td>41</td><td><a href="spectating.html#camera">Armor stand spectator camera</a></td><td>On</td></tr>
+    <tr><td>42</td><td><a href="placeholders.html#elo-position">Elo position placeholders</a></td><td>On</td></tr>
+    <tr><td>43</td><td><a href="placeholders.html#placeholder-config"><code>position-max</code> raised from 10000 to 100000</a> (a value you changed is kept)</td><td>On</td></tr>
+    <tr><td>44</td><td><a href="configuration.html#waits"><code>/leave</code> loss animation and countdown cancel</a>, <a href="configuration.html#locator-bar">locator bar colour</a></td><td>Off</td></tr>
+    <tr><td>45</td><td><a href="configuration.html#lobby-sounds">Quiet lobby</a> (<code>lobby-sounds</code>)</td><td>Off</td></tr>
   </tbody>
 </table></div>
-<p>The match effects (death animation, round launch, health indicator, start elevator, saturation bar, win flight) are explained on <a href="match-effects.html">Match Effects</a>. <code>lang/messages.yml</code> is updated the same way (now version 28): new messages are added and your edits are kept.</p>
+<p>The match effects (death animation, round launch, health indicator, start elevator, saturation bar, win flight) are explained on <a href="match-effects.html">Match Effects</a>. <code>lang/messages.yml</code> is updated the same way (now version 32, which adds the <a href="spectating.html#ffa">FFA spectate</a> messages): new messages are added and your edits are kept.</p>
+<p>Other files are updated the same way: <code>ranks.yml</code> version 2 adds <a href="elo-ranks.html#progression">ranked progression</a> (off), <code>sounds.yml</code> version 5 adds <code>gui.dialog-click</code>, <code>tab/display.yml</code> version 4 adds the per-world tab list settings (empty, so nothing changes), and version 5 adds <a href="configuration.html#tab-worlds"><code>hide-other-worlds</code></a> (on, only does something with world lists or world isolation) and <code>ping-spoof</code> (off). Version 6 adds <a href="configuration.html#tab-refresh"><code>name-refresh-ticks</code></a> (1 s) and <code>nametags.refresh-ticks</code> (2 s), so changed tab names and nametags show up quickly, and empty <a href="configuration.html#match-affixes">match tab prefixes</a>. Your below-name lines are kept; new installs show hearts. Version 7 adds <a href="configuration.html#queue-icons"><code>queue-icon-rotate-seconds</code></a> (3) and empty <a href="configuration.html#nametag-worlds">nametag world lists</a>, which make nametags follow the tab list's worlds.</p>
 
 <h3 id="menus-after-update">Menus after an update</h3>
 <p>Menu files get new buttons, but new buttons may have no slot in your old layout. For example the Effects, Matchmaking and Join Messages buttons in <code>menus/player-settings.yml</code>, and the custom kit rule buttons in <code>menus/customkits-settings.yml</code>. Give them a free <code>slot</code> to show them. Dialog menus show them without changes.</p>

@@ -106,7 +106,7 @@
 <h2 id="config-yml">config.yml</h2>
 
 <h3 id="basics">Basics</h3>
-<pre><code>config-version: 39   # do not change
+<pre><code>config-version: 43   # do not change
 License: ""          # your licence key
 debug: false         # extra console lines, for example why the start elevator was skipped
 server:
@@ -160,6 +160,18 @@ server:
   block-end-gateway: true</code></pre>
 <p>Stops players in lobby and arena worlds, matches and spectating from using portals. Players in other worlds are not affected. The message is <code>general.portal-blocked</code>.</p>
 
+<h3 id="locator-bar">Locator bar colour</h3>
+<pre><code>locator-bar-color:
+  enabled: true
+  color: '#FF5555'</code></pre>
+<p>Gives every player dot on the locator bar (1.21.6+ clients) the same colour, instead of a team colour or a colour made from the UUID. It works the same for offline-mode (cracked) players. Only players in practice worlds see the change. Whether the bar shows at all is the <code>locator-bar</code> game rule under the lobby and arena world rules. Needs PacketEvents.</p>
+
+<h3 id="lobby-sounds">Quiet lobby</h3>
+<pre><code>lobby-sounds:
+  mute-others: true
+  categories: [PLAYERS, HOSTILE, NEUTRAL]</code></pre>
+<p>Players in lobby worlds (<code>lobby.world</code>, <code>lobby.worlds</code>) do not hear other players and mobs: footsteps, hits, eating and mob noises. Their own sounds, music, weather and plugin sounds still play. <code>categories</code> are the sound categories that are muted: <code>PLAYERS</code>, <code>HOSTILE</code>, <code>NEUTRAL</code>, <code>BLOCKS</code>, <code>AMBIENT</code> or <code>VOICE</code>. Arenas, FFA and other worlds are not changed. Off after an update; new installs have it on. Needs PacketEvents.</p>
+
 <h3 id="enabled-worlds">Enabled worlds</h3>
 <pre><code>enabled-worlds:
   lobby: [spawn]
@@ -184,8 +196,14 @@ server:
 <h3 id="waits">Waits</h3>
 <pre><code>leavefight:
   delay: 1   # seconds before /leavefight teleports
+  loss-animation: true
+  countdown-cancel:
+    enabled: true
+    teleport-delay: 3
 spawn:
   delay: 1   # seconds before /spawn teleports</code></pre>
+<p><code>loss-animation</code>: <code>/leave</code> in a running match ends it like a normal loss. The leaver dies in the arena and gets the DEFEAT title, and the opponent gets the VICTORY title and the normal end delay before spawn. The whole match goes to the opponent, even in a best of 3. Off means the old forfeit, which sends both players to spawn at once.</p>
+<p><code>countdown-cancel</code>: <code>/leave</code> during the countdown before round 1 of a 1v1 cancels the match. Nobody wins, and nothing is saved to stats, Elo or match history. The opponent sees an <strong>Opponent Resigned</strong> title (<code>duel.title.opponent-resigned</code>), and both go to spawn after <code>teleport-delay</code> seconds. A <code>/leave</code> in a later round's countdown is a normal forfeit.</p>
 
 <h3 id="inventory-resync">Inventory resync</h3>
 <pre><code>inventory-resync:
@@ -236,7 +254,7 @@ spawn:
 
 <h3 id="spectate">Spectate</h3>
 <pre><code>spectate:
-  camera: {enabled: true, distance: 4.0, height: 1.5, smoothing: 0.25, idle-resume-seconds: 5}
+  camera: {enabled: true, distance: 4.0, height: 1.5, smoothing: 0.25, hold-sneak-to-look: true, idle-resume-seconds: 5, entity: ARMOR_STAND}
   follow: {enabled: true, unfollow-sneak-seconds: 3}</code></pre>
 <p>See <a href="spectating.html">Spectating</a>.</p>
 
@@ -472,6 +490,39 @@ performance:
   <li><code>tab/scoreboard.yml</code>: lobby and match scoreboards.</li>
   <li><code>tab/animations.yml</code>: tab animations.</li>
 </ul>
+<p>The tab list can be limited to some worlds in <code>tab/display.yml</code>:</p>
+<pre><code>tablist:
+  enabled-worlds: []    # worlds with the ShyamDuels tab list, empty = every world
+  disabled-worlds: []   # worlds where vanilla or another plugin shows the tab list</code></pre>
+<p>In a world without it, the ShyamDuels layout and header are removed and the normal player list comes back. This is checked on join, on world change and on <code>/sd reload-tab</code>.</p>
+<pre id="tab-worlds"><code>tablist:
+  hide-other-worlds: true
+  ping-spoof:
+    enabled: true
+    value: 0</code></pre>
+<p><code>hide-other-worlds</code>: the tab list only lists players who are in those worlds, or in the practice worlds when <a href="world-isolation.html">world isolation</a> is on. <code>%shyamduels_players%</code> counts the same players, and <code>%shyamduels_players_total%</code> counts everyone online. With no world lists and no isolation, everyone is listed.</p>
+<p><code>ping-spoof</code>: every player slot shows this latency, so all ping bars look the same. The <code>%ping%</code> text still shows the real ping.</p>
+<pre id="tab-refresh"><code>tablist:
+  name-refresh-ticks: 20   # tab names, 20 = 1 s
+nametags:
+  refresh-ticks: 40        # nametags, 40 = 2 s</code></pre>
+<p>How often placeholders in tab names and nametags are read again. When a name changes (a new rank, a DeluxeTags tag, ...) it is sent to everyone right away, no <code>/sd reload-tab</code> needed. Only names that changed are sent.</p>
+<pre id="match-affixes"><code>match-layout:
+  player-prefix: ''        # e.g. '%luckperms_prefix% '
+  player-suffix: ''        # e.g. ' %deluxetags_tag%'</code></pre>
+<p>Text put before and after every player name in the match tab, for fighters and spectators. Placeholders are read for that player, and colours stay inside the prefix. To put them somewhere else, use <code>%prefix%</code> and <code>%suffix%</code> in the match formats.</p>
+<pre id="below-name-hearts"><code>belowname-objective:
+  per-world:
+    Arenas:
+      fancy-value: &lt;#FF1D54&gt;❤ %shyamduels_hearts% | &lt;#FFFA45&gt;❤ %shyamduels_golden_hearts%
+      value: '%shyamduels_hearts%'</code></pre>
+<p>The line under the name in arenas shows hearts: 20 health is <code>10</code>, 19 health is <code>9.5</code>. Golden hearts are hidden when the player has none. Use <code>%player_health_rounded%</code> to show health points instead.</p>
+<pre id="queue-icons"><code>queue-icon-rotate-seconds: 3</code></pre>
+<p>A player queued for more than one gamemode (for example Sword and Crystal) gets their kit icons in turn, a few seconds each: in the tab list, on the spinning queue item and the line above the name, and in <code>%shyamduels_tier_current%</code>. Set <code>0</code> to always show the first queued gamemode.</p>
+<pre id="nametag-worlds"><code>nametags:
+  enabled-worlds: []    # e.g. ['spawn', 'Arenas']
+  disabled-worlds: []</code></pre>
+<p>Worlds where ShyamDuels shows nametags and the line under the name. With both lists empty, nametags follow the tab list's worlds (<code>tablist.enabled-worlds</code> / <code>disabled-worlds</code>). In other worlds ShyamDuels removes its nametags, so another plugin's nametags work there, also after a world change.</p>
 <p>Nametags use text displays by default (<code>nametags.mode: text-display</code>), which have no dark background. Set <code>mode: scoreboard</code> for normal Minecraft nametags. In <code>tab/scoreboard.yml</code>, <code>async-placeholders: true</code> reads PlaceholderAPI off the main thread. Set it to <code>false</code> if an expansion gives errors.</p>
 
 <h2 id="items">items/ Files</h2>
@@ -497,7 +548,14 @@ performance:
     sound: "BLOCK_NOTE_BLOCK_PLING"
     volume: 1.0
     pitch: 1.0</code></pre>
-<p>Set <code>enabled: false</code> to mute one sound.</p>
+<p>Set <code>enabled: false</code> to mute one sound. <code>sound</code> takes a vanilla name (<code>UI_BUTTON_CLICK</code>) or a sound key such as <code>minecraft:ui.button.click</code> or a resource pack sound.</p>
+<p>Every button in a dialog menu plays <code>gui.dialog-click</code>:</p>
+<pre><code>gui:
+  dialog-click:
+    enabled: true
+    sound: "UI_BUTTON_CLICK"
+    volume: 0.5
+    pitch: 1.0</code></pre>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="advancements.html">

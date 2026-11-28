@@ -57,4 +57,4 @@ Open [`index.html`](index.html) in a browser.
 - **Required plugins:** FastAsyncWorldEdit, packetevents, LuckPerms, PlaceholderAPI
 - **Optional:** Nexo, FancyNpcs, SkinsRestorer, UltimateAdvancementAPI
 - **Database:** SQLite (default) or MySQL (`database.yml`)
-- **Config version:** 39, messages version 28
+- **Config version:** 43, messages version 30, ranks.yml version 2

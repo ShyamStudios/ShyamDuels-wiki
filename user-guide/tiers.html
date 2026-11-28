@@ -130,7 +130,7 @@
 
 <h2 id="rating">Rating</h2>
 <p>Every kit rating starts at 1500. After a counted 1v1 match, the winner gains rating and the loser loses rating. Beating a stronger player gives more. The first 5 matches in a kit change the rating faster and show as "Unplaced".</p>
-<p><code>counted-matches</code> sets which matches count. By default ranked queue, <code>/duel</code>, rematches and tier tests count. Unranked queue does not. Party, FFA, tournament and custom kit matches never count. <code>rating.same-opponent-daily-limit</code> (10) stops two players from farming each other.</p>
+<p><code>counted-matches</code> sets which matches count. By default ranked queue, <code>/duel</code>, rematches and tier tests count. Unranked queue does not. Party, FFA, tournament and custom kit matches never count. <code>rating.same-opponent-daily-limit</code> (10) stops two players from farming each other. Two players on the same IP address get no rating change while <code>elo.anti-farm.block-same-ip</code> is on (<code>tiers.same-ip-blocked</code>). See <a href="elo-ranks.html#same-ip">Same IP</a> for the bypass.</p>
 
 <h2 id="readiness">Progress Bars</h2>
 <p>Each kit page in <code>/tiers</code> shows five bars. A test opens when every <em>needed</em> bar is full. Hover a bar to see how to fill it.</p>
@@ -154,7 +154,7 @@
   <li>Tests are first to <code>tier-test.first-to</code> (3).</li>
   <li><code>tier-test.opponents</code>: <code>CHALLENGERS</code> (other players taking a test), <code>TESTERS</code> (staff only) or <code>BOTH</code> (default). If nobody is in the test queue, it also looks in the kit's normal queues.</li>
   <li>Staff with <code>shyamduels.tiers.tester</code> wait as testers with <code>/tiers tester &lt;kit&gt;</code>. Their own rating does not change by default (<code>tester-rating-changes</code>).</li>
-  <li>Two players with the <strong>same IP address</strong> cannot test each other. The test does not count (<code>tiers.test-same-ip-blocked</code>).</li>
+  <li>Two players with the <strong>same IP address</strong> are never paired for a test, and a test between them does not count (<code>tiers.test-same-ip-blocked</code>).</li>
   <li>After a test, a player plays <code>matches-between-tests</code> (3) ranked matches before the next test. <code>retry-cooldown-minutes</code> adds a wait after a lost test.</li>
   <li>A new tier shows a <strong>TIER EARNED!</strong> title (<code>tiers.tier-up</code> in <code>messages.yml</code>).</li>
   <li>A player one round from winning sees <strong>Match Point!</strong> instead of FIGHT (<code>duels.round.match-point</code> in <code>config.yml</code>).</li>

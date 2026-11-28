@@ -138,7 +138,7 @@ loss     = base-loss x 2 x expected x your rank's loss-multiplier</code></pre>
     enabled: true
     cooldown-hours: 2          # time window for the two rules below
     max-wins-per-opponent: 5   # wins against the same player that count
-    block-same-ip: true        # no Elo for players with the same IP
+    block-same-ip: true        # no Elo, tier rating or progression between players with the same IP
   progress-bar:                # %shyamduels_elo_bar%
     length: 10
     completed-symbol: "■"
@@ -146,6 +146,48 @@ loss     = base-loss x 2 x expected x your rank's loss-multiplier</code></pre>
     completed-color: "&lt;#00FF88&gt;"
     uncompleted-color: "&lt;#555555&gt;"</code></pre>
 <p>Matches that do not change Elo still count kills and deaths. FFA never changes Elo. Reload with <code>/sd reload-ranks</code>.</p>
+<p id="same-ip"><code>block-same-ip</code> also stops <a href="tiers.html#rating">tier ratings</a> and <a href="#progression">ranked progression</a> from moving between two players on one IP address, and they cannot be paired for a <a href="tiers.html#tier-tests">tier test</a>. Kills and deaths still count. To test with alts, let a player skip the rule with <code>/sd sameipbypass &lt;player&gt; [on|off]</code> (saved, online players) or the <code>shyamduels.bypass.same-ip</code> permission.</p>
+
+<h3 id="ranked-rounds">Rounds in ranked matches</h3>
+<p>Each kit can have its own number of rounds for ranked queue matches, separate from unranked:</p>
+<pre><code>/kit queuerounds NoDebuff 3 ranked
+/kit queuerounds NoDebuff 1 unranked</code></pre>
+<p>Without <code>ranked</code> or <code>unranked</code> the amount is used for both. Kits without a setting use <code>rounds.ranked</code> and <code>rounds.unranked</code> in <code>config.yml</code>.</p>
+
+<h2 id="progression">Ranked Progression</h2>
+<p>Optional extras on top of kit Elo: placement matches, recalibration after time away, Elo decay, promotion series and a progress action bar. Everything is per kit and in <code>ranks.yml</code> under <code>ranked-progression</code>. It is off by default, and with it off Elo and ranks work exactly as before. A count set to <code>0</code> turns that part off.</p>
+<pre><code>ranked-progression:
+  enabled: false
+  placement-matches: 10
+  recalibration-days: 14
+  recalibration-matches: 3
+  decay-days: 7
+  decay-per-day: 10
+  decay-min-elo: 1000
+  promotion-matches: 3
+  status:
+    placement: "&lt;gray&gt;Placement {current}/{total}&lt;/gray&gt;"
+    recalibrating: "&lt;yellow&gt;Recalibrating {current}/{total}&lt;/yellow&gt;"
+    promotion: "{rank} &lt;gold&gt;Promotion {wins}/{total}&lt;/gold&gt;"
+    ranked: "{rank}"
+    done: "Done"
+  actionbar:
+    enabled: false
+    seconds: 4
+    format: "&lt;white&gt;{kit}&lt;/white&gt; &lt;dark_gray&gt;|&lt;/dark_gray&gt; {status} &lt;dark_gray&gt;|&lt;/dark_gray&gt; {bar} &lt;white&gt;{elo}&lt;/white&gt;&lt;gray&gt;/{next_elo}&lt;/gray&gt; {change}"</code></pre>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+  <tbody>
+    <tr><td>Placements</td><td>A player's first <code>placement-matches</code> ranked matches in a kit are placements. Elo changes as usual, but the status shows <em>Placement 3/10</em> instead of the rank.</td></tr>
+    <tr><td>Recalibration</td><td>A kit not played in ranked for <code>recalibration-days</code> needs <code>recalibration-matches</code> matches before its rank shows again. Elo still changes.</td></tr>
+    <tr><td>Decay</td><td>After <code>decay-days</code> without a ranked match in a kit, that kit loses <code>decay-per-day</code> Elo for each further day, never below <code>decay-min-elo</code> (or <code>elo.min-elo</code> if that is higher). It is applied while the player is online: on join and every 30 minutes. Leaderboards show the lower Elo once the player has joined.</td></tr>
+    <tr><td>Promotion series</td><td>A win that would cross into the next rank stops one Elo below it and starts a series. The player then needs <code>promotion-matches</code> wins to move up. Wins in the series give no Elo, a loss takes Elo as usual and ends the series. After the last win the player moves to the first Elo of the next rank.</td></tr>
+    <tr><td>Action bar</td><td>After a ranked match the player sees the kit, status, progress bar and Elo change for <code>seconds</code>. It works even with <code>enabled: false</code>. It is skipped when the player turned action bars off in their settings, and in kits where <a href="tiers.html">tiers</a> show their own match chat.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Placements and recalibration only change what the status shows; they do not change how much Elo a match gives. The messages are in <code>lang/messages.yml</code> under <code>ranked-progression</code>. Progress is saved in the <code>player_ranked_progress</code> table. The placeholders are listed on <a href="placeholders.html#progression">Placeholders</a>.</p>
 
 <h2 id="ranks">Default Ranks</h2>
 <div class="table-wrap">

@@ -83,6 +83,7 @@
   <tbody>
     <tr><td><code>/spectate</code></td><td>Opens the live matches menu. Aliases: <code>/spec</code>, <code>/watch</code>.</td></tr>
     <tr><td><code>/spectate &lt;player&gt;</code></td><td>Follows the player. If they are in a match, you start watching it now. If not, you join their next match when it starts. Run it again to stop following.</td></tr>
+    <tr><td><code>/spectate &lt;kit&gt;</code></td><td>Watches the FFA arena of that kit, also while nobody is playing. See <a href="#ffa">Spectating FFA</a>.</td></tr>
     <tr><td><code>/spectate leave</code></td><td>Stops spectating and following, and sends you back to the lobby. Alias: <code>/spectate exit</code>.</td></tr>
     <tr><td><code>/spectatorleave</code></td><td>Same as <code>/spectate leave</code>. Alias: <code>/spectateleave</code>.</td></tr>
     <tr><td><code>/spawn</code></td><td>Also stops spectating and following.</td></tr>
@@ -96,37 +97,66 @@
 
 <h2 id="camera">Automatic Camera</h2>
 <p>When you watch a match, your view is attached to a camera that follows the player you watch and turns to keep their opponent in view. The camera moves smoothly and goes over walls when a wall would block the view.</p>
+<p>The camera is an invisible armor stand that only the spectator can see. Set <code>entity: DISPLAY</code> to use a display entity instead.</p>
 <div class="table-wrap">
 <table>
   <thead><tr><th>Control</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td>Double jump (press jump twice)</td><td>Switches to the next player in the match.</td></tr>
-    <tr><td>Sneak</td><td>Leaves the camera so you can fly around freely.</td></tr>
-    <tr><td>Stay still for a few seconds</td><td>The automatic camera comes back (<code>idle-resume-seconds</code>).</td></tr>
+    <tr><td>Hold sneak</td><td>Look around and fly freely while you hold it.</td></tr>
+    <tr><td>Let go of sneak</td><td>The automatic camera comes back at once.</td></tr>
   </tbody>
 </table>
 </div>
 <p>When the player you watch is eliminated, the camera moves to another player who is still alive. Bedrock players keep the normal spectator view.</p>
+<p>Set <code>hold-sneak-to-look: false</code> for the old controls: tap sneak for a free camera, and it goes back to auto after you stay still for <code>idle-resume-seconds</code>.</p>
 <pre><code>spectate:
   camera:
     enabled: true
     distance: 4.0             # blocks behind the watched player
     height: 1.5               # blocks above the watched player
     smoothing: 0.25           # 0.05 to 1.0, lower is smoother, higher reacts faster
-    idle-resume-seconds: 5    # seconds without moving before the free camera goes back to auto</code></pre>
+    hold-sneak-to-look: true  # free camera only while sneak is held
+    idle-resume-seconds: 5    # only with hold-sneak-to-look: false
+    entity: ARMOR_STAND       # ARMOR_STAND (smoothest) or DISPLAY</code></pre>
 
 <h2 id="follow">Following a Player</h2>
 <p><code>/spectate &lt;player&gt;</code> follows that player. You are moved into each match they start, including FFA. This also works when the player is in the lobby: you get a message, and you join their match as soon as it starts.</p>
+<p>When their duel starts, or when you spectate someone who is already in a duel, you get a <strong>Preparing Duel</strong> title and chat line. Change them in <code>spectate.preparing</code> in <code>lang/messages.yml</code>.</p>
 <p>You stop following when you:</p>
 <ul>
   <li>run <code>/spectate &lt;player&gt;</code> again,</li>
   <li>run <code>/spectate leave</code>, <code>/spectatorleave</code> or <code>/spawn</code>,</li>
-  <li>hold sneak for <code>unfollow-sneak-seconds</code> while spectating.</li>
+  <li>hold sneak for <code>unfollow-sneak-seconds</code>, only when <code>hold-sneak-to-look</code> is off or the camera is off.</li>
 </ul>
 <pre><code>spectate:
   follow:
     enabled: true
     unfollow-sneak-seconds: 3   # 0 turns the sneak hold off</code></pre>
+
+<h2 id="ffa">Spectating FFA</h2>
+<p><code>/spectate &lt;kit&gt;</code> takes you to the FFA arena of that kit (the arena's linked kit or one of its allowed kits). If several arenas have the kit, you go to the busiest one. The camera only follows players who play that kit. While nobody is playing you can fly around the arena, and the camera picks up the first player who joins. Tab completion lists the kits that have an FFA arena. An online player with exactly that name wins over a kit.</p>
+<p>While you watch an FFA player:</p>
+<ul>
+  <li>When they get a kill, you see who they killed and their killstreak.</li>
+  <li>When they die, you see who killed them (or that they died).</li>
+  <li>With <code>ffa.dead-rejoin</code> on, you stay on them when they come back in the arena.</li>
+  <li>When they leave FFA (a death without dead-rejoin, <code>/leave</code>, quitting), you get a message. If you follow them, you go back to the lobby and join again when they start FFA again. If you do not follow them, the camera moves to their killer or another player, and you go back to the lobby when nobody is left.</li>
+  <li>With <code>/spectate &lt;kit&gt;</code> you stay in the arena when a player leaves, and the camera moves to someone else.</li>
+</ul>
+<p>The texts are <code>spectate.ffa.kill</code>, <code>spectate.ffa.death</code> and <code>spectate.ffa.died</code> (each a title, subtitle and chat line), and <code>spectate.ffa.left</code>. Leave a line empty to turn it off. Placeholders: kill has <code>{player}</code>, <code>{victim}</code> and <code>{streak}</code>; death has <code>{player}</code> and <code>{killer}</code>; died and left have <code>{player}</code>.</p>
+<h2 id="progress">Round and Match Results</h2>
+<p>Spectators see who won each round and the score, and at the end the winner and the final score. Each one has a title, a subtitle and a chat line in <code>lang/messages.yml</code>. Leave a line empty to turn it off.</p>
+<pre><code>spectate:
+  round-result:
+    title: ""
+    subtitle: "&lt;white&gt;{winner}&lt;/white&gt; &lt;gray&gt;won round {round}&lt;/gray&gt;"
+    chat: "... {team1} {team1_score} - {team2_score} {team2}"
+  match-result:
+    title: "&lt;gold&gt;&lt;bold&gt;{winner} wins!&lt;/bold&gt;&lt;/gold&gt;"
+    subtitle: "&lt;gray&gt;Final score&lt;/gray&gt; &lt;white&gt;{score}&lt;/white&gt;"
+    chat: "..."</code></pre>
+<p>Placeholders: <code>{winner}</code>, <code>{loser}</code>, <code>{team1}</code>, <code>{team2}</code>, <code>{team1_score}</code>, <code>{team2_score}</code>, <code>{score}</code> (winner first), <code>{round}</code>, <code>{max_rounds}</code> and <code>{kit}</code>. Party FFA matches do not show these.</p>
 
 <h2 id="messages">Messages</h2>
 <p>All spectator texts are in <code>lang/messages.yml</code> under <code>spectate:</code>.</p>
@@ -135,14 +165,21 @@
   <thead><tr><th>Key</th><th>When it shows</th></tr></thead>
   <tbody>
     <tr><td><code>spectate.joined</code></td><td>You start watching a match.</td></tr>
-    <tr><td><code>spectate.actionbar-camera</code></td><td>Action bar while the automatic camera is on.</td></tr>
-    <tr><td><code>spectate.actionbar-free</code></td><td>Action bar while you use the free camera.</td></tr>
+    <tr><td><code>spectate.actionbar-camera-hold</code></td><td>Action bar while the automatic camera is on.</td></tr>
+    <tr><td><code>spectate.actionbar-free-hold</code></td><td>Action bar while you hold sneak to look around.</td></tr>
+    <tr><td><code>spectate.actionbar-camera</code>, <code>spectate.actionbar-free</code></td><td>The same, with <code>hold-sneak-to-look: false</code>.</td></tr>
+    <tr><td><code>spectate.preparing</code></td><td>Title and chat line when a duel you spectate starts.</td></tr>
+    <tr><td><code>spectate.round-result</code>, <code>spectate.match-result</code></td><td>Round and match results for spectators.</td></tr>
     <tr><td><code>spectate.actionbar</code></td><td>Action bar when the camera is turned off in the config.</td></tr>
     <tr><td><code>spectate.following</code></td><td>You start following a player.</td></tr>
     <tr><td><code>spectate.unfollowed</code></td><td>You stop following a player.</td></tr>
     <tr><td><code>spectate.match-ended</code></td><td>The match you watch has ended.</td></tr>
     <tr><td><code>spectate.boundary</code></td><td>You try to leave the arena while spectating.</td></tr>
     <tr><td><code>spectate.left</code></td><td>You stop spectating.</td></tr>
+    <tr><td><code>spectate.ffa-joined</code></td><td>You start watching an FFA arena with <code>/spectate &lt;kit&gt;</code>. <code>{kit}</code>, <code>{players}</code>.</td></tr>
+    <tr><td><code>spectate.ffa-no-arena</code></td><td>The kit has no FFA arena.</td></tr>
+    <tr><td><code>spectate.actionbar-ffa-empty</code></td><td>Action bar while nobody plays in the FFA arena you watch.</td></tr>
+    <tr><td><code>spectate.ffa.kill</code>, <code>.death</code>, <code>.died</code>, <code>.left</code></td><td>The FFA player you watch gets a kill, dies, or leaves FFA.</td></tr>
   </tbody>
 </table>
 </div>
