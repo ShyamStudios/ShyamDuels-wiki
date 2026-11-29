@@ -102,26 +102,56 @@
 <p>A player switch only shows in <code>/settings</code> while the effect is turned on in <code>config.yml</code>. If you turn an effect off in the config, it is off for everyone.</p>
 
 <h2 id="start-elevator">Start Elevator</h2>
-<p>At the start of a 1v1 match, each fighter starts in a small shaft under their spawn and floats up into the arena. The plugin digs the shaft for the ride and puts every block back afterwards.</p>
+<p>At the start of a 1v1 match, each fighter begins in a small glass shaft a few blocks under their spawn and rises up into the arena, like stepping out of a lift. It is the cinematic "both players rise onto the map together" opening you see on larger practice servers. The plugin digs the shaft just for the ride and puts <strong>every block back</strong> the moment the player is up, so the arena is never left changed.</p>
+
+<h3>How it works, step by step</h3>
+<p>Everything below happens on its own, once per 1v1 countdown. You only set it up once; there is nothing to trigger in-game.</p>
+<ol class="steps">
+  <li><strong>Countdown starts.</strong> Both fighters are standing on their arena spawns.</li>
+  <li><strong>The shaft is carved.</strong> Under each spawn the plugin clears a 3&times;3 column <code>depth</code> blocks deep, and closes any open sides and the bottom with <code>wall-material</code> (glass by default) so the player cannot walk or fall out. The original blocks are remembered exactly.</li>
+  <li><strong>The fighter is dropped to the bottom</strong> of their shaft and given a <em>Levitation</em> effect at <code>speed-level</code>, so they float smoothly upward.</li>
+  <li><strong>A piston sound and a puff of cloud particles</strong> play at the bottom (both optional) to sell the lift feeling.</li>
+  <li><strong>They rise to spawn height.</strong> As soon as a fighter reaches their spawn Y, their ride ends: the levitation is removed, their velocity is zeroed and they are set neatly on the spawn.</li>
+  <li><strong>The shaft is restored.</strong> Every block that was changed is put back to exactly what it was. This also happens if the duel ends early, the player leaves, or the server stops mid-ride, so a shaft is never left open.</li>
+  <li><strong>Safety timeout.</strong> If a fighter has not reached the top within <code>timeout-ticks</code> (for example they were knocked around), they are simply placed on their spawn and the shaft is restored anyway.</li>
+</ol>
+
+<h3>Requirements for a working elevator</h3>
+<p>The elevator is strict on purpose &mdash; it would rather skip a shaft than risk damaging an arena. A shaft is <strong>skipped for that fighter</strong> (they just stand on spawn as normal) if any of these are not met:</p>
+<ul>
+  <li><strong>1v1 only.</strong> Exactly one player on each side. Team, party and FFA matches never use it.</li>
+  <li><strong>Room below the spawn.</strong> The whole 3&times;3 &times; <code>depth</code> shaft, plus one block of floor under it, must fit <strong>inside the arena region</strong> and above the world's minimum height. In practice the lower corner of the arena region must sit at least <code>depth</code>+1 blocks below the spawns.</li>
+  <li><strong>Spawns far enough apart.</strong> The two spawns must be at least <strong>5 blocks apart</strong> on the X or Z axis (each shaft has a 5&times;5 footprint), otherwise the two shafts would overlap and the effect is skipped for the match.</li>
+  <li><strong>No special blocks under the spawn.</strong> Chests, barrels, hoppers, signs, beds, banners, spawners, portals, skulls &mdash; anything that stores data (a "block entity") &mdash; stops the shaft. Keep the ground under each spawn plain (stone, dirt, glass, wool&hellip;).</li>
+</ul>
+<p>Because the arena region is the boundary, this works best when your arena selection includes several blocks of solid ground <em>below</em> the floor players stand on. If your arenas are thin platforms, either lower the region's bottom corner or reduce <code>depth</code>.</p>
 
 <h3>How to set it up</h3>
 <ol class="steps">
   <li>Open <code>config.yml</code> and set <code>duels.start-elevator.enabled: true</code>.</li>
-  <li>Make sure each arena has room under the spawns. The shaft is 3x3 blocks wide and <code>depth</code> blocks deep (default 5). The shaft must stay <strong>inside the arena region</strong>, so the lower arena corner must be at least <code>depth</code> blocks below the spawns.</li>
-  <li>Keep the two spawns at least 5 blocks apart (on the X or Z axis), so the two shafts do not overlap.</li>
-  <li>Do not put chests, beds, signs, portals or other special blocks under the spawns. The plugin skips the shaft if it would touch one.</li>
-  <li>Run <code>/sd reload-config confirm</code> and start a 1v1 duel to test it.</li>
+  <li>For each arena, make sure the region extends at least <code>depth</code>+1 blocks below the spawns (re-select the arena region lower if needed &mdash; see <a href="arena-setup.html">Arena Setup</a>).</li>
+  <li>Keep the two spawns at least 5 blocks apart, and keep the ground under them plain.</li>
+  <li>Optionally tune <code>depth</code>, <code>speed-level</code> and <code>wall-material</code> to taste (see the table below).</li>
+  <li>Run <code>/sd reload-config confirm</code>, then start a 1v1 duel on that arena to test it.</li>
 </ol>
-<p>If a player does not get the elevator, set <code>debug: true</code> at the top of <code>config.yml</code>. The console then says why the shaft was skipped for that spawn (outside the arena region or a special block in the way).</p>
 
-<h3>When it runs</h3>
-<ul>
-  <li>Only in 1v1 matches (one player on each side). Team, party and FFA matches skip it.</li>
-  <li>At the start of the countdown, for each fighter who has it on in <code>/settings</code>.</li>
-  <li>Open sides of the shaft are closed with <code>wall-material</code> while it is in use, so the player cannot walk out.</li>
-  <li>Blocks are put back when the player reaches the top, when the duel stops, or when the server stops.</li>
-  <li>If the player has not reached the top after <code>timeout-ticks</code>, they are placed on their spawn.</li>
-</ul>
+<h3>Settings reference</h3>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Key</th><th>Default</th><th>Range</th><th>What it does</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>enabled</code></td><td><code>true</code></td><td>true / false</td><td>Master switch for the effect.</td></tr>
+    <tr><td><code>depth</code></td><td><code>5</code></td><td>3&ndash;12</td><td>How many blocks below the spawn the ride starts. Higher = a longer, taller rise (needs more room below).</td></tr>
+    <tr><td><code>speed-level</code></td><td><code>2</code></td><td>1&ndash;5</td><td>Levitation strength. Level 2 rises about 2 blocks per second; higher numbers rise faster.</td></tr>
+    <tr><td><code>timeout-ticks</code></td><td><code>100</code></td><td>20&ndash;400</td><td>Safety limit (20 ticks = 1 second). If the player has not arrived by then they are placed on spawn. Keep it comfortably above the real rise time for your <code>depth</code>/<code>speed-level</code>.</td></tr>
+    <tr><td><code>wall-material</code></td><td><code>GLASS</code></td><td>any solid block</td><td>The block used to close the open sides and bottom of the shaft. Must be a solid, full block; it falls back to glass if not.</td></tr>
+    <tr><td><code>particles</code></td><td><code>true</code></td><td>true / false</td><td>The cloud puff at the bottom when the ride starts.</td></tr>
+    <tr><td><code>volume</code></td><td><code>1.0</code></td><td>0.0&ndash;&hellip;</td><td>Volume of the piston start sound. <code>0</code> turns the sound off.</td></tr>
+  </tbody>
+</table>
+</div>
 
 <pre><code>duels:
   start-elevator:
@@ -132,6 +162,26 @@
     wall-material: GLASS
     particles: true
     volume: 1.0</code></pre>
+
+<h3>Per-player switch</h3>
+<p>While the effect is enabled in the config, each player can turn their own elevator off under <strong>Start Elevator</strong> in <code>/settings</code>. A fighter who has it off is left standing on their spawn as normal; the other fighter still rides if they have it on.</p>
+
+<h3>Troubleshooting</h3>
+<p>If an elevator does not appear, set <code>debug: true</code> at the top of <code>config.yml</code> and reload. The console then prints the exact reason the shaft was skipped for each spawn.</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>No elevator in any match</td><td>Effect disabled, or not a 1v1</td><td>Set <code>enabled: true</code> and test a 1v1 (not team/party/FFA).</td></tr>
+    <tr><td>Console: shaft "would leave the arena region"</td><td>Not enough room below the spawns inside the region</td><td>Re-select the arena region so its lower corner is at least <code>depth</code>+1 below the spawns, or lower <code>depth</code>.</td></tr>
+    <tr><td>Console: shaft touches a "block entity"</td><td>A chest/sign/bed/spawner/etc. is under a spawn</td><td>Move the spawn, or replace the special blocks below it with plain blocks.</td></tr>
+    <tr><td>Only one fighter rides</td><td>Spawns too close (shafts overlap) or the other player turned it off</td><td>Move the spawns 5+ blocks apart; check the player's <code>/settings</code>.</td></tr>
+    <tr><td>Player reaches the top too slowly / gets the timeout</td><td><code>speed-level</code> too low for the <code>depth</code></td><td>Raise <code>speed-level</code> or lower <code>depth</code>, and keep <code>timeout-ticks</code> above the real rise time.</td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2 id="round-launch">Round Launch</h2>
 <p>From round 2 on, players fly in an arc back to their spawn instead of being teleported. The normal round teleport still runs at the end, so everyone ends up in the exact spot.</p>
