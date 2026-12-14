@@ -197,19 +197,24 @@ server:
 <pre><code>leavefight:
   delay: 1   # seconds before /leavefight teleports
   loss-animation: true
+  quit-animation: true
   countdown-cancel:
     enabled: true
     teleport-delay: 3
 spawn:
   delay: 1   # seconds before /spawn teleports</code></pre>
 <p><code>loss-animation</code>: <code>/leave</code> in a running match ends it like a normal loss. The leaver dies in the arena and gets the DEFEAT title, and the opponent gets the VICTORY title and the normal end delay before spawn. The whole match goes to the opponent, even in a best of 3. Off means the old forfeit, which sends both players to spawn at once.</p>
+<p><code>quit-animation</code>: when the last player of a team disconnects in a match, the other team stays in the arena, gets the VICTORY title and goes to spawn after the normal end delay. The match counts as a loss for the player who left. Off means the old behaviour: the other team goes to spawn at once. Servers that update keep it off until you turn it on.</p>
+<p>Whenever someone leaves a match, by <code>/leave</code> or by disconnecting, the other players get the <code>leavefight.opponent-left</code> message from <code>lang/messages.yml</code> ("<em>Name</em> left the match."). Set it to <code>""</code> to turn it off.</p>
 <p><code>countdown-cancel</code>: <code>/leave</code> during the countdown before round 1 of a 1v1 cancels the match. Nobody wins, and nothing is saved to stats, Elo or match history. The opponent sees an <strong>Opponent Resigned</strong> title (<code>duel.title.opponent-resigned</code>), and both go to spawn after <code>teleport-delay</code> seconds. A <code>/leave</code> in a later round's countdown is a normal forfeit.</p>
 
 <h3 id="inventory-resync">Inventory resync</h3>
 <pre><code>inventory-resync:
   enabled: true
-  delay-ticks: 5</code></pre>
+  delay-ticks: 5
+  buckets: true</code></pre>
 <p>Sends the player's real inventory again a few ticks after a kit is given and after a menu closes. This removes items the client shows by mistake. It costs one packet.</p>
+<p><code>buckets</code>: one tick after a bucket is used, also when the use was blocked, the real inventory and the blocks around the bucket are sent again, so the client does not keep ghost water or a bucket it does not have. Servers that update from an older version get <code>buckets: false</code>.</p>
 
 <h3 id="small-caps">Small caps</h3>
 <pre><code>small-caps:
@@ -220,8 +225,9 @@ spawn:
 <h3 id="duel-settings">Duel settings</h3>
 <pre><code>duel-settings:
   enabled: true
-  options: {fall-damage: true, double-jump: true, infinite-blocks: true, bed-bombing: true}</code></pre>
-<p>Rule switches on the dialog duel send page. See <a href="match-rules.html#duel-settings">/duel Match Settings</a>.</p>
+  options: {fall-damage: true, double-jump: true, infinite-blocks: true, bed-bombing: true, map: false, border-type: false}
+  map-selector: {fallback-to-random: true}</code></pre>
+<p>Rule switches, map and border type on the dialog duel send page. See <a href="match-rules.html#duel-settings">/duel Match Settings</a>.</p>
 
 <h3 id="duels">Duels</h3>
 <pre><code>duels:
@@ -254,7 +260,7 @@ spawn:
 
 <h3 id="spectate">Spectate</h3>
 <pre><code>spectate:
-  camera: {enabled: true, distance: 4.0, height: 1.5, smoothing: 0.25, hold-sneak-to-look: true, idle-resume-seconds: 5, entity: ARMOR_STAND}
+  camera: {enabled: true, distance: 4.0, height: 1.5, smoothing: 0.25, hold-sneak-to-look: false, idle-resume-seconds: 5, controls: SNEAK, entity: ARMOR_STAND}
   follow: {enabled: true, unfollow-sneak-seconds: 3}</code></pre>
 <p>See <a href="spectating.html">Spectating</a>.</p>
 
@@ -264,10 +270,23 @@ spawn:
   padding: 0.0
   warning-blocks: 0
   warning-time: 0
+  near-border: {sound: {enabled: false, ...}, red: {enabled: false, distance: 5}}
 world-border-shrink:
   enabled: false
+  style: steps        # or phases
+  phases: {...}
+  modes: {aggressive: {...}}
   ...</code></pre>
-<p>See <a href="arena-setup.html#fake-world-borders">Arena World Border</a>.</p>
+<p>See <a href="arena-setup.html#fake-world-borders">Arena World Border</a>, <a href="arena-setup.html#border-phases">phases</a> and <a href="arena-setup.html#near-border">warnings near the border</a>.</p>
+
+<h3 id="anti-stalling">Anti-stalling and explosives</h3>
+<pre><code>anti-stalling:
+  enabled: false
+  kits: [crystal]
+  ...
+explosives:
+  fuse: {tnt: -1, creeper: -1}</code></pre>
+<p>See <a href="match-rules.html#anti-stalling">Anti-Stalling</a> and <a href="match-rules.html#fuses">Explosive Fuses</a>.</p>
 
 <h3 id="queue-types">Queue</h3>
 <pre><code>queue:
@@ -341,6 +360,10 @@ auto-gg:
     armor-trims: true
     banner-patterns: true</code></pre>
 <p>Players without the permission lose armor trims and banner patterns on kit items in fights.</p>
+<pre><code>cosmetics:
+  all-kits:
+    enabled: false</code></pre>
+<p>Lets players save one trim set and shield design for every kit. See <a href="practice-features.html#all-kits-cosmetics">Trims and Shield for All Kits</a>.</p>
 
 <h3 id="combat-death-drops">Combat: death drops and kill refill</h3>
 <pre><code>combat:
@@ -370,6 +393,7 @@ kill-regen:
 <pre><code>gui:
   mode: NORMAL            # NORMAL = chest menus, DIALOG = dialogs
   settings-mode: NORMAL   # the settings menu can use its own mode
+  bedrock-normal-gui: false   # Bedrock players get chest menus while dialogs are on
   kit-sprite:
     enabled: true         # kit item icon in front of kit names
     auto-prefix: true

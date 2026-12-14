@@ -91,7 +91,21 @@
   shield-customizer: true
   enchant-table: true
   kit-room-shulker-editor: true</code></pre>
+<p>When the GUI mode is <code>DIALOG</code>, the armor trimmer and shield customizer open as dialogs instead of chest menus. Their text is in <code>dialog-menus/armor-trimmer.yml</code> and <code>dialog-menus/shield-editor.yml</code>; names, the layer limit and chat messages still come from the chest menu files.</p>
 <p>Admin commands for these features are under <code>/shyamduels</code> (<code>/sd</code>). The old <code>/practice</code> command still works but will be removed later.</p>
+
+<h2 id="all-kits-cosmetics">Trims and Shield for All Kits</h2>
+<p>Players can save one armor trim set and one shield design that every kit they get uses, custom kits included. Turn it on in <code>config.yml</code> (off by default):</p>
+<pre><code>cosmetics:
+  all-kits:
+    enabled: true</code></pre>
+<pre><code>/sd armor-trimmer all             # pick one trim for all four armor pieces
+/sd armor-trimmer all helmet      # or chestplate, leggings, boots: just that piece
+/sd armor-trimmer all clear       # kits use their own trims again
+/sd shield-customizer all         # design one shield
+/sd shield-customizer all clear   # kits use their own shields again</code></pre>
+<p>Each command opens the trimmer or shield editor. Armor you hold is only shown as a preview; what you save there is what every kit uses.</p>
+<p>It needs the armor trimmer or shield customizer permission, which is checked each time a kit is given. Players without <code>cosmetics.strip-without-permission.permission</code> still have trims removed in fights.</p>
 
 <h2 id="practice-duel">Practice Duel</h2>
 <p>A round based duel for training. It does not use the queue and does not change Elo.</p>

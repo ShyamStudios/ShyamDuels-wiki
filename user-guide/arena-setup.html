@@ -237,6 +237,44 @@
     damage-per-step: 0.5      # extra damage for each block further outside</code></pre>
 <p>This needs <code>world-border.enabled: true</code> too. The first shrink waits one <code>interval</code> after the fight starts.</p>
 
+<h4 id="border-phases">Smooth shrinking in phases</h4>
+<p>With <code>style: steps</code> (the default) the border shrinks, stops, and shrinks again every <code>interval</code>. With <code>style: phases</code> it never stops: each phase moves the border over its whole duration and the next phase starts the moment the last one ends. Each phase can hit harder.</p>
+<pre><code>world-border-shrink:
+  style: phases
+  phases:
+    start-delay: 0s         # wait before phase 1
+    list:
+      - {duration: 60s, shrink-blocks: 20, damage: 1}   # damage = health points per second
+      - {duration: 45s, shrink-blocks: 20, damage: 2}
+      - {duration: 30s, shrink-blocks: 20, damage: 3}
+      - {duration: 30s, shrink-blocks: 20, damage: 4}   # the last phase repeats until the minimum</code></pre>
+<p><code>shrink-blocks</code> is the change in the border's width, like <code>blocks-per-interval</code>. <code>damage-per-step</code> still adds damage for each block further outside. Phases apply to the Normal border type; Aggressive keeps its own steps.</p>
+
+<h4 id="border-aggressive">Aggressive border</h4>
+<p>Players can pick an Aggressive border on the <code>/duel</code> send page (see <a href="match-rules.html#duel-map">Map and border type</a>). It shrinks even when <code>enabled</code> is <code>false</code> and ignores the <code>kits</code> list:</p>
+<pre><code>world-border-shrink:
+  modes:
+    aggressive:
+      interval: 20s
+      blocks-per-interval: 16
+      duration: 3s
+      minimum-distance-from-center: 2</code></pre>
+
+<h4 id="near-border">Warnings near the border</h4>
+<p>Fighters close to the border can hear a repeating sound and see the border itself turn red. Spectators are left out. Both are off by default.</p>
+<pre><code>world-border:
+  near-border:
+    sound:
+      enabled: false
+      sound: minecraft:block.beacon.ambient
+      distance: 10      # blocks from the edge
+      interval: 2s
+      volume: 1.0
+      pitch: 1.0
+    red:
+      enabled: false
+      distance: 5</code></pre>
+
 <h2 id="worlds">Arena World Rules</h2>
 <p><code>arenas.gamerules</code> sets the game rules of the arena worlds on start: time, weather, mob spawning, death messages and more. Every rule has a comment in <code>config.yml</code>. Keep <code>mob-griefing: true</code> so TNT and creepers can break blocks in build kits.</p>
 

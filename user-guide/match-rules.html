@@ -74,7 +74,7 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Match Rules &amp; Limits</div>
 <h1>Match Rules &amp; Limits</h1>
-<p class="page-lead">Control how a match plays: rules set on the kit, rules set on the arena, rules players pick for a <code>/duel</code>, rules on custom kits, and limits on items and enchants in kit layouts.</p>
+<p class="page-lead">Control how a match plays: rules set on the kit, rules set on the arena, rules players pick for a <code>/duel</code>, rules on custom kits, limits on items and enchants in kit layouts, explosive fuses and anti-stalling.</p>
 
 <h2 id="order">Which Rule Wins</h2>
 <p>A rule can be set in more than one place. When they disagree, this order decides:</p>
@@ -172,6 +172,19 @@
     bed-bombing: true</code></pre>
 <p>Set an option to <code>false</code> to hide it. Servers that update from an older version get <code>enabled: false</code>, so the dialog looks the same as before. This needs <code>gui.mode: DIALOG</code>, because the switches are on the dialog send page.</p>
 
+<h3 id="duel-map">Map and border type</h3>
+<p>Two more choices can be shown on the send page. Both are off by default.</p>
+<pre><code>duel-settings:
+  options:
+    map: false           # pick the map, or leave it on Random
+    border-type: false   # Normal, Static or Aggressive
+  map-selector:
+    fallback-to-random: true</code></pre>
+<ul>
+  <li><strong>Map</strong> lists one entry per original arena (copies count as the same map). It is only shown when the kit has two or more maps. If every copy of the picked map is busy, the duel starts on another map, unless <code>fallback-to-random</code> is <code>false</code>; then the player is told the map is busy.</li>
+  <li><strong>Border type</strong>: <em>Normal</em> follows <code>world-border-shrink</code>. <em>Static</em> never shrinks. <em>Aggressive</em> shrinks faster and further, even when normal shrinking is off, using <code>world-border-shrink.modes.aggressive</code>. See <a href="arena-setup.html#border-shrinking">Shrinking border</a>.</li>
+</ul>
+
 <h2 id="custom-kit-rules">Custom Kit Rules</h2>
 <p>Players can turn on match rules for their own <a href="practice-features.html">custom kits</a> from the kit settings menu or dialog. You choose which rules they may use:</p>
 <pre><code>custom-kits:
@@ -185,13 +198,16 @@
 
 <h2 id="kit-limits">Kit Item and Enchant Limits</h2>
 <p>Limit how many of an item a kit layout may hold, and the highest level of an enchant. Players edit their layouts in the kit editor and kit room. Limits stop them from taking more than you allow.</p>
-<pre><code>/kit limit item &lt;kit&gt; &lt;item|hand&gt; &lt;amount|remove&gt;     # for example /kit limit item Crystal totem_of_undying 2
-/kit limit enchant &lt;kit&gt; &lt;enchant&gt; &lt;level|remove&gt;  # for example /kit limit enchant Sword sharpness 4
+<pre><code>/kit limit item &lt;kit&gt; &lt;item|hand|group&gt; &lt;amount|remove&gt;  # for example /kit limit item Crystal totem_of_undying 2
+/kit limit enchant &lt;kit&gt; &lt;enchant|all&gt; &lt;level|remove&gt;   # for example /kit limit enchant Sword sharpness 4
 /kit limit list &lt;kit&gt;
 /kit limit clear &lt;kit&gt;
 /kit limit reload</code></pre>
 <ul>
   <li>Use <code>hand</code> to limit the item you are holding.</li>
+  <li><strong>Groups</strong> limit several items together: <code>shulker_boxes</code> (every colour), <code>armor</code> (every helmet, chestplate, leggings and boots), <code>helmets</code>, <code>chestplates</code>, <code>leggings</code>, <code>boots</code>. For example <code>/kit limit item Crystal shulker_boxes 2</code> allows two shulker boxes of any colour in total. When an item has its own limit and is in a group, both apply.</li>
+  <li>Worn armor, offhand and inventory count together. Worn pieces are kept first.</li>
+  <li>The enchant name tab-completes. <code>all</code> caps every enchant that has no limit of its own; enchanted books count too.</li>
   <li>Items inside shulker boxes count toward the limit.</li>
   <li>A layout is trimmed when the player saves it. The player is told what was removed.</li>
   <li>The layout is checked again when the kit is given in a match, so layouts saved before the limit existed follow it too.</li>
@@ -202,8 +218,56 @@
   crystal:
     items:
       TOTEM_OF_UNDYING: 2
+    groups:
+      shulker_boxes: 2
     enchants:
-      minecraft:sharpness: 4</code></pre>
+      minecraft:sharpness: 4
+      all: 3</code></pre>
+
+<h2 id="fuses">Explosive Fuses</h2>
+<p>Change how long TNT and creepers take to explode in arenas. In <code>config.yml</code>, for every arena (20 ticks = 1 second, <code>-1</code> keeps vanilla: TNT 80, creeper 30):</p>
+<pre><code>explosives:
+  fuse:
+    tnt: -1
+    creeper: -1</code></pre>
+<p>Per kit, which wins over the setting above (saved in <code>kit-fuses.yml</code>):</p>
+<pre><code>/kit fuse set &lt;kit&gt; &lt;tnt|creeper&gt; &lt;time|default&gt;   # 40, 40t, 2s or 1500ms
+/kit fuse list &lt;kit&gt;
+/kit fuse clear &lt;kit&gt;
+/kit fuse reload</code></pre>
+<p>The kit fuse also applies to bed fight TNT. Ender dragons never spawn in end arena worlds.</p>
+
+<h2 id="anti-stalling">Anti-Stalling</h2>
+<p>Stops a player from running away to drag a 1v1 out. Only 1v1 duels against a real player are checked. It is off by default.</p>
+<ol>
+  <li>When the two players are further apart than <code>distance</code> (measured in 3D, so flying straight up counts) and do not hit each other, a timer runs.</li>
+  <li>After <code>idle-time</code>, the player holding up the fight gets a "Move back to the fight!" title with a <code>countdown</code>.</li>
+  <li>Then they take stall damage: <code>damage.start</code> health points every <code>damage.interval</code>, plus <code>damage.increase</code> every <code>damage.increase-every</code>, up to <code>damage.max</code>.</li>
+</ol>
+<ul>
+  <li>Damage between the two players starts everything over. Coming back in range does too (with <code>reset-when-back-in-range: false</code> it only stops the damage).</li>
+  <li>Eating, potions, totems, ender pearls and placing end crystals pause the timer for <code>pause.duration</code> without resetting it. A new action during a pause does not extend it, and pauses stop working after <code>pause.max-per-stall</code> in total until the players hit each other again.</li>
+  <li>Who is warned: the player whose own movement is not closing the gap. If neither or both are closing in, both are warned.</li>
+</ul>
+<pre><code>anti-stalling:
+  enabled: false        # master switch
+  kits: [crystal]       # kits it is on for
+  distance: 40
+  idle-time: 15s
+  countdown: 5s
+  reset-when-back-in-range: true
+  closing-threshold: 0.2
+  damage:
+    start: 1            # health points (2 = one heart)
+    increase: 1
+    increase-every: 5s
+    max: 6
+    interval: 1s
+  pause:
+    duration: 3s
+    max-per-stall: 9s
+    actions: {consume: true, splash-potion: true, totem: true, ender-pearl: true, end-crystal: true}</code></pre>
+<p>Per kit: <code>/kit antistall &lt;kit&gt; on|off|default</code> overrides the <code>kits</code> list (saved in <code>kit-anti-stall.yml</code>). Nothing is checked while <code>enabled</code> is <code>false</code>. The title and damage texts are under <code>anti-stall</code> in <code>messages.yml</code>.</p>
 
 <div class="page-navigation">
   <a class="page-nav-link prev" href="kit-setup.html">

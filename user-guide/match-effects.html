@@ -111,9 +111,11 @@
   <li><strong>The shaft is carved.</strong> Under each spawn the plugin clears a 3&times;3 column <code>depth</code> blocks deep, and closes any open sides and the bottom with <code>wall-material</code> (glass by default) so the player cannot walk or fall out. The original blocks are remembered exactly.</li>
   <li><strong>The fighter is dropped to the bottom</strong> of their shaft and given a <em>Levitation</em> effect at <code>speed-level</code>, so they float smoothly upward.</li>
   <li><strong>A piston sound and a puff of cloud particles</strong> play at the bottom (both optional) to sell the lift feeling.</li>
+  <li><strong>A floor rises with them.</strong> A platform of <code>wall-material</code> stays under the fighter's feet the whole way up, so they never float over an empty hole.</li>
   <li><strong>They rise to spawn height.</strong> As soon as a fighter reaches their spawn Y, their ride ends: the levitation is removed, their velocity is zeroed and they are set neatly on the spawn.</li>
   <li><strong>The shaft is restored.</strong> Every block that was changed is put back to exactly what it was. This also happens if the duel ends early, the player leaves, or the server stops mid-ride, so a shaft is never left open.</li>
-  <li><strong>Safety timeout.</strong> If a fighter has not reached the top within <code>timeout-ticks</code> (for example they were knocked around), they are simply placed on their spawn and the shaft is restored anyway.</li>
+  <li><strong>Slow loading is fine.</strong> In round 1 players arrive from another world, and their game can sit on the loading screen for a few seconds. The ride waits for them to start moving before its timer runs. If the fight starts and they still have not moved, they are placed on their spawn.</li>
+  <li><strong>Safety timeout.</strong> If a fighter has not reached the top within <code>timeout-ticks</code> after they start rising (for example they were knocked around), they are simply placed on their spawn and the shaft is restored anyway.</li>
 </ol>
 
 <h3>Requirements for a working elevator</h3>
@@ -197,6 +199,7 @@
     volume: 1.0
     pitch: 1.0</code></pre>
 <p>A player who is already on their spawn does not move. Players who turn it off in <code>/settings</code> are teleported as before.</p>
+<p>During the flight the player is in spectator mode and watches through an invisible camera that the server moves. They never move or ride anything themselves, so anticheats such as Grim and Vulcan have nothing to flag. Other players do not see them while they fly.</p>
 
 <h2 id="death-animation">Death Animation</h2>
 <p>A copy of the player falls over where they died and then disappears in smoke. It is made with packets only, so nothing is added to the world.</p>

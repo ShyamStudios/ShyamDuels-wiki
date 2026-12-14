@@ -189,7 +189,9 @@
     <tr><td><code>/sd practiceduel [player]</code></td><td><code>shyamduels.practice.duel</code></td><td>Sends a practice duel request. <code>/sd practiceduel accept &lt;player&gt;</code> accepts. Also <code>/pduel</code>.</td></tr>
     <tr><td><code>/totempractice</code></td><td><code>shyamduels.practice.totempractice</code></td><td>Opens totem training. Also <code>/sd totem-practice</code>.</td></tr>
     <tr><td><code>/sd armor-trimmer</code></td><td><code>shyamduels.practice.armortrimmer.use</code></td><td>Opens the armor trimmer for the armor in your hand.</td></tr>
+    <tr><td><code>/sd armor-trimmer all [armor|helmet|chestplate|leggings|boots|clear]</code></td><td><code>shyamduels.practice.armortrimmer.use</code></td><td>Opens the trimmer; the trim you pick is used on every kit you get (all four pieces, or one). <code>clear</code> removes it. See <a href="practice-features.html#all-kits-cosmetics">Trims and Shield for All Kits</a>.</td></tr>
     <tr><td><code>/sd shield-customizer</code></td><td><code>shyamduels.practice.shieldcustomizer.use</code></td><td>Opens the shield customizer for the shield in your hand.</td></tr>
+    <tr><td><code>/sd shield-customizer all [clear]</code></td><td><code>shyamduels.practice.shieldcustomizer.use</code></td><td>Opens the shield editor; the design you make is used on every kit you get. <code>clear</code> removes it.</td></tr>
   </tbody>
 </table>
 </div>
@@ -271,7 +273,7 @@
     <tr><td><code>/arena copypasteundo</code></td><td>Undoes the last copypaste.</td></tr>
     <tr><td><code>/arena reset &lt;name&gt;</code></td><td>Puts the arena's blocks back now.</td></tr>
     <tr><td><code>/arena resetall</code></td><td>Puts all arenas back.</td></tr>
-    <tr><td><code>/arena instances ...</code></td><td>Arena copy tools: <code>status</code>, <code>slot</code>, <code>prepare</code>, <code>retry</code>, <code>refresh</code>, <code>resume</code>. See <a href="arena-instances.html">Arena Instances</a>.</td></tr>
+    <tr><td><code>/arena instances ...</code></td><td>Arena copy tools: <code>status</code>, <code>slot</code>, <code>prepare</code>, <code>retry</code>, <code>refresh</code>, <code>resume</code>. <code>slot</code> and <code>retry</code> take an optional <code>overworld|nether|end</code>. See <a href="arena-instances.html">Arena Instances</a>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -298,9 +300,13 @@
     <tr><td><code>/kit queuerounds &lt;kit&gt; &lt;amount&gt; [ranked|unranked|all]</code></td><td>Rounds for queue matches. Aliases: <code>setrounds</code>, <code>rounds</code>.</td></tr>
     <tr><td><code>/kit setsaturation &lt;kit&gt; &lt;0-20&gt;</code></td><td>Saturation players start with.</td></tr>
     <tr><td><code>/kit matchstartpots &lt;kit&gt; &lt;enable|disable|scan|list&gt;</code></td><td>Throws the kit's splash potions at match start.</td></tr>
+    <tr><td><code>/kit effect add &lt;kit&gt; &lt;effect&gt; &lt;level&gt; &lt;seconds|infinite&gt;</code></td><td>Gives an effect with the kit. Also <code>remove</code>, <code>list</code> and <code>clear</code>.</td></tr>
+    <tr><td><code>/kit attribute set &lt;kit&gt; &lt;attribute&gt; &lt;value|remove&gt;</code></td><td>Sets a player attribute, like reach, while the kit is in use. Also <code>list</code>, <code>clear</code> and <code>reload</code>.</td></tr>
     <tr><td>Rule commands</td><td><code>build</code>, <code>allowblock</code>, <code>removeblock</code>, <code>nofalldamage</code>, <code>doublejump</code>, <code>flight</code>, <code>infiniteblocks</code>, <code>bedbombing</code>, <code>autoignite</code>, <code>blockdecay</code>, <code>nohunger</code>, <code>disablenaturalregen</code>, <code>uhcgaps</code>, <code>nohealthindicator</code>, <code>bedwars</code>, <code>bridge</code>. See <a href="match-rules.html#kit-rules">Kit Rules</a>.</td></tr>
     <tr><td>Where it can be played</td><td><code>types</code>, <code>ranked</code>, <code>duelonly</code>, <code>ffaonly</code>, <code>unqueueable</code>. See <a href="match-rules.html#kit-types">Kit Types</a>.</td></tr>
-    <tr><td><code>/kit limit item|enchant|list|clear|reload ...</code></td><td>Item and enchant limits. See <a href="match-rules.html#kit-limits">Kit Limits</a>.</td></tr>
+    <tr><td><code>/kit limit item|enchant|list|clear|reload ...</code></td><td>Item, item group and enchant limits. See <a href="match-rules.html#kit-limits">Kit Limits</a>.</td></tr>
+    <tr><td><code>/kit fuse set &lt;kit&gt; &lt;tnt|creeper&gt; &lt;time|default&gt;</code></td><td>TNT or creeper fuse for this kit (<code>40</code> ticks, <code>2s</code>, <code>1500ms</code>). Also <code>list</code>, <code>clear</code> and <code>reload</code>. See <a href="match-rules.html#fuses">Explosive Fuses</a>.</td></tr>
+    <tr><td><code>/kit antistall &lt;kit&gt; [on|off|default]</code></td><td>Turns anti-stalling on or off for one kit, or shows it. See <a href="match-rules.html#anti-stalling">Anti-Stalling</a>.</td></tr>
   </tbody>
 </table>
 </div>

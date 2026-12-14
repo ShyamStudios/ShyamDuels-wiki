@@ -109,6 +109,8 @@
 <h2 id="red-screen">Red Screen or Missing Border in Arenas</h2>
 <ul>
   <li>A red screen near the border comes from <code>world-border.warning-blocks</code> or <code>warning-time</code>. Set both to <code>0</code>.</li>
+  <li>The border itself turning red near the edge comes from <code>world-border.near-border.red</code>. Set <code>enabled: false</code> to stop it.</li>
+  <li>The border pauses, then jumps: that is <code>world-border-shrink.style: steps</code>. Use <code>style: phases</code> for a border that never stops (see <a href="arena-setup.html#border-phases">phases</a>).</li>
   <li>No border? The arena needs both corners, and <code>world-border.enabled: true</code>.</li>
   <li>Another plugin that sends world borders (for example a per world border plugin) can replace ours. Turn it off for arena worlds.</li>
 </ul>
@@ -143,6 +145,7 @@
   <li><strong>Changes do nothing:</strong> on, world, templates and spacing need a restart.</li>
   <li><strong>Ownership error:</strong> never delete the hidden safety files. Restore a backup or pick a new world name.</li>
   <li><strong>Failed copy:</strong> fix the cause, then <code>/arena instances retry &lt;slot&gt;</code>.</li>
+  <li><strong>"Template does not fit inside the instance world's build height":</strong> update the plugin. Copies are now moved up or down to fit (see <a href="arena-instances.html#build-height">Build height</a>). If you still see "Template is taller than the instance world's build height", the arena's corners span more height than the copy world has: lower the top corner or raise the bottom corner.</li>
 </ul>
 <p>See <a href="arena-instances.html#storage-and-recovery">Backups and Safety Files</a>.</p>
 

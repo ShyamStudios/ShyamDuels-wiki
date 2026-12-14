@@ -103,21 +103,23 @@
   <thead><tr><th>Control</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td>Double jump (press jump twice)</td><td>Switches to the next player in the match.</td></tr>
-    <tr><td>Hold sneak</td><td>Look around and fly freely while you hold it.</td></tr>
-    <tr><td>Let go of sneak</td><td>The automatic camera comes back at once.</td></tr>
+    <tr><td>Tap sneak</td><td>Look around and fly freely.</td></tr>
+    <tr><td>Stay still</td><td>The automatic camera comes back after <code>idle-resume-seconds</code>.</td></tr>
   </tbody>
 </table>
 </div>
 <p>When the player you watch is eliminated, the camera moves to another player who is still alive. Bedrock players keep the normal spectator view.</p>
-<p>Set <code>hold-sneak-to-look: false</code> for the old controls: tap sneak for a free camera, and it goes back to auto after you stay still for <code>idle-resume-seconds</code>.</p>
+<p>Set <code>hold-sneak-to-look: true</code> to keep the free camera only while sneak is held; letting go brings the automatic camera back at once. Servers that updated from an older version keep the value they already had.</p>
+<p>Set <code>controls: JUMP</code> to swap the keys: double jump frees the camera and a second double jump brings the automatic camera back, and sneak switches to the next player. The default is <code>SNEAK</code>, the controls in the table above.</p>
 <pre><code>spectate:
   camera:
     enabled: true
     distance: 4.0             # blocks behind the watched player
     height: 1.5               # blocks above the watched player
     smoothing: 0.25           # 0.05 to 1.0, lower is smoother, higher reacts faster
-    hold-sneak-to-look: true  # free camera only while sneak is held
+    hold-sneak-to-look: false # true: free camera only while sneak is held
     idle-resume-seconds: 5    # only with hold-sneak-to-look: false
+    controls: SNEAK           # SNEAK or JUMP (double jump frees the camera, sneak switches players)
     entity: ARMOR_STAND       # ARMOR_STAND (smoothest) or DISPLAY</code></pre>
 
 <h2 id="follow">Following a Player</h2>
@@ -127,7 +129,7 @@
 <ul>
   <li>run <code>/spectate &lt;player&gt;</code> again,</li>
   <li>run <code>/spectate leave</code>, <code>/spectatorleave</code> or <code>/spawn</code>,</li>
-  <li>hold sneak for <code>unfollow-sneak-seconds</code>, only when <code>hold-sneak-to-look</code> is off or the camera is off.</li>
+  <li>hold sneak for <code>unfollow-sneak-seconds</code>, only while the camera is off.</li>
 </ul>
 <pre><code>spectate:
   follow:
@@ -168,6 +170,7 @@
     <tr><td><code>spectate.actionbar-camera-hold</code></td><td>Action bar while the automatic camera is on.</td></tr>
     <tr><td><code>spectate.actionbar-free-hold</code></td><td>Action bar while you hold sneak to look around.</td></tr>
     <tr><td><code>spectate.actionbar-camera</code>, <code>spectate.actionbar-free</code></td><td>The same, with <code>hold-sneak-to-look: false</code>.</td></tr>
+    <tr><td><code>spectate.actionbar-camera-jump</code>, <code>spectate.actionbar-free-jump</code></td><td>The same, with <code>controls: JUMP</code>.</td></tr>
     <tr><td><code>spectate.preparing</code></td><td>Title and chat line when a duel you spectate starts.</td></tr>
     <tr><td><code>spectate.round-result</code>, <code>spectate.match-result</code></td><td>Round and match results for spectators.</td></tr>
     <tr><td><code>spectate.actionbar</code></td><td>Action bar when the camera is turned off in the config.</td></tr>

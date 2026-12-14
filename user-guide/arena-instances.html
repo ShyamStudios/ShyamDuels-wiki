@@ -133,7 +133,7 @@
   <tbody>
     <tr><td><code>enabled</code></td><td><code>false</code></td><td>Turns instances on. Needs a restart.</td></tr>
     <tr><td><code>world</code></td><td><code>ShyamDuelsInstances</code></td><td>Name of the world for copies. Needs a restart.</td></tr>
-    <tr><td><code>templates</code></td><td><code>[]</code></td><td>Arena names to copy. Empty means none. Needs a restart.</td></tr>
+    <tr><td><code>templates</code></td><td><code>[]</code></td><td>Arena names to copy. Empty means none. Add <code>:nether</code> or <code>:end</code> to copy into that dimension (see <a href="#dimensions">Nether and End Copies</a>). Needs a restart.</td></tr>
     <tr><td><code>initial-copies</code></td><td><code>2</code></td><td>Copies of each template made on start. Copies that already exist count.</td></tr>
     <tr><td><code>max-copies-per-template</code></td><td><code>8</code></td><td>Most copies of one template.</td></tr>
     <tr><td><code>max-total-copies</code></td><td><code>128</code></td><td>Most copies in total. Failed and retired copies still count.</td></tr>
@@ -144,6 +144,23 @@
     <tr><td><code>overrides</code></td><td><code>{}</code></td><td>Different limits for one template.</td></tr>
   </tbody>
 </table></div>
+
+<h2 id="dimensions">Nether and End Copies</h2>
+<p>A template can be copied into a nether or end world, so beds explode, water evaporates and the sky matches:</p>
+<pre><code>arenas:
+  instances:
+    templates:
+      - Plains            # overworld (same as Plains:overworld)
+      - Fortress:nether
+      - Island:end</code></pre>
+<ul>
+  <li>Nether copies go into <code>&lt;world&gt;_nether</code> and end copies into <code>&lt;world&gt;_end</code>. To use other names, add <code>dimension-worlds: {nether: MyNether, end: MyEnd}</code> under <code>instances</code>. Needs a restart.</li>
+  <li>End copies are placed away from the dragon area, and ender dragons never spawn in end arena worlds.</li>
+  <li>Each dimension has its own copies and limits. <code>/arena instances status</code> lists all of them; <code>slot</code> and <code>retry</code> take <code>overworld</code>, <code>nether</code> or <code>end</code>.</li>
+</ul>
+
+<h3 id="build-height">Build height</h3>
+<p>The nether and end worlds build from y 0 to 255; the overworld from y -64 to 319. If a template does not fit the copy world's height, the copy is moved up or down just enough to fit, and its spawns, center and gates move with it. Templates that fit keep their own height. Only a template taller than the whole world cannot be copied.</p>
 
 <h2 id="first-activation">Turn It On</h2>
 <ol class="steps">
@@ -186,9 +203,9 @@
   <thead><tr><th>Command</th><th>What it does</th></tr></thead>
   <tbody>
     <tr><td><code>/arena instances status [template]</code></td><td>Shows limits and copy counts. Name a template to see only that one.</td></tr>
-    <tr><td><code>/arena instances slot &lt;slot&gt;</code></td><td>Shows one copy: state, name, time to prepare and the last error.</td></tr>
+    <tr><td><code>/arena instances slot &lt;slot&gt; [overworld|nether|end]</code></td><td>Shows one copy: state, name, time to prepare and the last error.</td></tr>
     <tr><td><code>/arena instances prepare &lt;template&gt; [count]</code></td><td>Asks for more copies.</td></tr>
-    <tr><td><code>/arena instances retry &lt;slot&gt;</code></td><td>Tries a failed copy again. Fix the cause first.</td></tr>
+    <tr><td><code>/arena instances retry &lt;slot&gt; [overworld|nether|end]</code></td><td>Tries a failed copy again. Fix the cause first.</td></tr>
     <tr><td><code>/arena instances refresh &lt;template&gt;</code></td><td>Updates idle copies after you saved the template again.</td></tr>
     <tr><td><code>/arena instances resume</code></td><td>Starts the system again after it paused, if that is safe.</td></tr>
   </tbody>

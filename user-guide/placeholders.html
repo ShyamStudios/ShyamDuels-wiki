@@ -196,7 +196,25 @@
 </table>
 </div>
 
-<p>The per-kit <code>winstreak</code>/<code>best_winstreak</code> metrics above are the existing combined stats. The optional separate ranked/unranked <a href="practice-features.html#queue-win-streaks">queue win-streak lore</a> has its own menu-local tokens; it does not add ranked/unranked PlaceholderAPI names.</p>
+<p>The per-kit <code>winstreak</code>/<code>best_winstreak</code> metrics above are the combined stats. The separate ranked/unranked <a href="practice-features.html#queue-win-streaks">queue win-streak lore</a> has its own menu tokens.</p>
+
+<h3 id="unranked-kit">Unranked stats per kit</h3>
+<p>Format: <code>%shyamduels_unranked_&lt;metric&gt;_&lt;kit&gt;%</code>. Only unranked matches count.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Metric</th><th>Type</th><th>Description</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><code>kills</code></td><td>Integer</td><td>Unranked kills with this kit.</td><td><code>%shyamduels_unranked_kills_sword%</code></td></tr>
+    <tr><td><code>deaths</code></td><td>Integer</td><td>Unranked deaths with this kit.</td><td><code>%shyamduels_unranked_deaths_sword%</code></td></tr>
+    <tr><td><code>kd</code></td><td>Decimal</td><td>Unranked kills/deaths.</td><td><code>%shyamduels_unranked_kd_sword%</code></td></tr>
+    <tr><td><code>wins</code></td><td>Integer</td><td>Unranked wins.</td><td><code>%shyamduels_unranked_wins_sword%</code></td></tr>
+    <tr><td><code>losses</code></td><td>Integer</td><td>Unranked losses.</td><td><code>%shyamduels_unranked_losses_sword%</code></td></tr>
+    <tr><td><code>winrate</code></td><td>Decimal</td><td>Unranked win rate.</td><td><code>%shyamduels_unranked_winrate_sword%</code></td></tr>
+    <tr><td><code>games</code></td><td>Integer</td><td>Unranked matches played (also <code>matchcount</code>).</td><td><code>%shyamduels_unranked_games_sword%</code></td></tr>
+    <tr><td><code>winstreak</code></td><td>Integer</td><td>Current unranked queue win streak.</td><td><code>%shyamduels_unranked_winstreak_sword%</code></td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2>Active Match States</h2>
 <div class="table-wrap">
@@ -588,7 +606,7 @@
     <tr><td><code>%shyamduels_top_&lt;...&gt;_&lt;n&gt;_rank%</code></td><td>String</td><td>Rank name of the player at place <code>n</code> (from their elo), for example <code>Gold II</code>.</td></tr>
     <tr><td><code>%shyamduels_top_&lt;...&gt;_&lt;n&gt;_rank_colored%</code> / <code>_rank_color%</code></td><td>String</td><td>The rank with its colors (both names are the same value), for example <code>&lt;gold&gt;[Gold II]&lt;/gold&gt;</code>.</td></tr>
     <tr><td><code>%shyamduels_top_&lt;...&gt;_&lt;n&gt;_name_colored%</code></td><td>String</td><td>The player name shown in their rank's leading color.</td></tr>
-    <tr><td><code>%shyamduels_playerhead_top_&lt;...&gt;_&lt;n&gt;%</code> / <code>playerskin_top_&lt;...&gt;_&lt;n&gt;</code></td><td>String</td><td>The name of the player at place <code>n</code>, to feed a head/skin plugin (DecentHolograms, DeluxeMenus, &hellip;) so it renders their head.</td></tr>
+    <tr><td><code>%shyamduels_playerhead_top_&lt;...&gt;_&lt;n&gt;%</code> / <code>playerskin_top_&lt;...&gt;_&lt;n&gt;</code></td><td>String</td><td><code>playerhead_</code> gives a MiniMessage head tag such as <code>&lt;head:Steve&gt;</code>, which shows the head of the player at place <code>n</code> in any text that is read as MiniMessage (1.21.9+ clients). <code>playerskin_</code> gives the plain name, for skin and NPC plugins. Leave out the stat to use elo: <code>%shyamduels_playerhead_top_beast_1%</code>.</td></tr>
   </tbody>
 </table>
 </div>

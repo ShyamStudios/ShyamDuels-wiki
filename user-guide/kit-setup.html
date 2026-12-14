@@ -110,6 +110,26 @@
   <li>Crafting table button in the kit editor: <code>/kit crafttable NoDebuff</code>.</li>
 </ul>
 
+<h3 id="kit-effects">Kit effects</h3>
+<p>Effects given when the kit is handed out, with no potion in the inventory. The level is 1 to 255 and the duration is in seconds or <code>infinite</code>.</p>
+<pre><code>/kit effect add NoDebuff speed 2 infinite
+/kit effect add NoDebuff fire_resistance 1 300
+/kit effect list NoDebuff
+/kit effect remove NoDebuff speed
+/kit effect clear NoDebuff</code></pre>
+<p><code>/kit create</code> and <code>/kit setinv</code> also save the effects you have active. With no active effects, <code>/kit setinv</code> keeps the kit's effects.</p>
+
+<h3 id="kit-attributes">Kit attributes</h3>
+<p>Player attributes while the kit is in use, kept in <code>kit-attributes.yml</code>. The value is the total the player gets, for example reach 6 instead of the normal 3. They come off when another kit is given or the player goes back to the lobby, and they are never saved with the player.</p>
+<pre><code>/kit attribute set Sword entity_interaction_range 6    # reach for hitting players
+/kit attribute set Sword block_interaction_range 6     # reach for blocks
+/kit attribute set Sword scale 0.8
+/kit attribute set Sword scale remove
+/kit attribute list Sword
+/kit attribute clear Sword
+/kit attribute reload                                  # after editing kit-attributes.yml</code></pre>
+<p>Any attribute name from Minecraft works. Minecraft keeps each value inside its own range, so reach stops at 64. Changes apply the next time the kit is given. Your anticheat may need to allow the extra reach.</p>
+
 <h3 id="match-start-potions">Potions at match start</h3>
 <p>The kit's splash potions (like Speed or Fire Resistance) can be thrown on the player when the match starts.</p>
 <pre><code>/kit matchstartpots NoDebuff scan     # find the potions in the kit

@@ -115,6 +115,9 @@
   # The settings menu can use its own mode
   settings-mode: DIALOG</code></pre>
 <p>Dialog texts and layout live in <code>plugins/ShyamDuels/dialog-menus/*.yml</code>, one file per menu. Missing keys fall back to the built-in defaults, so an older file keeps working after an update. Bedrock players (Floodgate) get the same menus without sprite icons and player heads.</p>
+<p>To give Bedrock players the chest menus instead, while Java players keep dialogs:</p>
+<pre><code>gui:
+  bedrock-normal-gui: true</code></pre>
 
 <h3 id="navigation">Back button</h3>
 <p>A menu opened from another menu gets a <strong>Back</strong> button that returns to the previous page, keeping its tab and page. Esc closes everything.</p>
