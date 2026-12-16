@@ -94,6 +94,7 @@
     <tr><td><a href="#win-flight">Win flight</a></td><td><code>duels.win-flight</code></td><td>Off</td><td>Off</td><td>No</td></tr>
     <tr><td><a href="#round-titles">FIGHT title on early start</a></td><td><code>duels.round.fight-title-on-early-start</code></td><td>On</td><td>On</td><td>No</td></tr>
     <tr><td><a href="#round-titles">Match Point title</a></td><td><code>duels.round.match-point</code></td><td>On</td><td>On</td><td>No</td></tr>
+    <tr><td><a href="#quick-start">Quick round start</a></td><td><code>duels.round.quick-start</code></td><td>Off</td><td>Off</td><td>No</td></tr>
     <tr><td><a href="#xp-animation">XP score animation</a></td><td><code>duels.xp-animation</code></td><td>Off</td><td>Off</td><td>No</td></tr>
     <tr><td><a href="#world-border">Arena world border</a></td><td><code>world-border</code></td><td>On</td><td>Kept as it was</td><td>No</td></tr>
   </tbody>
@@ -245,6 +246,16 @@
   </tbody>
 </table>
 </div>
+<p>To keep flying players visible, set <code>duels.elimination.invisible: false</code>. They can still fly and still cannot touch anyone.</p>
+<p>With <code>duels.elimination.pop.enabled: true</code> (off by default) an eliminated player is thrown <code>height</code> blocks up (default 2) and starts flying at the top. It needs fly mode.</p>
+<p>With <code>duels.match.clear-winner-items: true</code> (off by default) the winners lose their kit too once the final round is won, so nobody holds items while the match ends. Earlier rounds are not affected. Match history still saves the winner's inventory from before it was cleared.</p>
+<pre><code>duels:
+  elimination:
+    pop:
+      enabled: false
+      height: 2.0
+  match:
+    clear-winner-items: false</code></pre>
 <p>This works in every duel type: 1v1 rounds, team duels, party split, party vs party and party FFA. FFA arenas do not eliminate anyone, players respawn there instead.</p>
 <div class="alert alert-note">
   <div class="alert-title">Flight not working?</div>
@@ -273,6 +284,25 @@
       stay: 40
       fade-out: 10
     fight-title-on-early-start: true</code></pre>
+
+<h2 id="quick-start">Quick Round Start</h2>
+<p>From round 2 on, the round can start without a countdown: players are teleported to their gates, a teleport sound plays, and after <code>delay</code> the gates open and they can fight at once. Round 1 keeps its normal countdown. Off by default.</p>
+<pre><code>duels:
+  round:
+    quick-start:
+      enabled: true
+      delay: 1s                # at least 0.5s, so the gates are built first
+      teleport-sound: {enabled: true, sound: ENTITY_ENDERMAN_TELEPORT, volume: 1.0, pitch: 1.0}
+      gate-open-sound: {enabled: true, sound: BLOCK_CHAIN_BREAK, volume: 1.0, pitch: 1.0}
+      fight-sound: {enabled: true, sound: ENTITY_ENDER_DRAGON_GROWL, volume: 1.0, pitch: 1.0}
+      fight-title: false       # FIGHT / Match Point title when the gates open
+      countdown-titles: false  # countdown titles and sound during the delay</code></pre>
+<ul>
+  <li>Every part is separate: turn off one sound without touching the others. <code>fight-sound</code> plays even when <code>fight-title</code> is off.</li>
+  <li>Sounds take a vanilla name or a key such as <code>minecraft:entity.enderman.teleport</code> (resource pack sounds work too).</li>
+  <li>The start elevator is skipped on these rounds. Arenas without gates work the same, just with nothing to open.</li>
+  <li>If both players hit the doors (ready up) before the delay ends, the round starts right away, like with a countdown.</li>
+</ul>
 
 <h2 id="xp-animation">XP Score Animation</h2>
 <p>A short client-side effect (about 3.8 seconds) that shows the score and a skull in the XP bar after a round. It never makes the pause between rounds longer. It needs Minecraft 1.21.11 or newer on both the server and the client. See <a href="practice-features.html#xp-round-animation">Practice Features</a> for details.</p>

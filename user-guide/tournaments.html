@@ -335,6 +335,19 @@ rewards:
   <p>For any bracket GUI button: if <code>nexo</code> is non-empty it takes priority; otherwise <code>item-model</code> is applied if set; otherwise the plain <code>material</code> is used. <code>custom-model-data</code> is always applied on top of whichever item is chosen.</p>
 </div>
 
+<p>Where each round sits on the first bracket page (16 players):</p>
+<pre><code>gui:
+  bracket:
+    slots:
+      round-1: [10, 19, 28, 37, 12, 21, 30, 39]
+      round-2: [14, 23, 32, 41]
+      round-3: [16, 34]
+      finals: [25]
+      champion: [26]</code></pre>
+
+<h2 id="messages">Tournament Messages</h2>
+<p>Every tournament chat line is under <code>messages:</code> in <code>tournament.yml</code> (not <code>messages.yml</code>), in MiniMessage. <code>prefix</code> goes before each line, except the <code>━</code> separator lines. The keys: <code>created</code>, <code>countdown</code>, <code>started</code>, <code>round-start</code>, <code>match-win</code>, <code>match-timeout</code>, <code>player-eliminated</code>, <code>player-bye</code>, <code>champion</code>, <code>cancelled</code>, <code>slot-opened</code>, <code>waiting-for-players</code>, <code>join-success</code>, <code>player-joined</code>, <code>leave-success</code>, <code>already-joined</code>, <code>not-joined</code>, <code>tournament-full</code>, <code>not-running</code>, <code>already-running</code>, <code>cannot-leave-in-progress</code>, <code>in-match</code>, <code>spectate-started</code>, <code>not-enough-arenas</code> and <code>waiting-match-running</code>. Multi-line messages are lists. Reload with <code>/tournament reload</code>.</p>
+
 <h2 id="waiting">Message for Waiting Players</h2>
 <p>When <code>spectator.notify-waiting-players</code> is <code>true</code>, waiting participants receive a clickable chat prompt. Change the text in <code>tournament.yml</code> under <code>messages.waiting-match-running</code>.</p>
 

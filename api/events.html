@@ -126,7 +126,7 @@ Fired on the main thread after a player's country flag is changed but before dis
 
 <h3>DuelCountdownStartEvent</h3>
 <p>Class path: <code>com.shyamstudio.shyamduels.duel.event.DuelCountdownStartEvent</code><br/>
-Fired when a duel countdown begins, before PvP damage is enabled.</p>
+Fired when a duel countdown begins, before PvP damage is enabled. With <code>duels.round.quick-start</code> on, rounds 2+ have no countdown: this fires when the players are teleported to their gates.</p>
 <ul>
   <li><code>getDuel()</code>: Returns the active <a href="models.html">Duel</a> model.</li>
 </ul>
@@ -204,7 +204,7 @@ Fired on the main thread when a finished match has been recorded, just before it
 
 <h3>RoundStartEvent</h3>
 <p>Class path: <code>com.shyamstudio.shyamduels.duel.event.RoundStartEvent</code><br/>
-Fired at the moment a round begins in multi-round duels (for example Best of 3 matches), after the round's countdown finishes and the fight starts (rounds 2+).</p>
+Fired at the moment a round begins in multi-round duels (for example Best of 3 matches), after the round's countdown finishes and the fight starts (rounds 2+). With <code>duels.round.quick-start</code> it fires when the gates open.</p>
 <ul>
   <li><code>getDuel()</code>: Returns the active <a href="models.html">Duel</a> model.</li>
 </ul>

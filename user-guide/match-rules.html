@@ -74,7 +74,7 @@
 
 <div class="breadcrumb"><a href="../index.html">Home</a><span>›</span><a href="getting-started.html">User Guide</a><span>›</span>Match Rules &amp; Limits</div>
 <h1>Match Rules &amp; Limits</h1>
-<p class="page-lead">Control how a match plays: rules set on the kit, rules set on the arena, rules players pick for a <code>/duel</code>, rules on custom kits, limits on items and enchants in kit layouts, explosive fuses and anti-stalling.</p>
+<p class="page-lead">Control how a match plays: rules set on the kit, rules set on the arena, rules players pick for a <code>/duel</code>, rules on custom kits, limits on items and enchants in kit layouts, Adventure mode kits, explosive fuses and anti-stalling.</p>
 
 <h2 id="order">Which Rule Wins</h2>
 <p>A rule can be set in more than one place. When they disagree, this order decides:</p>
@@ -223,6 +223,13 @@
     enchants:
       minecraft:sharpness: 4
       all: 3</code></pre>
+
+<h2 id="adventure-mode">Adventure Mode Kits</h2>
+<p>For kits that only fight and never place or break blocks, fighters can play in Adventure mode instead of Survival:</p>
+<pre><code>duels:
+  adventure-mode:
+    kits: [sword, axe]</code></pre>
+<p>Adventure mode also stops end crystals, buckets, flint and steel and anything placed on a block, so leave out kits that use those. The list is empty by default. It applies to duels; FFA arenas stay in Survival.</p>
 
 <h2 id="fuses">Explosive Fuses</h2>
 <p>Change how long TNT and creepers take to explode in arenas. In <code>config.yml</code>, for every arena (20 ticks = 1 second, <code>-1</code> keeps vanilla: TNT 80, creeper 30):</p>

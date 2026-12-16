@@ -89,8 +89,9 @@
   default-enabled: true     # flags shown for new players
   update-on-join: true      # check the IP again on each join
   maxmind:
-    database: "GeoLite2-Country.mmdb"
-    auto-download: true</code></pre>
+    database: "GeoLite2-Country.mmdb"   # in the plugin folder unless the path is absolute
+    auto-download: true
+    download-url: "https://github.com/P3TERX/GeoLite.mmdb/raw/download/GeoLite2-Country.mmdb"</code></pre>
 <ul>
   <li>A flag the player picked by hand is never changed by the IP check.</li>
   <li>Behind Velocity, turn on modern forwarding in Velocity and in <code>config/paper-global.yml</code> (<code>proxies.velocity.enabled: true</code> and the same secret). If not, every player gets the country of the proxy.</li>

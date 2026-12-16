@@ -275,6 +275,14 @@
       enabled: false
       distance: 5</code></pre>
 
+<h4 id="hide-when-far">Hide the border when far away</h4>
+<p>Borders that never move (FFA arenas, and duels whose border does not shrink) can stay hidden until a player comes close to the edge. Shrinking borders are always shown. Off by default.</p>
+<pre><code>world-border:
+  hide-when-far:
+    enabled: true
+    distance: 8         # blocks from the edge where the border appears</code></pre>
+<p>The border shows again before the player can reach it, for spectators too.</p>
+
 <h2 id="worlds">Arena World Rules</h2>
 <p><code>arenas.gamerules</code> sets the game rules of the arena worlds on start: time, weather, mob spawning, death messages and more. Every rule has a comment in <code>config.yml</code>. Keep <code>mob-griefing: true</code> so TNT and creepers can break blocks in build kits.</p>
 

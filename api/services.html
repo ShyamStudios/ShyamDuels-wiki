@@ -142,6 +142,7 @@ Fetches and updates player Elo ratings, kills, deaths, winstreaks, and ranks:</p
   <tbody>
     <tr><td><code>getStatsView(UUID)</code></td><td>StatsView</td><td>Read-only copy of overall stats. API 2.1.</td></tr>
     <tr><td><code>getKitStatsView(UUID, String)</code></td><td>KitStatsView</td><td>Read-only copy of stats in one kit. API 2.1.</td></tr>
+    <tr><td><code>getCachedEloPosition(Player, String kit)</code></td><td>OptionalInt</td><td>Place on the Elo leaderboard (1 = top), overall when <code>kit</code> is null. Reads the cache behind <code>%shyamduels_&lt;kit&gt;_elo_position%</code> and never blocks; empty until loaded (a background load starts) or when the player has no counted match. API 2.2.</td></tr>
     <tr>
       <td><code>getStats(Player player)</code></td>
       <td>PlayerStats</td>
@@ -1018,6 +1019,45 @@ The tier ladder, player tiers and tier leaderboards. Resolve via <code>api.tiers
 </table>
 </div>
 <p>Models: <code>PlayerTier(playerId, kit, tier, tierName, peakTier, rating, wins, losses, testWins, testLosses, testEligible, lastMatchAt)</code>, <code>KitRanking(position, playerId, name, kit, tier, tierName, rating, wins, losses, country)</code>, <code>OverallRanking(position, playerId, name, points, overallTier, overallTierName, kitTiers, country)</code>, <code>TierDefinition(index, id, name, color, rating, points)</code>.</p>
+
+<h2 id="borders">BorderService</h2>
+<p>Interface: <code>com.shyamstudio.shyamduels.api.border.BorderService</code> (API 2.2)<br/>
+Read-only state of the packet arena borders (<code>world-border</code> and <code>world-border-shrink</code> in <code>config.yml</code>). Borders are packets sent to each player, so the real world border never changes. Resolve via <code>api.borders()</code>. Every method reads memory only and is safe from any thread.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Method Signature</th><th>Returns</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>isEnabled()</code></td><td>boolean</td><td>Whether arena borders are on.</td></tr>
+    <tr><td><code>getBorder(UUID player)</code></td><td>BorderView</td><td>The border the player sees, or null: arena, center, size, fixed or shrinking, hidden.</td></tr>
+    <tr><td><code>hasBorder(Player)</code></td><td>boolean</td><td>Whether the player has an arena border right now.</td></tr>
+    <tr><td><code>isHidden(UUID player)</code></td><td>boolean</td><td>True while <code>world-border.hide-when-far</code> hides the player's border.</td></tr>
+    <tr><td><code>isShrinking(UUID duelId)</code></td><td>boolean</td><td>Whether the duel's border is shrinking (with <code>style: steps</code> this includes the pauses).</td></tr>
+    <tr><td><code>getShrinkSize(UUID duelId)</code></td><td>OptionalDouble</td><td>Current diameter of a shrinking or fully shrunk border; empty when it never shrank.</td></tr>
+  </tbody>
+</table>
+</div>
+<pre><span class="lang-badge">java</span><code>BorderView border = api.borders().getBorder(player.getUniqueId());
+if (border != null &amp;&amp; !border.hidden()) {
+    double half = border.size() / 2;
+    // player is inside when |x - centerX| &lt;= half and |z - centerZ| &lt;= half
+}</code></pre>
+
+<h2 id="lobby-items">LobbyItemService</h2>
+<p>Interface: <code>com.shyamstudio.shyamduels.api.item.LobbyItemService</code> (API 2.2)<br/>
+The lobby items from <code>items/spawn-items.yml</code>, <code>queue-items.yml</code> and <code>party-items.yml</code>. Resolve via <code>api.lobbyItems()</code>. Call on the main thread.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Method Signature</th><th>Returns</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>getItemId(ItemStack)</code></td><td>String</td><td>The item's id in the items files (for example <code>queue</code> or <code>rematch</code>), or null for any other item.</td></tr>
+    <tr><td><code>isLobbyItem(ItemStack)</code></td><td>boolean</td><td>Whether it is one of the lobby items.</td></tr>
+    <tr><td><code>giveSpawnItems(Player)</code></td><td>void</td><td>Clears the inventory and armor, then gives the spawn items.</td></tr>
+    <tr><td><code>giveQueueItems(Player)</code></td><td>void</td><td>Clears the inventory, then gives the in-queue items.</td></tr>
+    <tr><td><code>removeLobbyItems(Player)</code></td><td>void</td><td>Removes every lobby item; other items stay.</td></tr>
+    <tr><td><code>getHeldActionBar(Player)</code></td><td>Component</td><td>The <code>action-bar</code> text of the lobby item in the main hand, or null.</td></tr>
+  </tbody>
+</table>
+</div>
 
 <h2>PlayerService</h2>
 <p>Interface: <code>com.shyamstudio.shyamduels.api.player.PlayerService</code><br/>

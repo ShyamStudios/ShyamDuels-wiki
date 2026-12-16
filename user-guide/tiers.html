@@ -131,6 +131,24 @@
 <h2 id="rating">Rating</h2>
 <p>Every kit rating starts at 1500. After a counted 1v1 match, the winner gains rating and the loser loses rating. Beating a stronger player gives more. The first 5 matches in a kit change the rating faster and show as "Unplaced".</p>
 <p><code>counted-matches</code> sets which matches count. By default ranked queue, <code>/duel</code>, rematches and tier tests count. Unranked queue does not. Party, FFA, tournament and custom kit matches never count. <code>rating.same-opponent-daily-limit</code> (10) stops two players from farming each other. Two players on the same IP address get no rating change while <code>elo.anti-farm.block-same-ip</code> is on (<code>tiers.same-ip-blocked</code>). See <a href="elo-ranks.html#same-ip">Same IP</a> for the bypass.</p>
+<pre><code>rating:
+  start: 1500
+  k-factor: 32                  # how far one match moves the rating
+  placement-matches: 5
+  placement-k-factor: 48        # faster moves while "Unplaced"
+  same-opponent-daily-limit: 10 # 0 = no limit
+  seed-from-elo:                # start new kit ratings from the player's Elo instead of 'start'
+    enabled: false
+    elo-min: 1000               # Elo 1000 maps to rating 1500 ...
+    elo-max: 3000               # ... and Elo 3000 to rating 1900, in a straight line
+    rating-min: 1500
+    rating-max: 1900
+counted-matches:
+  ranked-queue: true
+  unranked-queue: false
+  duels: true
+  rematches: true
+  tier-tests: true</code></pre>
 
 <h2 id="readiness">Progress Bars</h2>
 <p>Each kit page in <code>/tiers</code> shows five bars. A test opens when every <em>needed</em> bar is full. Hover a bar to see how to fill it.</p>
@@ -146,7 +164,18 @@
   </tbody>
 </table>
 </div>
-<p>Set <code>readiness.confidence.count: WINS</code> to count wins instead of matches. Targets and which bars are needed are under <code>readiness</code>.</p>
+<p>Set <code>readiness.confidence.count: WINS</code> to count wins instead of matches. Targets and which bars are needed are under <code>readiness</code>:</p>
+<pre><code>readiness:
+  skill:       {from: 600, required: false}          # full at the next tier's rating
+  confidence:  {from: 0, to: 15, required: true, count: MATCHES}
+  competition: {from: -10, to: 60, required: false}
+  variety:     {from: 0, to: 10, required: true}
+  challenge:   {from: 0, to: 50, required: false}
+  colors:                                            # bar colour by fill, first 'below' that fits wins
+    - {below: 0.33, color: "#FF6B6B"}
+    - {below: 0.6, color: "#FFD166"}
+    - {below: 0.8, color: "#B8F36B"}
+    - {below: 1.01, color: "#66E38F"}</code></pre>
 
 <h2 id="tier-tests">Tier Tests</h2>
 <ul>
@@ -161,6 +190,16 @@
 </ul>
 <p>Admins can let a player test now with <code>/tieradmin eligible &lt;player&gt; &lt;kit&gt;</code>.</p>
 <p>With <code>tier-test.skill-placement: false</code>, a win gives the next tier and a loss keeps the tier.</p>
+<pre><code>tier-test:
+  enabled: true
+  first-to: 3
+  opponents: BOTH                   # CHALLENGERS, TESTERS or BOTH
+  tester-rating-changes: false
+  skill-placement: true
+  prompt-normal-queue: false        # true: the prompt's second button joins the normal queue
+  prompt-normal-queue-matches: 3    # normal matches before the prompt shows again
+  retry-cooldown-minutes: 0
+  matches-between-tests: 3</code></pre>
 
 <h2 id="match-chat">Ranked Match Chat</h2>
 <p><code>match-chat</code> in <code>tiers.yml</code> sets what ranked matches in tier kits show:</p>
@@ -171,6 +210,18 @@
   <li><code>division-elo-in-summary</code> (false): the Elo line in the match summary.</li>
   <li><code>progress-bar</code> (true): an action bar after the match that slides from the old to the new value. <code>progress-bar-shows</code>: <code>AUTO</code>, <code>RATING</code> or <code>READINESS</code>. Bedrock players get a text bar.</li>
 </ul>
+<pre><code>match-chat:
+  division-elo-on-start: false
+  tier-on-start: true
+  division-elo-in-summary: false
+  tier-result: true
+  progress-bar: true
+  progress-bar-shows: AUTO
+  progress-bar-seconds: 4
+  progress-bar-segments: 40                    # cells in the bar
+  progress-bar-sprite: "block/lightning_rod_on" # texture of each cell (Java 1.21.9+)
+  progress-bar-move-ticks: 30                  # time to slide to the new value
+  progress-bar-colors: {gain: "#55FF55", loss: "#FF5555", empty: "#202020"}</code></pre>
 
 <h2 id="drops">Losing Tiers (Optional)</h2>
 <p>Off by default. Once earned, a tier stays.</p>
@@ -178,9 +229,19 @@
   <li><code>demotion.inactivity</code>: lose tiers after some days without a match in that kit.</li>
   <li><code>demotion.losses</code>: lose a tier when your rating falls too far below your tier.</li>
 </ul>
+<pre><code>demotion:
+  title: true                 # title when a tier drops (tiers.tier-down)
+  inactivity:
+    enabled: false
+    days: 30                  # days without a counted match in the kit
+    tiers: 1                  # tiers lost per inactive period
+  losses:
+    enabled: false
+    rating-margin: 100        # drop when the rating is this far below the tier's rating
+    warn-within-losses: 2     # warn when this many more losses could drop it (0 = never)</code></pre>
 
 <h2 id="matchmaking">Ranked Pairing</h2>
-<p>While tiers are on, ranked 1v1 queues pair players with a close rating. The allowed gap starts at <code>matchmaking.start-range</code> (150) and grows by <code>range-step</code> (25) every <code>step-seconds</code> (5). Set <code>matchmaking.enabled: false</code> to pair in join order. Players can also set their own <a href="bans-matchmaking.html#matchmaking-filters">matchmaking filters</a>.</p>
+<p>While tiers are on, ranked 1v1 queues pair players with a close rating. The allowed gap starts at <code>matchmaking.start-range</code> (150) and grows by <code>range-step</code> (25) every <code>step-seconds</code> (5). <code>max-range</code> caps it (0 = keeps growing until anyone matches). Set <code>matchmaking.enabled: false</code> to pair in join order. Players can also set their own <a href="bans-matchmaking.html#matchmaking-filters">matchmaking filters</a>.</p>
 
 <h2 id="leaderboards">Leaderboards</h2>
 <ul>
@@ -189,6 +250,17 @@
   <li><code>/tiers top</code> opens the board with kit tabs, pages, search, and country and client filters.</li>
   <li>Boards are rebuilt in the background every <code>leaderboard.refresh-seconds</code> (60).</li>
 </ul>
+<pre><code>leaderboard:
+  refresh-seconds: 60
+  size-per-kit: 500             # players kept per kit board
+  size-overall: 10000           # players below this show no overall rank
+  command: {enabled: false, name: leaderboard, aliases: [lb]}
+  best-kits-per-category: 3
+  overall:                      # overall tier by total points, lowest first
+    - {tier: LT5, points: 1}
+    - {tier: MT5, points: 3.5}
+    # ... up to
+    - {tier: HT1, points: 500}</code></pre>
 
 <h2 id="menus">Menus</h2>
 <p>Tier menus are dialogs. Bedrock players get a chat summary. Texts are in <code>dialog-menus/tiers.yml</code>.</p>
@@ -238,10 +310,10 @@
   </tbody>
 </table>
 </div>
-<p>Scoreboard and tab files can also use <code>&lt;tier&gt;</code>, <code>&lt;tier_color&gt;</code>, <code>&lt;tier_tag&gt;</code>, <code>&lt;tier_icon&gt;</code>, <code>&lt;tier_current&gt;</code>, <code>&lt;tier_points&gt;</code>, <code>&lt;tier_overall&gt;</code>, <code>&lt;tier_overall_tag&gt;</code> and <code>&lt;tier_overall_rank&gt;</code>. Above name formats can use <code>%kit_tier%</code>, <code>%kit_tier_colored%</code> and <code>%kit_tier_icon%</code>.</p>
+<p>Scoreboard and tab files can also use <code>&lt;tier&gt;</code>, <code>&lt;tier_color&gt;</code>, <code>&lt;tier_tag&gt;</code>, <code>&lt;tier_icon&gt;</code>, <code>&lt;tier_current&gt;</code>, <code>&lt;tier_points&gt;</code>, <code>&lt;tier_overall&gt;</code>, <code>&lt;tier_overall_tag&gt;</code> and <code>&lt;tier_overall_rank&gt;</code>. Above name formats can use <code>%kit_tier%</code>, <code>%kit_tier_colored%</code>, <code>%kit_tier_icon%</code> and <code>%kit_position%</code> (Elo leaderboard place in that kit).</p>
 
 <h2 id="storage">Storage</h2>
-<p>Tier data is saved in the <code>tier_profiles</code> table of the stats database (SQLite or MySQL). Online players are saved every <code>storage.autosave-seconds</code> (60), after each test and admin change, and on quit.</p>
+<p>Tier data is saved in the <code>tier_profiles</code> table of the stats database (SQLite or MySQL). Online players are saved every <code>storage.autosave-seconds</code> (60), after each test and admin change, and on quit. <code>storage.opponents-cap</code> (64) is how many different opponents are remembered per player and kit for the variety bar; keep it at least <code>readiness.variety.to</code>.</p>
 
 <h2 id="api">For Developers</h2>
 <p>Events: <code>TierChangeEvent</code>, <code>TierTestStartEvent</code> and <code>TierTestEndEvent</code>. Read tiers with <code>ShyamDuelsAPI.tiers()</code>. See <a href="../api/services.html">Services</a> and <a href="../api/events.html">Events</a>.</p>

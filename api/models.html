@@ -292,11 +292,14 @@ A resolved reference to a shared kit, returned by <code>KitShareService.resolve(
   <li><code>OverallRanking</code>: an overall board row: <code>position</code>, <code>playerId</code>, <code>name</code>, <code>points</code>, <code>overallTier</code>, <code>overallTierName</code> and the counted kits.</li>
 </ul>
 
+<h2 id="border">BorderView</h2>
+<p>Package <code>com.shyamstudio.shyamduels.api.border</code> (API 2.2). Returned by <code>BorderService.getBorder</code>: <code>BorderView(arenaName, centerX, centerZ, size, fixed, hidden)</code>. <code>size</code> is the diameter last sent to the player; while a shrink is moving it may still be on its way there. <code>fixed</code> is true for a border that never shrinks, <code>hidden</code> while hide-when-far hides it.</p>
+
 <h2>Extensions &amp; API Metadata</h2>
 <ul>
   <li><code>ExtensionDescriptor(key, ownerPlugin, contractType, registeredAt)</code> - see <code>ExtensionService.registeredExtensions()</code>.</li>
   <li><code>ExtensionRegistration</code> - <code>key/owner/contract/isRegistered/unregister/close</code> (AutoCloseable).</li>
-  <li><code>ApiMetadata(apiVersion, pluginVersion, capabilities)</code> + <code>supports(cap)</code>; <code>ApiVersion.CURRENT = 2.1.0</code>; capabilities: <code>bukkit-services, player-snapshots, extension-registry, duel-events, tournament-events, async-stats, country-flags, match-history, lifecycle-events, read-only-views</code>, plus <code>tiers</code>, <code>practice</code>, <code>custom-kits</code> and <code>kit-editor</code> while those features are on.</li>
+  <li><code>ApiMetadata(apiVersion, pluginVersion, capabilities)</code> + <code>supports(cap)</code>; <code>ApiVersion.CURRENT = 2.2.0</code>; capabilities: <code>bukkit-services, player-snapshots, extension-registry, duel-events, tournament-events, async-stats, country-flags, match-history, lifecycle-events, read-only-views, borders, lobby-items, elo-positions</code>, plus <code>tiers</code>, <code>practice</code>, <code>custom-kits</code> and <code>kit-editor</code> while those features are on.</li>
 </ul>
 
 <h2>Country Flag Data</h2>

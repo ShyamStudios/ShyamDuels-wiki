@@ -151,8 +151,24 @@
   <li>Each team has a bed near its spawn. You cannot break your own bed. Explosions do not break beds.</li>
   <li>While your bed is alive, you come back after <code>bedfight.respawn-countdown-time</code> seconds. After it is broken, dying means you are out.</li>
   <li>Right click fireballs to throw them. Placed TNT lights by itself when <code>bedfight.tnt.auto-ignite</code> is true.</li>
-  <li>Settings are under <code>bedfight:</code> in <code>config.yml</code>.</li>
+  <li>Settings are under <code>bedfight:</code> in <code>config.yml</code>:</li>
 </ul>
+<pre><code>bedfight:
+  void-buffer: 5.0              # blocks below the arena corners (or spawns) that count as the void
+  void-fallback-offset: 10      # without corners: blocks below the spawns
+  void-fallback-y: 0            # last resort void height
+  respawn-countdown-time: 3
+  fireball:
+    velocity: 1.0
+    lifetime-seconds: 5
+    shooter-damage-multiplier: 0   # damage to the thrower (0 = none)
+    cooldown-seconds: 2
+    knockback: {radius: {x: 6, y: 4, z: 6}, multiplier: 2.09, y-force: 0.805}
+  tnt:
+    auto-ignite: true
+    source-damage-multiplier: 0    # damage to whoever placed it
+    fuse-ticks: 80
+    knockback: {radius: {x: 7, y: 4, z: 7}, multiplier: 1.87, y-force: 0.69}</code></pre>
 
 <h3 id="bridge">Bridge kits</h3>
 <p><code>/kit bridge &lt;kit&gt;</code> turns a kit into Bridge.</p>
@@ -160,8 +176,15 @@
   <li>Jump into the other team's portal to score. The round ends and everyone goes back to their spawn.</li>
   <li>After a death, players wait <code>bridge.respawn-countdown-time</code> seconds in a cage at their spawn.</li>
   <li>Bows have a cooldown (<code>bridge.bow-cooldown-seconds</code>) shown on the XP bar.</li>
-  <li>Settings are under <code>bridge:</code> in <code>config.yml</code>.</li>
+  <li>Settings are under <code>bridge:</code> in <code>config.yml</code>:</li>
 </ul>
+<pre><code>bridge:
+  void-buffer: 5.0
+  respawn-countdown-time: 3
+  lock-to-spawn-during-countdown: true   # players cannot leave the spawn before the round starts
+  spawn-cage: true                       # glass cage around the spawn while waiting
+  instant-golden-apples: false           # golden apples are eaten instantly
+  bow-cooldown-seconds: 4.0</code></pre>
 
 <h2 id="kit-editor">Kit Editor (for Players)</h2>
 <p>Players can move items around in their own copy of a kit. This does not change your kit.</p>

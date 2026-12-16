@@ -106,14 +106,38 @@
 <h2 id="config-yml">config.yml</h2>
 
 <h3 id="basics">Basics</h3>
-<pre><code>config-version: 43   # do not change
+<pre><code>config-version: 62   # do not change
 License: ""          # your licence key
 debug: false         # extra console lines, for example why the start elevator was skipped
 server:
   name: Practice Server</code></pre>
 
 <h3 id="modules">Modules</h3>
-<p><code>modules</code> turns whole features on or off: <code>queue</code>, <code>ffa</code>, <code>party</code>, <code>spectate</code>, <code>friends</code>, <code>duels</code>, <code>custom-kits</code>, <code>killstreaks</code>, <code>auto-gg</code>, <code>action-bar</code>, <code>tab-list</code>, <code>scoreboard</code>, the practice tools (kit editor, golden head, totem practice and more), <code>armor-trimmer</code>, <code>enchant-table</code> and <code>shield-customizer</code>. Set <code>friends: false</code> if you use a proxy friends plugin.</p>
+<p><code>modules</code> turns whole features on or off. Every module is on by default.</p>
+<pre><code>modules:
+  queue: true
+  ffa: true
+  party: true
+  spectate: true
+  friends: true                     # false if you use a proxy friends plugin
+  duels: true
+  custom-kits: true
+  killstreaks: true
+  auto-gg: true
+  action-bar: true
+  tab-list: true                    # false = ShyamDuels leaves the tab list alone
+  scoreboard: true                  # false = no ShyamDuels scoreboard
+  practice-kit-editor: true
+  practice-duel-command: true
+  practice-right-click-duel: true
+  practice-death-messages: true
+  practice-golden-head: true
+  practice-totem-practice: true
+  armor-trimmer: true
+  enchant-table: true
+  shield-customizer: true
+  kit-editor-armor-trimmer: true    # armor trimmer button inside the kit editor
+  kit-room-shulker-editor: true</code></pre>
 
 <h3 id="world-isolation">World isolation</h3>
 <pre><code>world-isolation:
@@ -135,22 +159,59 @@ server:
   reset-queue: {max-concurrent: 3, ffa-one-at-a-time: true}
   clear-entities-on-startup: true
   sanitize-clone-worlds: true
-  gamerules: {...}</code></pre>
+  gamerules:
+    daylight-cycle: false
+    weather-cycle: false
+    mob-spawning: false
+    monster-spawning: false
+    mob-griefing: true              # keep true: TNT and creeper explosions need it to break blocks
+    show-advancement-messages: false
+    locator-bar: false
+    show-death-messages: false
+    natural-regeneration: true
+    spawn-phantoms: false
+    spawn-patrols: false
+    spawn-wandering-traders: false
+    spawn-wardens: false
+    raids: false
+    random-tick-speed: 0            # 0 = no crop or block ticking
+    fire-spread: 0                  # 0 = fire does not spread</code></pre>
+<p>The game rules are set on every arena world (and copies) when it loads. A missing line uses the value shown.</p>
 <p>See <a href="arena-setup.html">Arena Setup</a>. Instances are on their own page: <a id="arena-instances" href="arena-instances.html">Arena Instances</a>.</p>
 
 <h3 id="lobby">Lobby</h3>
 <pre><code>lobby:
   world: spawn
   worlds: [spawn]          # every lobby world
-  x: 0.0                   # set with /sd setlobby
+  x: 0.0                   # x, y, z, yaw, pitch: set with /sd setlobby
+  y: 100.0
+  z: 0.0
+  yaw: 0.0
+  pitch: 0.0
   teleport-on-join: true
   give-items-on-join: true
+  move-items: false        # players may rearrange lobby items in their own inventory
+  auto-elytra: true        # elytra for players with shyamduels.lobby.elytra
+  admin-keep-inventory: false   # admins (shyamduels.admin / .admin.bypass) keep their own items
   per-world-items:
     enabled: true          # lobby items only in lobby worlds
   exp-bar-elo: true        # Elo on the XP bar
   adventure-mode: true
   protect-world: true      # lobby game rules: no PvP, no mobs, fixed time and weather
-  gamerules: {...}</code></pre>
+  gamerules:               # used when protect-world is true
+    mob-spawning: false
+    monster-spawning: false
+    mob-griefing: false
+    daylight-cycle: false
+    weather-cycle: false
+    show-death-messages: false
+    spawn-phantoms: false
+    spawn-patrols: false
+    spawn-wandering-traders: false
+    spawn-wardens: false
+    random-tick-speed: 0
+    locator-bar: false</code></pre>
+<p>With <code>move-items: true</code> a click in the inventory moves a lobby item instead of using it; right click in hand still uses it. Items still cannot be dropped or put in containers.</p>
 <p>Lobby flight, double jump and elytra are permissions. See <a href="permissions.html#lobby">Permissions</a>.</p>
 
 <h3 id="portals">Portals</h3>
@@ -191,7 +252,22 @@ server:
 <p>Admins are never blocked.</p>
 
 <h3 id="party">Party</h3>
-<p><code>party</code> sets the default size, size permissions, invite time, member limit input and external commands. <code>party-chat.format</code> is the party chat line. <code>party-ffa.spawn-circle-radius</code> sets how far apart party FFA players start. See <a href="party-system.html">Party System</a>.</p>
+<pre><code>party:
+  default-max-size: 8
+  min-member-limit: 2                  # lowest member limit a leader can set
+  create-permission: shyamduels.party.create   # blank = no check
+  create-default: true                 # true: everyone has it unless denied
+  public-permission: shyamduels.party.public   # needed to make a party public
+  public-default: true
+  broadcast-cooldown: {enabled: true, seconds: 30}
+  member-limit-input: sign             # chat, sign or auto
+  size-permission-prefix: shyamduels.party.size.
+  size-permissions: {shyamduels.vip: 16, shyamduels.vipplus: 32}
+  invite-expiration: 60
+  transfer-ownership-on-leave: true    # false = the party ends when the leader leaves
+  announce-format: "..."
+  external-commands: {...}</code></pre>
+<p><code>party-chat.format</code> is the party chat line. <code>party-ffa.spawn-circle-radius</code> sets how far apart party FFA players start. See <a href="party-system.html">Party System</a>.</p>
 
 <h3 id="waits">Waits</h3>
 <pre><code>leavefight:
@@ -233,6 +309,11 @@ spawn:
 <pre><code>duels:
   elimination:
     fly-mode: true            # dead players fly invisible instead of spectator mode
+    game-mode: ADVENTURE      # ADVENTURE or SURVIVAL while flying
+    invisible: true           # false: they fly but stay visible
+    pop: {enabled: false, height: 2.0}   # thrown up, then fly
+  adventure-mode:
+    kits: []                  # kits fought in Adventure mode, for example [sword, axe]
   win-flight:
     enabled: false            # everyone flies after a round or match is won
   death-animation: {...}
@@ -252,10 +333,22 @@ spawn:
     score-chat: true
     match-point: {enabled: true, fade-in: 4, stay: 40, fade-out: 10}
     fight-title-on-early-start: true
+    quick-start: {enabled: false, delay: 1s, ...}   # round 2+ without a countdown
   match:
     end-delay: 5s
-  action-bar: {...}</code></pre>
-<p>The effects are explained in <a href="match-effects.html">Match Effects</a>. With <code>BEST_OF</code> and 3 rounds a player needs 2 wins. With <code>FIRST_TO</code> and 3 rounds a player needs 3 wins.</p>
+    clear-winner-items: false   # final round: winners lose their kit too
+  wind-charge-reset:
+    enabled: true
+    min-pitch: 75             # how far down the player must look (90 = straight down)
+    min-fall-speed: 1.0       # blocks per tick (about 8 blocks of falling)
+    min-height: 2.5           # air needed under the player
+    vertical-velocity: 0.0    # upward speed after the reset (0 = just stop falling)
+  action-bar:
+    enabled: true
+    interval-ticks: 20
+    duration-seconds: 5       # how long it shows after the fight starts
+    format: "..."</code></pre>
+<p>The effects are explained in <a href="match-effects.html">Match Effects</a>. <code>wind-charge-reset</code> stops a fall when a player looks down and uses a wind charge while falling fast; normal wind charge jumps are not changed. With <code>BEST_OF</code> and 3 rounds a player needs 2 wins. With <code>FIRST_TO</code> and 3 rounds a player needs 3 wins.</p>
 <p>The match action bar (<code>duels.action-bar.format</code>) can use <code>&lt;head:self&gt;</code>, <code>&lt;head:enemy&gt;</code>, <code>{wins}</code>, <code>{opponent_wins}</code>, <code>{rounds}</code>, <code>{round}</code>, <code>{player}</code> and <code>{opponent}</code>.</p>
 
 <h3 id="spectate">Spectate</h3>
@@ -301,8 +394,23 @@ explosives:
     ranked: true                    # false = no ranked queue
     unranked: true                  # false = no unranked queue
   rounds: {ranked: 0, unranked: 0}  # 0 = use the kit's rounds
-  match-found-animation: {...}
-  indicator: {...}                  # spinning item above queued players</code></pre>
+  match-found-animation:
+    enabled: true
+    blindness: true
+    blindness-duration-ticks: 200
+    totem-pop: true                 # totem animation with the kit icon
+    totem-sound: false
+    sound: ""                       # replacement sound, empty = none
+    sound-volume: 1.0
+    sound-pitch: 1.2
+    fallback-item: DIAMOND_SWORD    # used when the kit has no icon
+  indicator:                        # spinning kit item above queued players
+    enabled: true
+    height-offset: 1.15
+    scale: 0.60
+    rotation-speed-ticks: 5         # ticks per 45 degree turn
+    billboard: FIXED                # FIXED, VERTICAL or CENTER
+    show-to-self: false</code></pre>
 <p>Turn one of <code>queue.types</code> off for a ranked only or unranked only server. Its tab leaves the queue menu and <code>/ranked</code> or <code>/unranked</code> says it is off.</p>
 
 <h3 id="bans">Bans and matchmaking filters</h3>
@@ -331,6 +439,16 @@ right-click:
   commands: ["duel %clicked_player%"]</code></pre>
 
 <h3 id="kit-sharing">Kit sharing and custom kits</h3>
+<pre><code>custom-kits:
+  enabled: true
+  base-kit-name: custom
+  default-unlocked-kits: 3
+  hide-from-public-menus: false
+  play-others-gui:
+    enabled: true
+    show-when-hosted-at-least: 1    # hide the menu until this many custom kit games are hosted
+    auto-join-when-single: false    # with only one hosted game, join it without the menu
+  rules: {...}</code></pre>
 <p><code>kit-sharing</code>: see <a href="kit-sharing.html">Kit Sharing</a>. <code>custom-kits</code>: see <a href="kit-setup.html#custom-kits">Custom Kits</a> and <a href="match-rules.html#custom-kit-rules">Custom Kit Rules</a>.</p>
 
 <h3 id="messages-features">Killstreaks, death messages and Auto GG</h3>
@@ -406,8 +524,16 @@ kill-regen:
   enabled: false
   default-enabled: false
   line-format: "&lt;sprites&gt;"
+  separator: " "
   max-sprites-per-line: 9
-  lore-position: "BOTTOM"</code></pre>
+  lore-position: "BOTTOM"          # BOTTOM or TOP
+  header: ""
+  footer: ""
+  white-sprite: true
+  empty-slot: "&lt;dark_gray&gt;▪&lt;/dark_gray&gt;"   # keeps the 27 slot grid lined up
+item-names:
+  kit-selector: "&amp;#55FFFFSelect a Kit"
+  arena-selector: "&amp;#55FFFFSelect an Arena"</code></pre>
 <p>Shows the items inside a shulker box in its lore, as small icons. Java 1.21.9 or newer. Players turn it on in <code>/settings</code> or with <code>/shulkerlore</code>.</p>
 
 <h3 id="action-bars">Action bars</h3>
@@ -435,13 +561,33 @@ every-join-commands:
   commands: []</code></pre>
 
 <h3 id="practice-items">Practice items</h3>
-<p><code>golden-head</code> (item, effects, cooldown), <code>totem-practice</code>, <code>door-animation</code> (see <a href="gate-setup.html">Gate Setup</a>), <code>bedfight</code> and <code>bridge</code> (see <a href="kit-setup.html#bedfight">Kit Setup</a>). Each has comments in the file.</p>
+<p><code>golden-head</code> (item, effects, cooldown), <code>totem-practice</code>, <code>door-animation</code> (see <a href="gate-setup.html">Gate Setup</a>), <code>bedfight</code> and <code>bridge</code> (see <a href="kit-setup.html#bedfight">Kit Setup</a>). Each has comments in the file. The less obvious golden head and totem practice keys:</p>
+<pre><code>golden-head:
+  item:
+    texture-url: "http://textures.minecraft.net/texture/..."   # head skin
+  particles:
+    consume-particles: {...}        # particles when it is eaten
+  advanced:
+    drop-if-full: true              # drop it on the ground when the inventory is full
+    remove-existing-effects: true   # replace effects instead of stacking them
+    action-bar-countdown: true      # cooldown on the action bar
+    prevent-stacking: false         # true = heads do not stack in one slot
+totem-practice:
+  practice:
+    score_reset_duration: 2         # seconds before a missed streak resets
+    max_misses: 3
+  titles:
+    exit: {fadeIn: 10, fadeOut: 10} # ticks</code></pre>
 
 <h3 id="heads">Player heads</h3>
 <pre><code>heads:
   mojang-enabled: true
-  mojang-interval-ms: 1400
-  max-entries: 20000</code></pre>
+  mojang-interval-ms: 1400          # wait between Mojang lookups
+  http-timeout-ms: 1500
+  positive-ttl-ms: 2592000000       # keep a found skin 30 days
+  failure-ttl-ms: 900000            # retry a failed lookup after 15 minutes
+  max-entries: 20000
+  disk-save-debounce-ms: 15000      # wait before writing the cache to disk</code></pre>
 <p>Skins for player heads in tab, menus and brackets are cached here.</p>
 
 <h3 id="friends">Friends</h3>
@@ -470,6 +616,19 @@ every-join-commands:
 
 <h3 id="placeholders">Placeholders</h3>
 <p><code>placeholders</code> sets leaderboard size, empty texts, recent form letters, result words and heart formats. See <a href="placeholders.html">Placeholders</a>.</p>
+<pre><code>placeholders:
+  streak-status: {win: "&lt;green&gt;W{streak}&lt;/green&gt;", lose: "&lt;red&gt;L{streak}&lt;/red&gt;", none: "&lt;gray&gt;-&lt;/gray&gt;"}
+  active-status:                    # %shyamduels_player_active_status%
+    online: "&lt;green&gt;Online&lt;/green&gt;"
+    offline: "&lt;gray&gt;Offline&lt;/gray&gt; &lt;dark_gray&gt;• {ago}&lt;/dark_gray&gt;"
+    unknown: "&lt;gray&gt;Offline&lt;/gray&gt;"
+  health-merged:                    # %shyamduels_health_merged%
+    normal-heart: "❤"
+    normal-color: "&lt;red&gt;"
+    normal-format: "&lt;red&gt;{heart}&lt;/red&gt; {health}"
+    absorption-heart: "💛"
+    absorption-color: "&lt;gold&gt;"
+    absorption-format: "&lt;gold&gt;{heart}&lt;/gold&gt; {health}"   # {health} includes absorption</code></pre>
 
 <h3 id="kiteditor">Kit editor</h3>
 <pre><code>kiteditor:
@@ -477,7 +636,7 @@ every-join-commands:
   collision: false
   vanish: true
   lobby:
-    enabled: false      # set with /sd setkiteditor
+    enabled: false      # x, y, z, yaw, pitch: set with /sd setkiteditor
     effects: {blindness: true, slowness: true}
     movement-lock: true</code></pre>
 
@@ -547,6 +706,65 @@ nametags:
   enabled-worlds: []    # e.g. ['spawn', 'Arenas']
   disabled-worlds: []</code></pre>
 <p>Worlds where ShyamDuels shows nametags and the line under the name. With both lists empty, nametags follow the tab list's worlds (<code>tablist.enabled-worlds</code> / <code>disabled-worlds</code>). In other worlds ShyamDuels removes its nametags, so another plugin's nametags work there, also after a world change.</p>
+<h3 id="tab-reference">More tab/display.yml settings</h3>
+<pre><code>tablist:
+  ping-source: DEFAULT       # DEFAULT = real ping, a number, or a placeholder giving a number
+  display-mode-sneaks: 2     # sneaks that switch the lobby tab between players and friends (1 or 2)
+  sorting:                   # tie-breakers after sort-ranks, in order
+    - "PLACEHOLDER_HIGH_TO_LOW:%shyamduels_elo%"
+    # also PLACEHOLDER_A_TO_Z / Z_TO_A / LOW_TO_HIGH:%placeholder%, NAME_A_TO_Z, NAME_Z_TO_A, NONE
+  kit-sprite: {enabled: true, auto-suffix: true, white-sprite: true}   # kit icon after the name
+default-player-format: '%prefix%%name%'   # lobby tab line
+sort-ranks:                  # higher = nearer the top; prefix colours the name
+  owner: {permission: group.owner, prefix: &lt;#FF1D54&gt;}
+  admin: {permission: shyamduels.tab.admin, prefix: &lt;#FF1D54&gt;}
+  staff: {permission: shyamduels.tab.staff, prefix: &lt;#1DACFF&gt;}
+  vip:   {permission: shyamduels.tab.vip, prefix: &lt;#FF780C&gt;}
+lobby-header: [...]          # lines; PlaceholderAPI and MiniMessage work
+lobby-footer: [...]
+match-header: [...]
+match-footer: [...]
+match-layout:                # match tab: titles and one format per kind of player
+  duel-title / ffa-title / party-split-title / party-vs-party-title / party-ffa-title
+  viewer-format / opponent-format / ffa-player-format / party-ffa-player-format
+  dead-teammate-format / dead-opponent-format
+  spectator-title / spectator-format
+party-layout: {title, separator, leader-format, member-format}
+friends-layout:
+  title / separator
+  empty-hint: &lt;white&gt;/f add &lt;gray&gt;&lt;player&gt;
+  friend-online / friend-offline
+  display-mode-lobby / display-mode-friends   # %shyamduels_display_mode% text
+nametags:
+  background-color: transparent   # transparent, default, #RRGGBB or #AARRGGBB
+  text-shadow: true
+  height-offset: 0.25
+  see-through: false              # visible through blocks
+  self-visible: false             # see your own tag in F5
+  tagprefix: '%shyamduels_country_flag% %luckperms_prefix%'   # above the head
+  tagsuffix: ''
+  tabprefix: ''                   # tab list
+  tabsuffix: ''
+  customtabname: ''               # replaces the name in tab
+  country-flag: true              # needs country.enabled
+  collision: never                # always, never, push-other-teams, push-own-team
+  respect-npcs: true              # never touch FancyNpcs NPC teams
+  groups: {}                      # per LuckPerms group: tagprefix, tagsuffix, tabprefix, tabsuffix, customtabname
+  per-world:                      # same keys per world, with _DEFAULT_ as the fallback group
+    Arenas:
+      _DEFAULT_: {tagprefix: '%shyamduels_country_flag% %rel_shyamduels_team%', tagsuffix: ''}
+  above-name:
+    fallback: ''                  # shown when there is nothing to show ('' hides the line)
+    show-unranked: false
+    custom-sprite: ''             # empty = the kit's icon
+belowname-objective:
+  fancy-value-default: ''         # only while a player's line is still loading; keep blank for NPCs
+floodgate:
+  enabled: false
+  bedrock-prefix: ''              # before Bedrock names in tab
+  compact-scoreboard: true        # shorter scoreboards for Bedrock players
+  stack-gui-items: false          # Bedrock: show menu items as one item, not stacks</code></pre>
+<p>All above-name placeholders (<code>%kit_sprite%</code>, <code>%kit_rank%</code>, <code>%kit_rank_colored%</code>, <code>%kit_name%</code>, <code>%kit_elo%</code>, <code>%kit_tier%</code>, <code>%kit_tier_colored%</code>, <code>%kit_tier_icon%</code>, <code>%kit_points%</code>, <code>%kit_position%</code>) are listed in the file. Reload with <code>/sd reload-tab</code>.</p>
 <p>Nametags use text displays by default (<code>nametags.mode: text-display</code>), which have no dark background. Set <code>mode: scoreboard</code> for normal Minecraft nametags. In <code>tab/scoreboard.yml</code>, <code>async-placeholders: true</code> reads PlaceholderAPI off the main thread. Set it to <code>false</code> if an expansion gives errors.</p>
 
 <h2 id="items">items/ Files</h2>
@@ -555,6 +773,12 @@ nametags:
   <li><code>items/queue-items.yml</code>: items while in a queue.</li>
   <li><code>items/party-items.yml</code>: party hotbar items.</li>
 </ul>
+<p>Two optional keys work on any of these items:</p>
+<pre><code>items:
+  queue:
+    action-bar: "&amp;#55FFFFRight Click to Queue Ranked"   # shown above the hotbar while held in the lobby
+    left-click-duel: true                               # left-click a player to open /duel for them</code></pre>
+<p>The action bar stays while the item is held, and hides the general <code>action-bar</code> message for that player. Queued players keep the queue timer instead. Reload with <code>/sd reload-items</code>.</p>
 
 <h2 id="icons">Custom Icons</h2>
 <p>Every item in a menu or item file can use a custom icon:</p>
@@ -573,6 +797,7 @@ nametags:
     volume: 1.0
     pitch: 1.0</code></pre>
 <p>Set <code>enabled: false</code> to mute one sound. <code>sound</code> takes a vanilla name (<code>UI_BUTTON_CLICK</code>) or a sound key such as <code>minecraft:ui.button.click</code> or a resource pack sound.</p>
+<p>When they play: <code>queue.join</code> / <code>queue.leave</code> when joining or leaving a queue, <code>duel.invite</code> for the player who gets a duel request, <code>duel.accept</code> / <code>duel.deny</code> for both players, <code>party.invite</code> for the invited player, <code>party.join</code> for the player who joins, <code>kiteditor.open</code> when the kit editor picker opens (chest menu or dialog), <code>kitroom.error</code> when a kit room item hits a kit limit.</p>
 <p>Every button in a dialog menu plays <code>gui.dialog-click</code>:</p>
 <pre><code>gui:
   dialog-click:
